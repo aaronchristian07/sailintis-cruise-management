@@ -2,5 +2,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    sailantisweb_lib::run()
+    dotenvy::dotenv().ok();
+    sailantisweb_lib::run();
 }

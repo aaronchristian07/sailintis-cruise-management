@@ -8,7 +8,7 @@ const LoginPage = () => {
     async function checkDatabase() {
         try {
             const response = await invoke('test_db_connection');
-            console.log(response); 
+            console.log(response);
             alert(response);
         } catch (error) {
             console.error("Database connection failed:", error);

@@ -1,17 +1,52 @@
 import { invoke } from "@tauri-apps/api/core";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
 const RegisterPage = () => {
     const navigate = useNavigate();
 
-    async function checkDatabase() {
+    const [username, setUsername] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+
+    function handleRegisterSubmit() {
+        if (!validateForm()) {
+            return;
+        }
+        registerAccount();
+    }
+
+    function validateForm(): boolean {
+        if (username.length < 8) {
+            alert("username is too short");
+            return false;
+        }
+        if (confirmPassword !== password) {
+            alert("passwords don't match");
+            return false;
+        }
+        return true;
+    }
+
+    async function registerAccount() {
+        if (isLoading) return;
+        setIsLoading(true);
         try {
-            const response = await invoke('test_db_connection');
-            console.log(response); 
-            alert(response);
+            alert(`${username}, ${password}, ${phoneNumber}`)
+            const response = await invoke('create_user', {
+                username: username,
+                password: password,
+                phoneNumber: phoneNumber
+            });
+            alert("register success");
         } catch (error) {
-            console.error("Database connection failed:", error);
+            console.error("register failed:", error);
             alert("Error: " + error);
+        }
+        finally {
+            setIsLoading(false);
         }
     }
 
@@ -29,23 +64,37 @@ const RegisterPage = () => {
                     <input
                         type="text"
                         placeholder="Username"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Phone Number"
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
                     
                     <input 
-                        type="password" 
-                        placeholder="Password" 
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
 
                     <input 
                         type="password" 
-                        placeholder="Re-enter Password" 
+                        placeholder="Re-enter Password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)} 
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
                     
                     <button className="mt-2 bg-white text-black font-semibold py-2 rounded hover:bg-blue-50 transition-colors duration-200"
-                    onClick={checkDatabase}>
+                    onClick={handleRegisterSubmit}>
                         Create Account
                     </button>
 

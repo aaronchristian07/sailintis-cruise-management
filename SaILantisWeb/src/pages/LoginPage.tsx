@@ -1,18 +1,39 @@
 import { useNavigate } from "react-router";
 import "../App.css"
 import { invoke } from '@tauri-apps/api/core';
+import { useState } from "react";
 
 const LoginPage = () => {
     const navigate = useNavigate();
 
-    async function checkDatabase() {
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    
+    function handleLoginSubmit() {
+        loginAccount();
+    }
+
+    async function loginAccount() {
+        if (isLoading) return;
+        setIsLoading(true);
         try {
-            const response = await invoke('test_db_connection');
-            console.log(response);
-            alert(response);
+            alert(`${username}, ${password}`)
+            const response = await invoke('get_user_by_credentials', {
+                username: username,
+                password: password,
+            });
+            if (!response) {
+                return;
+            }
+            alert("login success");
+            navigate("/home")
         } catch (error) {
-            console.error("Database connection failed:", error);
+            console.error("login failed:", error);
             alert("Error: " + error);
+        }
+        finally {
+            setIsLoading(false);
         }
     }
 
@@ -28,18 +49,22 @@ const LoginPage = () => {
                 <div className="flex flex-col gap-4 w-full max-w-sm">
                     <input
                         type="text"
-                        placeholder="Username" 
+                        placeholder="Username"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
                     
                     <input 
                         type="password" 
-                        placeholder="Password" 
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
                     
                     <button className="mt-2 bg-white text-black font-semibold py-2 rounded hover:bg-blue-50 transition-colors duration-200"
-                    onClick={checkDatabase}>
+                    onClick={handleLoginSubmit}>
                         Login
                     </button>
 

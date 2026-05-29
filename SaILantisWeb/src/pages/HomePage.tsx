@@ -1,6 +1,15 @@
+import { useNavigate } from "react-router";
+
 const HomePage = () => {
+    const navigate = useNavigate();
+
     return (
-        <p>Home Page</p>
+        <div>
+            <p>Home Page</p>
+            <a
+                onClick={() => { navigate("/login") }}
+            >Sign out</a>
+        </div>
     )
 }
 

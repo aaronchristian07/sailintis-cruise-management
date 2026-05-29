@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use sea_orm::{ConnectOptions, ConnectionTrait, Database, DatabaseConnection, DbErr};
+use sea_orm::{ConnectOptions, ConnectionTrait, Database, DatabaseConnection};
 use tauri::State;
 use crate::AppState;
 
@@ -27,7 +27,7 @@ pub fn create_connection()->DatabaseConnection {
         .max_lifetime(Duration::from_secs(8))
         .sqlx_logging(false) // disable SQLx logging
         .sqlx_logging_level(log::LevelFilter::Info)
-        .set_schema_search_path("my_schema"); // set default Postgres schema
+        .set_schema_search_path("public"); // set default Postgres schema
 
     tauri::async_runtime::block_on(async {
         Database::connect(opt)

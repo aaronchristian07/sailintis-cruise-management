@@ -28,3 +28,4 @@ dotenvy = "0.15.7"
 sea-orm = { version = "2.0.0-rc", features = [ "sqlx-postgres", "runtime-tokio-rustls", "macros" ] }
 log = "0.4.30"
 migration = { path = "./migration" }
+argon2 = "0.5.3"

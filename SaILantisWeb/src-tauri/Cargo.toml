@@ -29,3 +29,4 @@ sea-orm = { version = "2.0.0-rc", features = [ "sqlx-postgres", "runtime-tokio-r
 log = "0.4.30"
 migration = { path = "./migration" }
 argon2 = "0.5.3"
+uuid = { version = "1.8", features = ["v4"] }

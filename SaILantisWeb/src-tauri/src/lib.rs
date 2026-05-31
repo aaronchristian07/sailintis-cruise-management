@@ -1,11 +1,45 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 
+use std::sync::Mutex;
+
 use sea_orm::DatabaseConnection;
+use serde::Serialize;
 mod database;
-pub mod auth;
+pub mod util;
+pub mod models;
+pub mod controllers;
+pub mod services;
+use sqlx::types::Uuid;
 
 pub struct AppState {
     db_conn: DatabaseConnection,
+    pub session_user: Mutex<Option<SessionUser>>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct SessionUser {
+    pub id: Uuid,
+    pub display_name: String,
+    pub user_type: String,
+    pub role_id: i32,
+    pub role_name: String,
+    pub passenger: Option<PassengerProfile>,
+    pub crew: Option<CrewProfile>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct PassengerProfile {
+    pub id: i32,
+    pub email: String,
+    pub is_vip: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CrewProfile {
+    pub id: i32,
+    pub employee_code: String,
+    // pub role: bool,
+    // pub department: String,
 }
 
 // #[tauri::command]
@@ -22,12 +56,16 @@ pub fn run() {
     
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .manage(AppState { db_conn: conn })
+        .manage(AppState {
+            db_conn: conn,
+            session_user: Mutex::new(None),
+        })
         .invoke_handler(tauri::generate_handler![
-            // greet, 
-            database::connection::test_db_connection,
-            auth::controller::create_user,
-            auth::controller::get_user_by_credentials
+            // greet,
+            // database::connection::test_db_connection,
+            controllers::auth_controller::enter_passenger,
+            controllers::auth_controller::enter_crew_account,
+            controllers::auth_controller::login_user
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -5,8 +5,8 @@ import { useNavigate } from "react-router";
 const RegisterPage = () => {
     const navigate = useNavigate();
 
-    const [username, setUsername] = useState("");
-    const [phoneNumber, setPhoneNumber] = useState("");
+    const [email, setEmail] = useState("");
+    const [displayName, setDisplayName] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -19,8 +19,8 @@ const RegisterPage = () => {
     }
 
     function validateForm(): boolean {
-        if (username.length < 8) {
-            alert("username is too short");
+        if (!email.includes('@')) {
+            alert("must be an email address");
             return false;
         }
         if (confirmPassword !== password) {
@@ -34,11 +34,13 @@ const RegisterPage = () => {
         if (isLoading) return;
         setIsLoading(true);
         try {
-            alert(`${username}, ${password}, ${phoneNumber}`)
-            const response = await invoke('create_user', {
-                username: username,
-                password: password,
-                phoneNumber: phoneNumber
+            alert(`${email}, ${displayName}, ${password}`)
+            const response = await invoke('enter_passenger', {
+                data: {
+                    email: email,
+                    display_name: displayName,
+                    password: password,
+                }
             });
             alert("register success");
         } catch (error) {
@@ -63,17 +65,17 @@ const RegisterPage = () => {
                 <div className="flex flex-col gap-4 w-full max-w-sm">
                     <input
                         type="text"
-                        placeholder="Username"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder="Email Address"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
 
                     <input
                         type="text"
-                        placeholder="Phone Number"
-                        value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        placeholder="Your Name"
+                        value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
                     

@@ -6,7 +6,7 @@ import { useState } from "react";
 const LoginPage = () => {
     const navigate = useNavigate();
 
-    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     
@@ -18,10 +18,12 @@ const LoginPage = () => {
         if (isLoading) return;
         setIsLoading(true);
         try {
-            alert(`${username}, ${password}`)
-            const response = await invoke('get_user_by_credentials', {
-                username: username,
-                password: password,
+            alert(`${email}, ${password}`)
+            const response = await invoke('login_user', {
+                data: {
+                    credential: email,
+                    password: password,
+                }
             });
             if (!response) {
                 return;
@@ -49,9 +51,9 @@ const LoginPage = () => {
                 <div className="flex flex-col gap-4 w-full max-w-sm">
                     <input
                         type="text"
-                        placeholder="Username"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder="Email Address"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         className="px-4 py-2 rounded bg-white/10 border border-white/20 placeholder-blue-200 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
                     />
                     

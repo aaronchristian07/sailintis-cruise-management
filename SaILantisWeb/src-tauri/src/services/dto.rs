@@ -10,7 +10,7 @@ pub struct PassengerRegisterDTO {
 
 #[derive(Deserialize)]
 pub struct CrewCreateDTO {
-    pub employee_code: String,
+    pub crew_username: String,
     // pub role: String,
     // pub department: String,
     pub password: String,

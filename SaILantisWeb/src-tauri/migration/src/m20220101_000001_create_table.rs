@@ -12,8 +12,8 @@ impl MigrationTrait for Migration {
                     .table(Users::Table)
                     .if_not_exists()
                     .col(ColumnDef::new(Users::Id).uuid().not_null().primary_key())
-                    .col(ColumnDef::new(Users::PasswordHash).string_len(255).not_null())
                     .col(ColumnDef::new(Users::DisplayName).string_len(255).not_null())
+                    .col(ColumnDef::new(Users::PasswordHash).string_len(255).not_null())
                     .col(ColumnDef::new(Users::ProfilePicture).string_len(255).not_null().default("./public/images/guest.jpg"))
                     .col(ColumnDef::new(Users::UserType).string_len(255).not_null())
                     .col(ColumnDef::new(Users::RoleId).integer().not_null())
@@ -51,7 +51,7 @@ impl MigrationTrait for Migration {
                     .table(CrewMembers::Table)
                     .if_not_exists()
                     .col(ColumnDef::new(CrewMembers::Id).integer().not_null().auto_increment().primary_key())
-                    .col(ColumnDef::new(CrewMembers::EmployeeCode).string_len(255).unique_key().not_null())
+                    .col(ColumnDef::new(CrewMembers::CrewUsername).string_len(255).unique_key().not_null())
                     // .col(ColumnDef::new(CrewMembers::Role).string_len(255).not_null())
                     // .col(ColumnDef::new(CrewMembers::Department).string_len(255).not_null())
                     .to_owned()
@@ -103,7 +103,7 @@ enum Passengers {
 enum CrewMembers {
     Table,
     Id,
-    EmployeeCode,
+    CrewUsername,
     // Role,
     // Department
 }

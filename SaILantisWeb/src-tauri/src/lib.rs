@@ -37,7 +37,7 @@ pub struct PassengerProfile {
 #[derive(Debug, Clone, Serialize)]
 pub struct CrewProfile {
     pub id: i32,
-    pub employee_code: String,
+    pub crew_username: String,
     // pub role: bool,
     // pub department: String,
 }

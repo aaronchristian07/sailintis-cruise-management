@@ -50,7 +50,7 @@ pub async fn register_passenger(db: &DatabaseConnection, data: PassengerRegister
 
 pub async fn create_crew_account(db: &DatabaseConnection, data: CrewCreateDTO) -> Result<UserModel, String> {
     let active_crew = CrewActiveModel {
-        employee_code: Set(data.employee_code),
+        crew_username: Set(data.crew_username),
         // role: Set(data.role),
         // department: Set(data.department),
         ..Default::default()
@@ -136,7 +136,7 @@ pub async fn login_crew(db: &DatabaseConnection, data: LoginCredentialsDTO) -> R
     let result = User::find()
         .filter(UserColumn::UserType.eq("crew_member"))
         .find_also_related(Crew)
-        .filter(CrewColumn::EmployeeCode.eq(data.credential))
+        .filter(CrewColumn::CrewUsername.eq(data.credential))
         .find_also_related(Role)
         .one(db)
         .await
@@ -173,7 +173,7 @@ pub async fn login_crew(db: &DatabaseConnection, data: LoginCredentialsDTO) -> R
             passenger: None,
             crew: Some(crate::CrewProfile {
                 id: crew.id,
-                employee_code: crew.employee_code,
+                crew_username: crew.crew_username,
             })
         };
         Ok(Some(session_user))

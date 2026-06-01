@@ -42,7 +42,7 @@ const CreateStaffAccountPage = () => {
             alert(`${username}, ${password}, ${displayName}, ${role}: ${roleOptions.indexOf(role) + 1}`)
             const response = await invoke('enter_crew_account', {
                 data: {
-                    employee_code: username,
+                    crew_username: username,
                     password: password,
                     display_name: displayName,
                     role_id: roleOptions.indexOf(role) + 1,

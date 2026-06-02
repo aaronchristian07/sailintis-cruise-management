@@ -4,15 +4,15 @@ use sea_orm::{ConnectOptions, ConnectionTrait, Database, DatabaseConnection};
 use tauri::State;
 use crate::AppState;
 
-#[tauri::command]
-pub async fn test_db_connection(state: State<'_, AppState>) -> Result<String, String> {
-    state.db_conn
-        .execute_unprepared("SELECT 1")
-        .await
-        .map_err(|e| e.to_string())?;
+// #[tauri::command]
+// pub async fn test_db_connection(state: State<'_, AppState>) -> Result<String, String> {
+//     state.db_conn
+//         .execute_unprepared("SELECT 1")
+//         .await
+//         .map_err(|e| e.to_string())?;
 
-    Ok("success".to_string())
-}
+//     Ok("success".to_string())
+// }
 
 pub fn create_connection()->DatabaseConnection {
     let database_url = std::env::var("DATABASE_URL")

@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 import "../App.css"
 import { invoke } from '@tauri-apps/api/core';
 import { useState } from "react";
+import { SessionUser, useSession } from "../misc/SessionContext";
 
 const LoginPage = () => {
     const navigate = useNavigate();
@@ -9,6 +10,7 @@ const LoginPage = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const {setUser} = useSession();
     
     function handleLoginSubmit() {
         loginAccount();
@@ -19,7 +21,7 @@ const LoginPage = () => {
         setIsLoading(true);
         try {
             alert(`${email}, ${password}`)
-            const response = await invoke('login_user', {
+            const response = await invoke<SessionUser>('login_user', {
                 data: {
                     credential: email,
                     password: password,
@@ -29,6 +31,7 @@ const LoginPage = () => {
                 return;
             }
             alert("login success");
+            setUser(response);
             navigate("/home")
         } catch (error) {
             console.error("login failed:", error);

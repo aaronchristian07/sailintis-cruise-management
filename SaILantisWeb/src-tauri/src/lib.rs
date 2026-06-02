@@ -3,7 +3,7 @@
 use std::sync::Mutex;
 
 use sea_orm::DatabaseConnection;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 mod database;
 pub mod util;
 pub mod models;
@@ -16,36 +16,35 @@ pub struct AppState {
     pub session_user: Mutex<Option<SessionUser>>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SessionUser {
     pub id: Uuid,
     pub display_name: String,
     pub user_type: String,
+    pub profile_picture: String,
     pub role_id: i32,
     pub role_name: String,
     pub passenger: Option<PassengerProfile>,
     pub crew: Option<CrewProfile>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PassengerProfile {
     pub id: i32,
     pub email: String,
     pub is_vip: bool,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct CrewProfile {
     pub id: i32,
     pub crew_username: String,
     // pub role: bool,
     // pub department: String,
 }
-
-// #[tauri::command]
-// fn greet(name: &str) -> String {
-//     format!("Hello, {}! You've been greeted from Rust!", name)
-// }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -61,11 +60,10 @@ pub fn run() {
             session_user: Mutex::new(None),
         })
         .invoke_handler(tauri::generate_handler![
-            // greet,
-            // database::connection::test_db_connection,
             controllers::auth_controller::enter_passenger,
             controllers::auth_controller::enter_crew_account,
-            controllers::auth_controller::login_user
+            controllers::auth_controller::login_user,
+            util::session::get_session_user
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

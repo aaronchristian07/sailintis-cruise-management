@@ -21,6 +21,12 @@ const Sidebar = () => {
         >
           Create Staff Account
         </Link>
+        <Link 
+          to="/profile"
+          className="hover:bg-[#486887] px-4 py-2 rounded transition-colors duration-200"
+        >
+          Profile
+        </Link>
       </nav>
     </div>
   );

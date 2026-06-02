@@ -14,7 +14,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(Users::Id).uuid().not_null().primary_key())
                     .col(ColumnDef::new(Users::DisplayName).string_len(255).not_null())
                     .col(ColumnDef::new(Users::PasswordHash).string_len(255).not_null())
-                    .col(ColumnDef::new(Users::ProfilePicture).string_len(255).not_null().default("./public/images/guest.jpg"))
+                    .col(ColumnDef::new(Users::ProfilePicture).string_len(255).not_null().default("/images/guest.jpg"))
                     .col(ColumnDef::new(Users::UserType).string_len(255).not_null())
                     .col(ColumnDef::new(Users::RoleId).integer().not_null())
                     .col(ColumnDef::new(Users::IsActive).boolean().not_null().default(true))

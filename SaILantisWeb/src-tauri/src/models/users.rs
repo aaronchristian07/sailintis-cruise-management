@@ -8,7 +8,7 @@ pub struct Model {
     pub id: Uuid,
     pub password_hash: String,
     pub display_name: String,
-    pub profile_picture: Option<String>,
+    pub profile_picture: String,
     pub user_type: String,
     pub role_id: i32,
     pub is_active: bool,

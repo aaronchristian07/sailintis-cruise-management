@@ -92,9 +92,12 @@ pub async fn login_passenger(db: &DatabaseConnection, data: LoginCredentialsDTO)
 
     // let (user, passenger) = match result {
     let (user, passenger, role) = match result {
-        Some((user, Some(passenger), Some(role))) => (
-            user, passenger, role
-        ),
+        Some((user, Some(passenger), Some(role))) => {
+            println!("is vip?: {}", passenger.is_vip);
+            (
+                user, passenger, role
+            )
+        },
             Some((_, None, None)) => {
             println!("user found / no passenger / no role");
             return Ok(None);
@@ -117,6 +120,7 @@ pub async fn login_passenger(db: &DatabaseConnection, data: LoginCredentialsDTO)
             id: user.id,
             display_name: user.display_name,
             user_type: user.user_type,
+            profile_picture: user.profile_picture,
             role_id: user.role_id,
             role_name: role.name,
             passenger: Some(crate::PassengerProfile {
@@ -168,6 +172,7 @@ pub async fn login_crew(db: &DatabaseConnection, data: LoginCredentialsDTO) -> R
             id: user.id,
             display_name: user.display_name,
             user_type: user.user_type,
+            profile_picture: user.profile_picture,
             role_id: user.role_id,
             role_name: role.name,
             passenger: None,

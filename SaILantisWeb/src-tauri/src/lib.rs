@@ -63,7 +63,9 @@ pub fn run() {
             controllers::auth_controller::enter_passenger,
             controllers::auth_controller::enter_crew_account,
             controllers::auth_controller::login_user,
-            util::session::get_session_user
+            util::session::get_session_user,
+            controllers::auth_controller::verify_page_access,
+            controllers::auth_controller::logout_user
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

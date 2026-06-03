@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { AppPage, usePermission } from "../misc/PermissionGuard";
 
 const RegisterPage = () => {
     const navigate = useNavigate();
@@ -10,6 +11,12 @@ const RegisterPage = () => {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const {setCurrentPage} = usePermission();
+    
+    useEffect(() => {
+        alert("set register")
+        setCurrentPage(AppPage.RegisterPage)
+    }, []);
 
     function handleRegisterSubmit() {
         if (!validateForm()) {

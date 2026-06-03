@@ -64,7 +64,7 @@ export const ProfilePage = () => {
 
                         <div className="flex flex-col p-[0.5rem]">
                             <span className={`text-xs font-semibold uppercase tracking-wider mb-1 ${isVip ? "text-amber-200" : "text-slate-400"}`}>
-                                Assigned Role
+                                Role
                             </span>
                             <span className={`font-medium truncate ${isVip ? "text-yellow-200 font-bold" : "text-green-300"}`}>
                                 {user.roleName}

@@ -38,7 +38,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
 
     useEffect(() => {
-        invoke<SessionUser | null>("get_session_user").then(setSessionUser);
+        invoke<SessionUser | null>("get_session_user")
+        .then(setSessionUser)
+        .catch(e => console.log(e));
     }, []);
 
     return (

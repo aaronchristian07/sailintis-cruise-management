@@ -2,13 +2,15 @@ import { createBrowserRouter, Navigate } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Layout from "./views/Layout";
 import HomePage from "./views/HomePage";
-import CreateStaffAccountPage from "./views/CreateStaffAccountPage";
 import LoginPage from "./views/LoginPage";
 import RegisterPage from "./views/RegisterPage";
 import ProfilePage from "./views/ProfilePage";
 import { SessionProvider } from "./misc/SessionContext";
+import { PermissionGuard } from "./misc/PermissionGuard";
+import CreateCrewAccountPage from "./views/CreateCrewAccountPage";
 
 const App = () => {
+  
   const router = createBrowserRouter([
     {
       path: "/",
@@ -31,8 +33,8 @@ const App = () => {
           element: <HomePage />,
         },
         {
-          path: "create-staff-account",
-          element: <CreateStaffAccountPage />,
+          path: "create-crew-account",
+          element: <CreateCrewAccountPage />,
         },
         {
           path: "profile",
@@ -44,7 +46,9 @@ const App = () => {
 
   return (
     <SessionProvider>
+      <PermissionGuard>
         <RouterProvider router={router} />
+      </PermissionGuard>
     </SessionProvider>
   );
 }

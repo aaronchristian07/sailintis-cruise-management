@@ -1,4 +1,5 @@
 use tauri::State;
+use crate::util::permissions::AppPage;
 use crate::{AppState, SessionUser};
 use crate::models::users::{Model as UserModel};
 use crate::services::dto::{CrewCreateDTO, LoginCredentialsDTO, PassengerRegisterDTO};
@@ -32,23 +33,46 @@ pub async fn login_user(state: State<'_, AppState>, data: LoginCredentialsDTO) -
     Ok(session_user)
 }
 
-// #[tauri::command]
-// pub async fn get_user_by_id(state: State<'_, AppState>, id: Uuid) -> Result<Option<UserModel>, String> {
-//     auth_service::read_by_id(&state.db_conn, id)
-//         .await
-//         .map_err(|e| e.to_string())
-// }
+#[tauri::command]
+pub async fn logout_user(state: State<'_, AppState>) -> Result<String, String> {
+    let mut session = state.session_user.lock()
+        .map_err(|e| format!("cannot logout with null session: {}", e.to_string()))?;
+    
+    *session = None;
 
-// #[tauri::command]
-// pub async fn get_user_by_credentials(state: State<'_, AppState>, username: String, password: String) -> Result<Option<UserModel>, String> {
-//     auth_service::read_by_credentials(&state.db_conn, username, password)
-//         .await
-//         .map_err(|e| e.to_string())
-// }
+    Ok("Logged out successfully".to_string())
+}
 
-// #[tauri::command]
-// pub async fn update_user_phone_number(state: State<'_, AppState>, id: i32, new_phone_number: String) -> Result<UserModel, String> {
-//     auth_service::update_phone_number(&state.db_conn, id, new_phone_number)
-//         .await
-//         .map_err(|e| e.to_string())
-// }
+#[tauri::command]
+pub async fn verify_page_access(
+    state: State<'_, AppState>,
+    target_page: String
+) -> Result<bool, String> {
+    println!("verifying pages access for {}...", target_page);
+    let session_guard = state.session_user.lock()
+    .map_err(|e| e.to_string())?;
+    
+    let page = match target_page.as_str() {
+        "login" => AppPage::LoginPage,
+        "register" => AppPage::RegisterPage,
+        "home" => AppPage::HomePage,
+        "create-crew-account" => AppPage::CreateCrewAccount,
+        "profile" => AppPage::ProfilePage,
+        _ => AppPage::LoginPage,
+    };
+
+    match session_guard.as_ref() {
+        // Some(user) => Ok(
+        //     page.is_allowed(&user.user_type, &user.role_name)
+        // ),
+        Some(user) => {
+            let allow = page.is_allowed(&user.user_type, &user.role_name);
+            println!("{}", allow);
+            Ok(allow)
+        },
+        None => {
+            println!("no user");
+            Ok(false)
+        }
+    }
+}

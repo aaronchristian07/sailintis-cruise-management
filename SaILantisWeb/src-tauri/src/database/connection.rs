@@ -1,18 +1,6 @@
 use std::time::Duration;
 
-use sea_orm::{ConnectOptions, ConnectionTrait, Database, DatabaseConnection};
-use tauri::State;
-use crate::AppState;
-
-// #[tauri::command]
-// pub async fn test_db_connection(state: State<'_, AppState>) -> Result<String, String> {
-//     state.db_conn
-//         .execute_unprepared("SELECT 1")
-//         .await
-//         .map_err(|e| e.to_string())?;
-
-//     Ok("success".to_string())
-// }
+use sea_orm::{ConnectOptions, Database, DatabaseConnection};
 
 pub fn create_connection()->DatabaseConnection {
     let database_url = std::env::var("DATABASE_URL")
@@ -25,9 +13,9 @@ pub fn create_connection()->DatabaseConnection {
         .acquire_timeout(Duration::from_secs(8))
         .idle_timeout(Duration::from_secs(8))
         .max_lifetime(Duration::from_secs(8))
-        .sqlx_logging(false) // disable SQLx logging
+        .sqlx_logging(false)
         .sqlx_logging_level(log::LevelFilter::Info)
-        .set_schema_search_path("public"); // set default Postgres schema
+        .set_schema_search_path("public");
 
     tauri::async_runtime::block_on(async {
         Database::connect(opt)

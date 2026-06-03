@@ -1,7 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AppPage, usePermission } from "../misc/PermissionGuard";
 
-const CreateStaffAccountPage = () => {
+const CreateCrewAccountPage = () => {
     const [username, setUsername] = useState("");
     const [displayName, setDisplayName] = useState("");
     const [role, setRole] = useState("Engineer");
@@ -9,6 +10,12 @@ const CreateStaffAccountPage = () => {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     
+    const {setCurrentPage} = usePermission();
+    
+    useEffect(() => {
+        setCurrentPage(AppPage.CreateCrewAccount)
+    }, []);
+
     const roleOptions: string[] = [
         "Engineer",
         "Chief Engineer",
@@ -51,9 +58,9 @@ const CreateStaffAccountPage = () => {
             if (!response) {
                 return;
             }
-            alert("create staff account success");
+            alert("create crew account success");
         } catch (error) {
-            console.error("create staff account failed:", error);
+            console.error("create crew account failed:", error);
             alert("Error: " + error);
         }
         finally {
@@ -72,7 +79,7 @@ const CreateStaffAccountPage = () => {
         <div className="flex flex-row justify-center items-center h-full w-full">
             <div className="flex flex-col justify-center w-3/4 h-2/3 bg-[#375673] rounded-xl p-8 shadow-xl text-white">
                 <h2 className="text-2xl font-bold mb-6">
-                    Create Staff Account
+                    Create Crew Account
                 </h2>
                 <div className="flex flex-row items-center justify-evenly">
                     {/* column 1 */}
@@ -168,4 +175,4 @@ const CreateStaffAccountPage = () => {
     )
 }
 
-export default CreateStaffAccountPage;
+export default CreateCrewAccountPage;

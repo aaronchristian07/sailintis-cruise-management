@@ -15,7 +15,7 @@ const Sidebar = () => {
           'verify_page_access', 
           { targetPage: page }
         );
-        console.log(page, isAllowed)
+        // console.log(page, isAllowed)
         setAllowedPages(prev => ({ ...prev, [page]: isAllowed }));
       } catch {
         setAllowedPages(prev => ({ ...prev, [page]: false }));

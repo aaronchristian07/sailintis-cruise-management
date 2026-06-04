@@ -4,7 +4,8 @@ pub enum AppPage {
     RegisterPage,
     HomePage,
     CreateCrewAccount,
-    ProfilePage
+    ProfilePage,
+    ViewAccounts
 }
 
 impl AppPage {
@@ -14,23 +15,27 @@ impl AppPage {
         println!("role: {}, type: {}", role_lower, type_lower);
         match self {
             AppPage::LoginPage => {
-                println!("login true");
+                // println!("login true");
                 true
             }
             AppPage::RegisterPage => {
-                println!("register true");
+                // println!("register true");
                 true
             }
             AppPage::HomePage => {
-                println!("home true");
+                // println!("home true");
                 true
             }
             AppPage::CreateCrewAccount => {
-                println!("createcrew {}", type_lower == "crew_member" && role_lower == "it system administrator");
+                // println!("createcrew {}", type_lower == "crew_member" && role_lower == "it system administrator");
+                type_lower == "crew_member" && role_lower == "it system administrator"
+            }
+            AppPage::ViewAccounts => {
+                // println!("view accounts {}", type_lower == "crew_member" && role_lower == "it system administrator");
                 type_lower == "crew_member" && role_lower == "it system administrator"
             }
             AppPage::ProfilePage => {
-                println!("profile true");
+                // println!("profile true");
                 true
             }
         }

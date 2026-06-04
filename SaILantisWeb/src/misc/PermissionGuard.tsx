@@ -6,7 +6,8 @@ export enum AppPage {
   RegisterPage = 'register',
   HomePage = 'home',
   ProfilePage = 'profile',
-  CreateCrewAccount = 'create-crew-account'
+  CreateCrewAccount = 'create-crew-account',
+  ViewAccounts = 'view-accounts'
 }
 
 interface PermissionGuardType {
@@ -26,7 +27,7 @@ export function PermissionGuard({ children }: { children: React.ReactNode }) {
     const [currentPage, setCurrentPage] = useState<AppPage>(AppPage.LoginPage);
     
     useEffect(() => {
-        console.log("verifying page access...");
+        // console.log("verifying page access...");
         invoke<boolean>('verify_page_access', { targetPage: currentPage })
         .then((allowed) => setHasAccess(allowed))
         .catch(() => setHasAccess(false));

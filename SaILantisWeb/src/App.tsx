@@ -8,6 +8,7 @@ import ProfilePage from "./views/ProfilePage";
 import { SessionProvider } from "./misc/SessionContext";
 import { PermissionGuard } from "./misc/PermissionGuard";
 import CreateCrewAccountPage from "./views/CreateCrewAccountPage";
+import ViewAccountsPage from "./views/ViewAccountsPage";
 
 const App = () => {
   
@@ -35,6 +36,10 @@ const App = () => {
         {
           path: "create-crew-account",
           element: <CreateCrewAccountPage />,
+        },
+        {
+          path: "view-accounts",
+          element: <ViewAccountsPage />,
         },
         {
           path: "profile",

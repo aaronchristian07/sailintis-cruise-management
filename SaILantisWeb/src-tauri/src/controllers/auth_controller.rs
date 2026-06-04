@@ -1,23 +1,8 @@
 use tauri::State;
 use crate::util::permissions::AppPage;
 use crate::{AppState, SessionUser};
-use crate::models::users::{Model as UserModel};
-use crate::services::dto::{CrewCreateDTO, LoginCredentialsDTO, PassengerRegisterDTO};
-use crate::services::auth_service::{register_passenger, create_crew_account, login_passenger, login_crew};
-
-#[tauri::command]
-pub async fn enter_passenger(state: State<'_, AppState>, data: PassengerRegisterDTO) -> Result<UserModel, String> {
-    register_passenger(&state.db_conn, data)
-        .await
-        .map_err(|e| e.to_string())
-}
-
-#[tauri::command]
-pub async fn enter_crew_account(state: State<'_, AppState>, data: CrewCreateDTO) -> Result<UserModel, String> {
-    create_crew_account(&state.db_conn, data)
-        .await
-        .map_err(|e| e.to_string())
-}
+use crate::dto::request_dto::{LoginCredentialsDTO};
+use crate::services::auth_service::{login_crew, login_passenger};
 
 #[tauri::command]
 pub async fn login_user(state: State<'_, AppState>, data: LoginCredentialsDTO) -> Result<Option<SessionUser>, String> {
@@ -62,16 +47,13 @@ pub async fn verify_page_access(
     };
 
     match session_guard.as_ref() {
-        // Some(user) => Ok(
-        //     page.is_allowed(&user.user_type, &user.role_name)
-        // ),
         Some(user) => {
             let allow = page.is_allowed(&user.user_type, &user.role_name);
-            println!("{}", allow);
+            // println!("{}", allow);
             Ok(allow)
         },
         None => {
-            println!("no user");
+            // println!("no user");
             Ok(false)
         }
     }

@@ -9,6 +9,7 @@ pub mod util;
 pub mod models;
 pub mod controllers;
 pub mod services;
+pub mod dto;
 use sqlx::types::Uuid;
 
 pub struct AppState {
@@ -49,9 +50,7 @@ pub struct CrewProfile {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     dotenvy::dotenv().ok(); 
-    println!("Establishing connection");
     let conn = database::connection::create_connection();
-    println!("connection created");
     
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
@@ -60,12 +59,17 @@ pub fn run() {
             session_user: Mutex::new(None),
         })
         .invoke_handler(tauri::generate_handler![
-            controllers::auth_controller::enter_passenger,
-            controllers::auth_controller::enter_crew_account,
+            controllers::passenger_controller::enter_passenger,
+            controllers::crew_controller::enter_crew_account,
             controllers::auth_controller::login_user,
             util::session::get_session_user,
             controllers::auth_controller::verify_page_access,
-            controllers::auth_controller::logout_user
+            controllers::auth_controller::logout_user,
+            controllers::user_controller::get_all_users,
+            controllers::user_controller::get_user_by_id,
+            controllers::user_controller::update_passenger,
+            controllers::user_controller::update_crew,
+            controllers::user_controller::delete_user
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

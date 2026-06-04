@@ -14,7 +14,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(Users::Id).uuid().not_null().primary_key())
                     .col(ColumnDef::new(Users::DisplayName).string_len(255).not_null())
                     .col(ColumnDef::new(Users::PasswordHash).string_len(255).not_null())
-                    .col(ColumnDef::new(Users::ProfilePicture).string_len(255).not_null().default("/images/guest.jpg"))
+                    .col(ColumnDef::new(Users::ProfilePicture).string_len(255).not_null().default("/images/guest.png"))
                     .col(ColumnDef::new(Users::UserType).string_len(255).not_null())
                     .col(ColumnDef::new(Users::RoleId).integer().not_null())
                     .col(ColumnDef::new(Users::IsActive).boolean().not_null().default(true))
@@ -56,6 +56,32 @@ impl MigrationTrait for Migration {
                     // .col(ColumnDef::new(CrewMembers::Department).string_len(255).not_null())
                     .to_owned()
             ).await?;
+        
+        manager
+            .create_table(
+                Table::create()
+                    .table(Permissions::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(Permissions::Id).integer().not_null().auto_increment().primary_key())
+                    .col(ColumnDef::new(Permissions::Name).string_len(255).unique_key().not_null())
+                    .to_owned()
+            ).await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(RolesPermissions::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(RolesPermissions::RoleId).integer().not_null())
+                    .col(ColumnDef::new(RolesPermissions::PermissionId).integer().not_null())
+                    .primary_key(
+                        Index::create()
+                            .name("pk-roles_permissions")
+                            .col(RolesPermissions::RoleId)
+                            .col(RolesPermissions::PermissionId)
+                    )
+                    .to_owned()
+            ).await?;
 
         Ok(())
     }
@@ -72,6 +98,12 @@ impl MigrationTrait for Migration {
             .await?;
         manager
             .drop_table(Table::drop().table(Roles::Table).to_owned())
+            .await?;
+        manager
+            .drop_table(Table::drop().table(Permissions::Table).to_owned())
+            .await?;
+        manager
+            .drop_table(Table::drop().table(RolesPermissions::Table).to_owned())
             .await?;
         Ok(())
     }
@@ -113,5 +145,18 @@ enum Roles {
     Table,
     Id,
     Name
-    // will add permissions
+}
+
+#[derive(Iden)]
+enum Permissions {
+    Table,
+    Id,
+    Name
+}
+
+#[derive(Iden)]
+enum RolesPermissions {
+    Table,
+    RoleId,
+    PermissionId
 }

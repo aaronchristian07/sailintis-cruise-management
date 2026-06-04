@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { UserResponseDTO } from '../dto/ResponseDto';
-import { AppPage, usePermission } from '../misc/PermissionGuard';
 import { Edit2, Trash2 } from 'react-feather';
 
 const ViewAccountsPage = () => {
@@ -9,11 +8,6 @@ const ViewAccountsPage = () => {
     const [activeTab, setActiveTab] = useState<number>(0);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-    const {setCurrentPage} = usePermission();
-        
-    useEffect(() => {
-        setCurrentPage(AppPage.ViewAccounts)
-    }, []);
 
     useEffect(() => {
         invoke<UserResponseDTO[]>('get_all_users')

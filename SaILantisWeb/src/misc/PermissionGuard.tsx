@@ -1,62 +1,76 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import LoginPage from '../views/LoginPage';
+import RegisterPage from '../views/RegisterPage';
+import HomePage from '../views/HomePage';
+import ProfilePage from '../views/ProfilePage';
+import CreateCrewAccountPage from '../views/CreateCrewAccountPage';
+import ViewAccountsPage from '../views/ViewAccountsPage';
+import { useLocation } from 'react-router';
 
-export enum AppPage {
-  LoginPage = 'login',
-  RegisterPage = 'register',
-  HomePage = 'home',
-  ProfilePage = 'profile',
-  CreateCrewAccount = 'create-crew-account',
-  ViewAccounts = 'view-accounts'
+export interface AppRoute {
+    path: string;
+    name: string;
+    requiredPermission: string | null;
+    component: ReactNode;
+    isPublic: boolean;
 }
 
-interface PermissionGuardType {
-    currentPage: AppPage;
-    setCurrentPage: (page: AppPage) => void;
+export const APP_ROUTES: Record<string, AppRoute> = {
+    login: { path: '/login', name: 'Login', requiredPermission: null, component: <LoginPage />, isPublic: true },
+    register: { path: '/register', name: 'Register', requiredPermission: null, component: <RegisterPage />, isPublic: true },
+    home: { path: '/home', name: 'Home', requiredPermission: 'home', component: <HomePage />, isPublic: false },
+    profile: { path: '/profile', name: 'Profile', requiredPermission: 'profile', component: <ProfilePage />, isPublic: false },
+    createCrew: { path: '/crew/create', name: 'Create Crew Account', requiredPermission: 'create-crew-account', component: <CreateCrewAccountPage />, isPublic: false },
+    viewAccounts: { path: '/accounts', name: 'View Accounts', requiredPermission: 'view-accounts', component: <ViewAccountsPage />, isPublic: false },
+};
+
+interface PermissionContextType {
+    allowedRoutes: string[];
+    refreshPermissions: () => Promise<void>;
 }
 
-export const PermissionContext = createContext<PermissionGuardType>({
-    currentPage: AppPage.LoginPage,
-    setCurrentPage: () => {}
+export const PermissionContext = createContext<PermissionContextType>({
+    allowedRoutes: [],
+    refreshPermissions: async () => {}
 });
 
-export const PUBLIC_PAGES = [AppPage.LoginPage, AppPage.RegisterPage];
-
 export function PermissionGuard({ children }: { children: React.ReactNode }) {
-    const [hasAccess, setHasAccess] = useState<boolean | null>(null);
-    const [currentPage, setCurrentPage] = useState<AppPage>(AppPage.LoginPage);
-    
+    const [allowedRoutes, setAllowedRoutes] = useState<string[]>([]);
+    const location = useLocation();
+
+    const refreshPermissions = async () => {
+        const accessible: string[] = [];
+
+        for (const [routeKey, routeConfig] of Object.entries(APP_ROUTES)) {
+            if (routeConfig.requiredPermission === null) {
+                accessible.push(routeKey);
+                console.log("routekey public", routeKey);
+                continue;
+            }
+
+            try {
+                const isAllowed = await invoke<boolean>('verify_page_access', {
+                targetPermission: routeConfig.requiredPermission
+                });
+                if (isAllowed) {
+                    accessible.push(routeKey);
+                    console.log("routekey", routeKey);
+                }
+            } catch (err) {
+                console.error(`Failed to verify permission for route: ${routeKey}`, err);
+            }
+        }
+
+        setAllowedRoutes(accessible);
+    };
+
     useEffect(() => {
-        // console.log("verifying page access...");
-        invoke<boolean>('verify_page_access', { targetPage: currentPage })
-        .then((allowed) => setHasAccess(allowed))
-        .catch(() => setHasAccess(false));
-    }, [currentPage]);
-    
-    if (PUBLIC_PAGES.includes(currentPage)) {
-        return (
-            <PermissionContext.Provider
-                value={{currentPage: currentPage, setCurrentPage: setCurrentPage}}
-            >
-                {children}
-            </PermissionContext.Provider>
-        ) 
-    }
-
-    if (hasAccess === null) {
-        return <div className="p-8 text-center">null perms</div>;
-    }
-
-    if (!hasAccess) {
-        return (
-            <p>no perms</p>
-        );
-    }
+        refreshPermissions();
+    }, [location.pathname]);
 
     return (
-        <PermissionContext.Provider
-            value={{currentPage: currentPage, setCurrentPage: setCurrentPage}}
-        >
+        <PermissionContext.Provider value={{ allowedRoutes, refreshPermissions }}>
             {children}
         </PermissionContext.Provider>
     );

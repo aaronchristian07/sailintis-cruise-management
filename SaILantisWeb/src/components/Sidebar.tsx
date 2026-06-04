@@ -1,31 +1,19 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import "../App.css"
 import { sentenceCase } from "../util/StringManager";
-import { useEffect, useState } from "react";
-import { AppPage, PUBLIC_PAGES } from "../misc/PermissionGuard";
-import { invoke } from "@tauri-apps/api/core";
+import { APP_ROUTES, usePermission } from "../misc/PermissionGuard";
 
 const Sidebar = () => {
-  const [allowedPages, setAllowedPages] = useState<Record<AppPage, boolean>>({} as any);
-
-  useEffect(() => {
-    Object.values(AppPage).forEach(async (page) => {
-      try {
-        const isAllowed = await invoke<boolean>(
-          'verify_page_access', 
-          { targetPage: page }
-        );
-        // console.log(page, isAllowed)
-        setAllowedPages(prev => ({ ...prev, [page]: isAllowed }));
-      } catch {
-        setAllowedPages(prev => ({ ...prev, [page]: false }));
-      }
-    });
-  }, []);
-
-  const sidebarPages = Object.values(AppPage).filter(
-    (page) => !PUBLIC_PAGES.includes(page)
-  );
+  const { allowedRoutes, loading } = usePermission();
+  const location = useLocation();
+  
+  if (loading) {
+    return <div className="sidebar-loading">Loading Sidebar...</div>;
+  }
+  
+  const sidebarRoutes = Object.entries(APP_ROUTES).filter(([key, route]) => {
+    return allowedRoutes.includes(key) && route.requiredPermission !== null;
+  });
   
   return (
     <div className="flex flex-col w-1/5 h-screen bg-[#375673] text-amber-50 p-5">
@@ -34,16 +22,16 @@ const Sidebar = () => {
       </div>
 
       <nav className="flex flex-col gap-2">
-        {sidebarPages.map((page) => {
-          if (!allowedPages[page]) return null;
+        {sidebarRoutes.map(([key, route]) => {
+          const isActive = location.pathname === route.path;
 
           return (
           <Link 
-            key={page}
-            to={page} 
+            key={key}
+            to={route.path} 
             className="hover:bg-[#486887] px-4 py-2 rounded transition-colors duration-200"
           >
-            {sentenceCase(page)}
+            {sentenceCase(route.name)}
           </Link>
         )})}
       </nav>

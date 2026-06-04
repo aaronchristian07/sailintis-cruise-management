@@ -1,17 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import { AppPage, usePermission } from "../misc/PermissionGuard";
 import { invoke } from "@tauri-apps/api/core";
 
 const HomePage = () => {
     const navigate = useNavigate();
-    const {setCurrentPage} = usePermission();
     const [isLoading, setIsLoading] = useState(false);
-    
-    useEffect(() => {
-        setCurrentPage(AppPage.LoginPage)
-    }, []);
-    
+
     async function handleLogout() {
         try {
             console.log("try logout");
@@ -32,10 +26,10 @@ const HomePage = () => {
         try {
             const response = await invoke('enter_crew_account', {
                 data: {
-                    crew_username: 'AO261',
+                    crewUsername: 'AO261',
                     password: 'Apple',
-                    display_name: 'AO',
-                    role_id: 3,
+                    displayName: 'AO',
+                    roleId: 3,
                 }
             });
             if (!response) {

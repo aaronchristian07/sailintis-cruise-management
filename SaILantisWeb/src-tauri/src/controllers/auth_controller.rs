@@ -1,8 +1,8 @@
 use tauri::State;
-use crate::util::permissions::AppPage;
 use crate::{AppState, SessionUser};
 use crate::dto::request_dto::{LoginCredentialsDTO};
 use crate::services::auth_service::{login_crew, login_passenger};
+use crate::services::permission_service;
 
 #[tauri::command]
 pub async fn login_user(state: State<'_, AppState>, data: LoginCredentialsDTO) -> Result<Option<SessionUser>, String> {
@@ -31,30 +31,21 @@ pub async fn logout_user(state: State<'_, AppState>) -> Result<String, String> {
 #[tauri::command]
 pub async fn verify_page_access(
     state: State<'_, AppState>,
-    target_page: String
+    target_permission: String
 ) -> Result<bool, String> {
-    println!("verifying pages access for {}...", target_page);
-    let session_guard = state.session_user.lock()
-    .map_err(|e| e.to_string())?;
-    
-    let page = match target_page.as_str() {
-        "login" => AppPage::LoginPage,
-        "register" => AppPage::RegisterPage,
-        "home" => AppPage::HomePage,
-        "create-crew-account" => AppPage::CreateCrewAccount,
-        "profile" => AppPage::ProfilePage,
-        _ => AppPage::LoginPage,
+    println!("verifying permission access for {}...", target_permission);
+
+    let role_id = {
+        let session_guard = state.session_user.lock()
+            .map_err(|e| e.to_string())?;
+        
+        match session_guard.as_ref() {
+            Some(user) => user.role_id,
+            None => return Ok(false),
+        }
     };
 
-    match session_guard.as_ref() {
-        Some(user) => {
-            let allow = page.is_allowed(&user.user_type, &user.role_name);
-            // println!("{}", allow);
-            Ok(allow)
-        },
-        None => {
-            // println!("no user");
-            Ok(false)
-        }
-    }
+    let has_access = permission_service::verify_page_access(&state.db_conn, role_id, target_permission).await?;
+
+    Ok(has_access)
 }

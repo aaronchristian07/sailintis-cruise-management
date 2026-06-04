@@ -1,6 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useEffect, useState } from "react";
-import { AppPage, usePermission } from "../misc/PermissionGuard";
+import { useState } from "react";
 
 const CreateCrewAccountPage = () => {
     const [username, setUsername] = useState("");
@@ -9,12 +8,6 @@ const CreateCrewAccountPage = () => {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
-    
-    const {setCurrentPage} = usePermission();
-    
-    useEffect(() => {
-        setCurrentPage(AppPage.CreateCrewAccount)
-    }, []);
 
     const roleOptions: string[] = [
         "Engineer",
@@ -82,7 +75,6 @@ const CreateCrewAccountPage = () => {
                     Create Crew Account
                 </h2>
                 <div className="flex flex-row items-center justify-evenly">
-                    {/* column 1 */}
                     <div className="flex flex-col gap-4 w-9/20 justify-start">
                         <div className="flex flex-col gap-[0.5vh] h-full">
                             <label
@@ -126,7 +118,6 @@ const CreateCrewAccountPage = () => {
                         </div>
                     </div>
 
-                    {/* column 2 */}
                     <div className="flex flex-col gap-4 w-9/20 justify-start">
                         <div className="flex flex-col gap-[0.5vh] h-full">
                             <label

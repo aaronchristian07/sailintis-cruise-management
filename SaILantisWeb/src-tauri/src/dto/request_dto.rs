@@ -42,12 +42,11 @@ pub struct UpdatePassengerRequest {
 
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct UpdateCrewRequest {
+pub struct UpdateCrewRequestDTO {
     pub id: Uuid,
+    pub crew_username: String,
     pub display_name: String,
-    pub profile_picture: String,
-    pub user_type: String,
+    pub password: Option<String>,
     pub role_id: i32,
     pub is_active: bool,
-    pub crew_username: String,
 }

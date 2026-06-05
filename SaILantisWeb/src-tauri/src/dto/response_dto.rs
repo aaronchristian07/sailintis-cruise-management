@@ -1,3 +1,5 @@
+use std::string;
+
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -26,4 +28,20 @@ pub struct UserResponseDTO {
     pub is_active: bool,
     pub passenger: Option<PassengerDetail>,
     pub crew: Option<CrewDetail>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateCrewResponseDTO {
+    pub crew_username: String,
+    pub display_name: String,
+    pub role_id: i32,
+    pub is_active: bool,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct RoleResponseDTO {
+    pub role_id: i32,
+    pub role_name: String,
 }

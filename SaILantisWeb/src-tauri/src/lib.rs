@@ -53,7 +53,7 @@ pub fn run() {
     let conn = database::connection::create_connection();
     
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
+    .plugin(tauri_plugin_opener::init())
         .manage(AppState {
             db_conn: conn,
             session_user: Mutex::new(None),
@@ -68,8 +68,9 @@ pub fn run() {
             controllers::user_controller::get_all_users,
             controllers::user_controller::get_user_by_id,
             controllers::user_controller::update_passenger,
-            controllers::user_controller::update_crew,
-            controllers::user_controller::delete_user
+            controllers::crew_controller::update_crew_account,
+            controllers::user_controller::delete_user,
+            controllers::roles_controller::get_all_roles
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

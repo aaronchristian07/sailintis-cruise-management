@@ -4,15 +4,13 @@ import { sentenceCase } from "../util/StringManager";
 import { APP_ROUTES, usePermission } from "../misc/PermissionGuard";
 
 const Sidebar = () => {
-  const { allowedRoutes, loading } = usePermission();
+  const { allowedRoutes } = usePermission();
   const location = useLocation();
   
-  if (loading) {
-    return <div className="sidebar-loading">Loading Sidebar...</div>;
-  }
-  
   const sidebarRoutes = Object.entries(APP_ROUTES).filter(([key, route]) => {
-    return allowedRoutes.includes(key) && route.requiredPermission !== null;
+    return allowedRoutes.includes(key) &&
+    route.requiredPermission !== null &&
+    route.inSidebar;
   });
   
   return (

@@ -2,3 +2,21 @@ export interface UpdatePassengerRequestDTO {
   id: string;
   displayName: string;
 }
+
+export interface UpdateCrewRequestDTO {
+  id: string,
+  crewUsername: string;
+  displayName: string;
+  password: string | null;
+  roleId: number;
+  isActive: boolean;
+}
+
+export interface CrewData {
+  id: string,
+  crewUsername: string;
+  displayName: string;
+  roleId: number;
+  roleName: string;
+  isActive: boolean;
+}

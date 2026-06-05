@@ -1,11 +1,11 @@
 use sea_orm::*;
 use uuid::Uuid;
-use crate::dto::request_dto::{UpdateCrewRequest, UpdatePassengerRequest};
+use crate::dto::request_dto::{UpdatePassengerRequest};
 use crate::dto::response_dto::*;
-use crate::models::users::{ActiveModel as UserActiveModel, Column as UserColumn, Entity as User, Model as UserModel};
-use crate::models::passengers::{ActiveModel as PassengerActiveModel, Column as PassengerColumn, Entity as Passenger};
-use crate::models::crew_members::{ActiveModel as CrewActiveModel, Column as CrewColumn, Entity as Crew};
-use crate::models::roles::{ActiveModel as RoleActiveModel, Column as RoleColumn, Entity as Role};
+use crate::models::users::{ActiveModel as UserActiveModel, Column as UserColumn, Entity as User};
+use crate::models::passengers::{ActiveModel as PassengerActiveModel, Entity as Passenger};
+use crate::models::crew_members::{ Entity as Crew};
+use crate::models::roles::{ Entity as Role};
 
 pub async fn get_all_user_details(
     db: &DatabaseConnection,
@@ -168,42 +168,6 @@ pub async fn update_passenger(
     passenger_active.is_vip = Set(payload.is_vip);
     passenger_active.update(db).await
         .map_err(|e| format!("update passenger profile failed {}", e))?;
-
-    self::get_user_details(db, payload.id).await
-}
-
-pub async fn update_crew(
-    db: &DatabaseConnection,
-    payload: UpdateCrewRequest
-) -> Result<UserResponseDTO, String> {
-    let user_record = User::find_by_id(payload.id)
-        .one(db)
-        .await
-        .map_err(|e| e.to_string())?
-        .ok_or_else(|| "no user with target ID".to_string())?;
-
-    let c_id = user_record.crew_member_id
-        .ok_or_else(|| "user is not crew".to_string())?;
-
-    let mut user_active: UserActiveModel = user_record.into();
-    user_active.display_name = Set(payload.display_name);
-    user_active.profile_picture = Set(payload.profile_picture);
-    user_active.user_type = Set(payload.user_type);
-    user_active.role_id = Set(payload.role_id);
-    user_active.is_active = Set(payload.is_active);
-    user_active.update(db).await
-        .map_err(|e| format!("update user (crew) failed: {}", e))?;
-
-    let crew_record = Crew::find_by_id(c_id)
-        .one(db)
-        .await
-        .map_err(|e| e.to_string())?
-        .ok_or_else(|| "get crew profiel failed".to_string())?;
-
-    let mut crew_active: CrewActiveModel = crew_record.into();
-    crew_active.crew_username = Set(payload.crew_username);
-    crew_active.update(db).await
-        .map_err(|e| format!("update crew failed: {}", e))?;
 
     self::get_user_details(db, payload.id).await
 }

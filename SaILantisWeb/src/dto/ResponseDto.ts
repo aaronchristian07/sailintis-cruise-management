@@ -10,11 +10,16 @@ export interface CrewDetail {
 export interface UserResponseDTO {
   id: string;
   displayName: string;
-  profilePicture: string | null;
+  profilePicture: string;
   userType: string;
-  roleId: string | null;
-  roleName: string | null;
+  roleId: number;
+  roleName: string;
   isActive: boolean;
   passenger: PassengerDetail | null;
   crew: CrewDetail | null;
+}
+
+export interface GetRoleResponseDTO {
+  roleId: number,
+  roleName: string,
 }

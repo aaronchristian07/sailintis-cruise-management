@@ -7,6 +7,7 @@ import ProfilePage from '../views/ProfilePage';
 import CreateCrewAccountPage from '../views/CreateCrewAccountPage';
 import ViewAccountsPage from '../views/ViewAccountsPage';
 import { useLocation } from 'react-router';
+import UpdateCrewAccount from '../views/UpdateAccountPage';
 
 export interface AppRoute {
     path: string;
@@ -14,15 +15,66 @@ export interface AppRoute {
     requiredPermission: string | null;
     component: ReactNode;
     isPublic: boolean;
+    inSidebar: boolean;
 }
 
 export const APP_ROUTES: Record<string, AppRoute> = {
-    login: { path: '/login', name: 'Login', requiredPermission: null, component: <LoginPage />, isPublic: true },
-    register: { path: '/register', name: 'Register', requiredPermission: null, component: <RegisterPage />, isPublic: true },
-    home: { path: '/home', name: 'Home', requiredPermission: 'home', component: <HomePage />, isPublic: false },
-    profile: { path: '/profile', name: 'Profile', requiredPermission: 'profile', component: <ProfilePage />, isPublic: false },
-    createCrew: { path: '/crew/create', name: 'Create Crew Account', requiredPermission: 'create-crew-account', component: <CreateCrewAccountPage />, isPublic: false },
-    viewAccounts: { path: '/accounts', name: 'View Accounts', requiredPermission: 'view-accounts', component: <ViewAccountsPage />, isPublic: false },
+    login: {
+        path: '/login',
+        name: 'Login',
+        requiredPermission: null,
+        component: <LoginPage />,
+        isPublic: true,
+        inSidebar: false
+    },
+    register: {
+        path: '/register',
+        name: 'Register',
+        requiredPermission: null,
+        component: <RegisterPage />,
+        isPublic: true,
+        inSidebar: false
+    },
+    home: {
+        path: '/home',
+        name: 'Home',
+        requiredPermission: 'home',
+        component: <HomePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    profile: {
+        path: '/profile',
+        name: 'Profile',
+        requiredPermission: 'profile',
+        component: <ProfilePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    createCrew: {
+        path: '/crew/create',
+        name: 'Create Crew Account',
+        requiredPermission: 'create-crew-account',
+        component: <CreateCrewAccountPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    viewAccounts: {
+        path: '/accounts',
+        name: 'View Accounts',
+        requiredPermission: 'view-accounts',
+        component: <ViewAccountsPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    editAccount: {
+        path: '/accounts/update',
+        name: 'Update Accounts',
+        requiredPermission: 'update-account',
+        component: <UpdateCrewAccount />,
+        isPublic: false,
+        inSidebar: false
+    }
 };
 
 interface PermissionContextType {
@@ -51,7 +103,7 @@ export function PermissionGuard({ children }: { children: React.ReactNode }) {
 
             try {
                 const isAllowed = await invoke<boolean>('verify_page_access', {
-                targetPermission: routeConfig.requiredPermission
+                    targetPermission: routeConfig.requiredPermission
                 });
                 if (isAllowed) {
                     accessible.push(routeKey);

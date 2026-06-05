@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { UserResponseDTO } from '../dto/ResponseDto';
 import { Edit2, Trash2 } from 'react-feather';
+import { useNavigate } from 'react-router';
+import { CrewData } from '../dto/RequestDto';
 
 const ViewAccountsPage = () => {
+    const navigate = useNavigate();
     const [users, setUsers] = useState<UserResponseDTO[]>([]);
     const [activeTab, setActiveTab] = useState<number>(0);
     const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         invoke<UserResponseDTO[]>('get_all_users')
@@ -19,7 +21,6 @@ const ViewAccountsPage = () => {
         })
         .catch((err) => {
             console.error(err);
-            setError('Failed to load accounts.');
             setLoading(false);
         });
     }, []);
@@ -27,17 +28,12 @@ const ViewAccountsPage = () => {
     const passengers = users.filter((user) => user.passenger !== null);
     const crew = users.filter((user) => user.crew !== null);
 
-    const handleEdit = async (user: UserResponseDTO) => {
-        try {
-            const response = await invoke<UserResponseDTO>('update_passenger', {
-                id: user.id,
-                displayName: user.displayName,
-            });
-            alert(`User updated successfully: ${response}`);
-        } catch (error) {
-            alert(`Failed to update passenger: ${error}`);
-        }
-    };
+    const handleEdit = (selectedUser: CrewData) => {
+        navigate('/accounts/update', { 
+        state: {
+            crewData: selectedUser
+        } 
+    })}
 
     const handleDelete = async (userId: string) => {
         try {
@@ -49,9 +45,11 @@ const ViewAccountsPage = () => {
     };
 
     if (loading) return <div className="p-6">Loading accounts...</div>;
-    if (error) return <div className="p-6 text-red-500">{error}</div>;
 
-    const accountItem = (user: UserResponseDTO) => (
+    const accountItem = (user: UserResponseDTO) => {
+        const crew = user.crew;
+        
+        return (
         <div 
             key={user.id} 
             className="w-full mx-auto py-4 border-t border-b border-gray-300 flex justify-between items-center"
@@ -71,26 +69,33 @@ const ViewAccountsPage = () => {
                 )}
                 <span className={`w-2.5 h-2.5 rounded-full ${user.isActive ? 'bg-green-500' : 'bg-gray-400'}`} />
                 
-                {/* Action Buttons Group */}
-                <div className="flex items-center gap-2 border-l pl-4 border-gray-200">
-                    <button
-                    onClick={() => handleEdit(user)}
-                    className="p-1 text-gray-500 hover:text-blue-600 rounded transition-colors"
-                    aria-label="Edit User"
-                    >
-                    <Edit2 size={18} />
-                    </button>
-                    <button
-                    onClick={() => handleDelete(user.id)}
-                    className="p-1 text-gray-500 hover:text-red-600 rounded transition-colors"
-                    aria-label="Delete User"
-                    >
-                    <Trash2 size={18} />
-                    </button>
-                </div>
+                {crew && (
+                    <div className="flex items-center gap-2 border-l pl-4 border-gray-200">
+                        <button
+                            onClick={() => handleEdit({
+                                id: user.id,
+                                crewUsername: crew.crewUsername,
+                                displayName: user.displayName,
+                                roleId: user.roleId,
+                                roleName: user.roleName,
+                                isActive: user.isActive
+                            })}
+                            className="p-1 text-gray-500 hover:text-blue-600 rounded transition-colors"
+                        >
+                            <Edit2 size={18} />
+                        </button>
+
+                        <button
+                            onClick={() => handleDelete(user.id)}
+                            className="p-1 text-gray-500 hover:text-red-600 rounded transition-colors"
+                        >
+                            <Trash2 size={18} />
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
-    );
+    )};
 
     return (
         <div className="p-6 max-w-5xl mx-auto">
@@ -126,9 +131,8 @@ const ViewAccountsPage = () => {
             <div className="flex flex-col">
                 {activeTab === 0 && (
                 <>
-                    {passengers.map(accountItem)}
-                    {crew.map(accountItem)}
                     {users.length === 0 && <p className="text-center text-gray-500">No accounts found.</p>}
+                    {users.map(accountItem)}
                 </>
                 )}
 

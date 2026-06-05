@@ -32,14 +32,6 @@ pub async fn update_passenger(
 }
 
 #[tauri::command]
-pub async fn update_crew(
-    state: State<'_, AppState>,
-    payload: UpdateCrewRequest,
-) -> Result<UserResponseDTO, String> {
-    user_service::update_crew(&state.db_conn, payload).await
-}
-
-#[tauri::command]
 pub async fn delete_user(
     state: State<'_, AppState>,
     id: String,

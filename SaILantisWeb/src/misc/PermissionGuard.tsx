@@ -54,7 +54,7 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     createCrew: {
         path: '/crew/create',
         name: 'Create Crew Account',
-        requiredPermission: 'create-crew-account',
+        requiredPermission: 'create_crew_account',
         component: <CreateCrewAccountPage />,
         isPublic: false,
         inSidebar: true
@@ -62,7 +62,7 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     viewAccounts: {
         path: '/accounts',
         name: 'View Accounts',
-        requiredPermission: 'view-accounts',
+        requiredPermission: 'get_all_users',
         component: <ViewAccountsPage />,
         isPublic: false,
         inSidebar: true
@@ -70,7 +70,7 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     editAccount: {
         path: '/accounts/update',
         name: 'Update Accounts',
-        requiredPermission: 'update-account',
+        requiredPermission: 'update_crew_account',
         component: <UpdateCrewAccount />,
         isPublic: false,
         inSidebar: false

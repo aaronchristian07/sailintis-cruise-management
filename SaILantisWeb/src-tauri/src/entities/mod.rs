@@ -3,6 +3,8 @@
 pub mod prelude;
 
 pub mod crew_members;
+pub mod parts;
+pub mod parts_requests;
 pub mod passengers;
 pub mod permissions;
 pub mod roles;

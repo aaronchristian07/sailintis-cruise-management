@@ -31,7 +31,7 @@ export function sentenceCase(path: string): string {
     return result;
 }
 
-function toUpperCase(word: string): string {
+export function toUpperCase(word: string): string {
     let arr: string[] = word.split("");
 
     arr[0] = arr[0].toUpperCase();

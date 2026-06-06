@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 mod database;
 pub mod util;
 pub mod models;
-pub mod models_gen;
+pub mod entities;
 pub mod controllers;
 pub use controllers::*;
 pub mod services;
@@ -77,7 +77,10 @@ pub fn run() {
             permission_controller::get_permissions_for_role,
             role_permission_controller::update_role_permissions,
             task_controller::get_tasks_for_crew,
-            task_controller::create_task
+            task_controller::create_task,
+            part_controller::get_all_parts,
+            part_request_controller::get_parts_requests_by_crew,
+            part_request_controller::create_parts_request,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

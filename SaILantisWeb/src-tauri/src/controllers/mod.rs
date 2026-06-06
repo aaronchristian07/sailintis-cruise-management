@@ -3,6 +3,8 @@ pub mod crew_controller;
 pub mod role_controller;
 pub mod role_permission_controller;
 pub mod passenger_controller;
+pub mod part_controller;
+pub mod part_request_controller;
 pub mod permission_controller;
 pub mod task_controller;
 pub mod user_controller;

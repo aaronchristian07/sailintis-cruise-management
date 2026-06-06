@@ -2,7 +2,8 @@ import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Layout from "./views/Layout";
 import { SessionProvider } from "./misc/SessionContext";
-import { APP_ROUTES, PermissionGuard } from "./misc/PermissionGuard";
+import { PermissionGuard } from "./misc/PermissionGuard";
+import { APP_ROUTES } from "./components/Routes";
 
 const App = () => {
   const routesArray = Object.values(APP_ROUTES);

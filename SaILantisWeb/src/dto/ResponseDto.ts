@@ -40,3 +40,19 @@ export interface GetTaskRequestDTO {
   crewId: number,
   date: string
 }
+
+export interface GetPartsRequestResponseDTO {
+  requestId: number;
+  location: string;
+  severity: string;
+  status: "Unprocessed" | "On Hold" | "Accepted" | "Rejected";
+  partsName: string;
+  partsCondition: string;
+}
+
+export interface GetPartsResponseDTO {
+  partId: number;
+  partName: string;
+  inventoryCount: number;
+  condition: "Faulty";
+}

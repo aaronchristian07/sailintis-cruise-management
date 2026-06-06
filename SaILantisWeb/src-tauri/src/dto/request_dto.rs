@@ -1,4 +1,4 @@
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize};
 use uuid::Uuid;
 use chrono::{NaiveDate, NaiveTime};
 
@@ -81,4 +81,14 @@ pub struct CreateTaskRequestDTO {
     pub description: Option<String>,
     pub date: NaiveDate,
     pub time: NaiveTime
+}
+
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePartsRequestDTO {
+    pub location: String,
+    pub severity: String,
+    pub parts_id: i32,
+    pub crew_id: i32,
 }

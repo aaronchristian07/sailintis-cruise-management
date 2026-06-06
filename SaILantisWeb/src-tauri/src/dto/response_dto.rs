@@ -1,20 +1,22 @@
-use serde::{Deserialize, Serialize};
+use serde::{Serialize};
 use uuid::Uuid;
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+use crate::entities::parts::PartCondition;
+
+#[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct PassengerDetail {
     pub email: String,
     pub is_vip: bool,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct CrewDetail {
     pub crew_username: String,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct UserResponseDTO {
     pub id: Uuid,
@@ -28,7 +30,7 @@ pub struct UserResponseDTO {
     pub crew: Option<CrewDetail>,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct UpdateCrewResponseDTO {
     pub crew_username: String,
@@ -37,14 +39,14 @@ pub struct UpdateCrewResponseDTO {
     pub is_active: bool,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct RoleResponseDTO {
     pub role_id: i32,
     pub role_name: String,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct GetPermissionResponseDTO {
     pub permission_id: i32,
@@ -58,4 +60,24 @@ pub struct GetTaskResponseDTO {
     pub name: String,
     pub description: Option<String>,
     pub time: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PartsRequestResponseDTO {
+    pub request_id: i32,
+    pub location: String,
+    pub severity: String,
+    pub status: String,
+    pub parts_name: String,
+    pub parts_condition: PartCondition,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GetPartResponseDTO {
+    pub part_id: i32,
+    pub part_name: String,
+    pub inventory_count: i32,
+    pub condition: PartCondition,
 }

@@ -2,7 +2,7 @@ use sea_orm::*;
 
 use crate::dto::request_dto::CreateTaskRequestDTO;
 use crate::dto::{request_dto::GetTasksRequestDTO, response_dto::GetTaskResponseDTO};
-use crate::models_gen::tasks::{ Model as TaskModel, ActiveModel as TaskActiveModel, Column as TaskColumn, Entity as Task };
+use crate::entities::tasks::{ Model as TaskModel, ActiveModel as TaskActiveModel, Column as TaskColumn, Entity as Task };
 
 pub async fn get_tasks_for_crew(
     db: &DatabaseConnection,

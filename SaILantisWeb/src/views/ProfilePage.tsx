@@ -5,12 +5,6 @@ export const ProfilePage = () => {
 
     const isVip = user?.passenger?.isVip;
 
-    // const confirm = () => {
-    //     if (user?.passenger) {
-    //         alert(`${user.displayName}, ${user.passenger.email}, ${user.passenger.isVip}`)
-    //     }
-    // }
-
     return (
         <div
             className={`flex flex-col items-center justify-center p-6 text-white rounded-xl max-w-md mx-auto w-3/4 relative shadow-2xl transition-all duration-300 ${
@@ -19,7 +13,6 @@ export const ProfilePage = () => {
                     : "bg-slate-800"
             }`}
         >
-            {/* <button onClick={confirm}>Confirm</button> */}
             {isVip && (
                 <div className="absolute top-[1rem] right-[1rem] text-white font-extrabold text-m uppercase">
                     VIP

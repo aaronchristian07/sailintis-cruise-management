@@ -28,3 +28,10 @@ export interface CreateTaskRequestDTO {
   time: string
   crewId: number
 }
+
+export interface CreatePartsRequestDTO {
+  location: string;
+  severity: "Low" | "Medium" | "High" | "Critical";
+  partsId: number;
+  crewId: number;
+}

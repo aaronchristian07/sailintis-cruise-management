@@ -1,7 +1,7 @@
 use tauri::State;
 
 use crate::{AppState, dto::{request_dto::{CreateTaskRequestDTO, GetTasksRequestDTO}, response_dto::GetTaskResponseDTO}, services::task_service};
-use crate::models_gen::tasks::{Model as TaskModel};
+use crate::entities::tasks::{Model as TaskModel};
 
 #[tauri::command]
 pub async fn get_tasks_for_crew(

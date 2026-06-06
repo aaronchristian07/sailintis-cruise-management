@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Plus, Settings, AlertTriangle, MapPin } from "react-feather";
+import { Plus, Settings, AlertTriangle, MapPin, Eye } from "react-feather";
 import { GetPartsRequestResponseDTO, GetPartsResponseDTO } from "../dto/ResponseDto";
-import { CreatePartsRequestDTO } from "../dto/RequestDto";
+import { CheckRolePermissionDTO, CreatePartsRequestDTO } from "../dto/RequestDto";
 import { useSession } from "../misc/SessionContext";
 import { toUpperCase } from "../util/StringManager";
 import { STATUS_COLORS } from "../util/Colors";
 
-const CreatePartsRequestPage = () => {
+const PartsRequestPage = () => {
     const [requests, setRequests] = useState<GetPartsRequestResponseDTO[]>([]);
     const [partOptions, setPartOptions] = useState<GetPartsResponseDTO[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -18,6 +18,7 @@ const CreatePartsRequestPage = () => {
     const [severity, setSeverity] = useState<"Low" | "Medium" | "High" | "Critical" | "">("");
     const [partsId, setPartsId] = useState<number | ''>('');
 
+    const [isChief, setIsChief] = useState<boolean>(false);
     const { user } = useSession();
 
     const getCrewId = (): number => {
@@ -27,22 +28,74 @@ const CreatePartsRequestPage = () => {
         return user.crew.id;
     }
 
-    useEffect(() => {
-        const id = getCrewId();
-        if (id > 0) {
-            fetchRequests(id);
-            fetchPartOptions();
+    const getRoleId = (): number => {
+        if (!user) {
+            return -1;
         }
+        return user.roleId;
+    }
+
+    useEffect(() => {
+        const crewId = getCrewId();
+        const roleId = getRoleId();
+
+        async function fetchAll() {
+            if (crewId > 0) {
+                const hasChiefPrivilege = await fetchChiefPrivilege(roleId);
+                if (hasChiefPrivilege) {
+                    fetchAllRequests();
+                }
+                else {
+                    fetchRequestsById(crewId);
+                }
+                fetchPartOptions();
+            }
+        }
+
+        fetchAll()
     }, [user]);
 
-    async function fetchRequests(id: number) {
+    const fetchChiefPrivilege = async (roleId: number): Promise<boolean> => {
+        const data: CheckRolePermissionDTO = {
+            roleId: roleId,
+            permissionName: "get_all_parts_requests",
+        }
+
+        try {
+            const response = await invoke<boolean>("check_permission", { data: data });
+            setIsChief(response);
+            console.log(`isChief: ${response}`);
+            return response
+        }
+        catch (err) {
+            console.error(`Fetch chief privilege error: ${err}`);
+            return false;
+        }
+    }
+
+    async function fetchRequestsById(id: number) {
         if (user)
         try {
             setLoading(true);
             const response = await invoke<GetPartsRequestResponseDTO[]>("get_parts_requests_by_crew", { crewId: id, });
             setRequests(Array.isArray(response) ? response : []);
         } catch (error) {
-            alert(`Fetch parts requests failed: ${error}`);
+            console.error(`Fetch parts requests failed: ${error}`);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    async function fetchAllRequests() {
+        if (user)
+        try {
+            setLoading(true);
+            const response = await invoke<GetPartsRequestResponseDTO[]>("get_all_parts_requests");
+            console.log("==== all req =====")
+            console.log(response)
+            setRequests(Array.isArray(response) ? response : []);
+        } catch (error) {
+            console.error(`Fetch (all) parts requests failed: ${error}`);
         } finally {
             setLoading(false);
         }
@@ -54,7 +107,7 @@ const CreatePartsRequestPage = () => {
             console.log(response);
             setPartOptions(Array.isArray(response) ? response : []);
         } catch (error) {
-            alert(`Fetch part options failed: ${error}`);
+            console.error(`Fetch part options failed: ${error}`);
         }
     }
 
@@ -79,9 +132,24 @@ const CreatePartsRequestPage = () => {
         try {
             await invoke("create_parts_request", { data: data });
             handleCancel();
-            await fetchRequests(crewId);
+            await fetchRequestsById(crewId);
         } catch (error) {
             alert(`Failed to create request: ${error}`);
+        }
+    };
+
+    const handleEdit = async (requestId: number) => {
+        try {
+            await invoke('update_request_status', {
+                data: {
+                    requestId: requestId,
+                    status: "On Hold"
+                }
+            });
+            console.log(`Request ${requestId} status updated to On Hold successfully.`);
+            fetchAllRequests();
+        } catch (error) {
+            console.error("Failed to update status:", error);
         }
     };
 
@@ -89,22 +157,40 @@ const CreatePartsRequestPage = () => {
         return (
             <div 
                 key={req.requestId} 
-                className="group w-full mx-auto py-4 border-t border-b border-gray-300 flex justify-between items-center transition-colors hover:bg-gray-200 px-2"
+                onClick={isChief
+                    ? () => handleEdit(req.requestId)
+                    : undefined
+                }
+                className="group w-full mx-auto py-4 border-t border-b border-gray-300 flex justify-between items-center transition-colors hover:bg-gray-200 px-2 cursor-pointer select-none"
             >
                 <div className="flex-1 pr-4 flex flex-col gap-1">
                     <div className="flex items-center gap-3">
                         <div 
                             className={`w-3 h-3 rounded-full ${STATUS_COLORS[req.status] || "bg-gray-400"}`} 
                         />
-                        <h3 className="font-medium text-black text-lg">{req.partsName} - {toUpperCase(req.partsCondition)}</h3>
+                        <h3 className="font-medium text-black text-lg">{req.partsName}</h3>
                     </div>
                     
-                    <div className="mt-1 text-sm text-gray-600 hidden group-hover:flex flex-wrap gap-x-6 gap-y-1 animate-fadeIn">
+                    <div className="mt-1 text-sm text-gray-600 flex flex-wrap gap-x-6 gap-y-1 animate-fadeIn">
                         <span className="flex items-center gap-1"><MapPin size={14}/> Location: {req.location}</span>
                         <span className="flex items-center gap-1"><AlertTriangle size={14}/> Severity: {req.severity}</span>
                         <span className="flex items-center gap-1"><Settings size={14}/> Status: {req.status}</span>
                     </div>
                 </div>
+
+                {isChief && (
+                    <div className="flex items-center gap-2 border-l pl-4 border-gray-200">
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation(); 
+                                handleEdit(req.requestId);
+                            }}
+                            className="p-1 text-gray-500 hover:text-blue-600 rounded transition-colors"
+                        >
+                            <Eye size={18} />
+                        </button>
+                    </div>
+                )}
             </div>
         );
     };
@@ -209,4 +295,4 @@ const CreatePartsRequestPage = () => {
     );
 }
 
-export default CreatePartsRequestPage;
+export default PartsRequestPage;

@@ -1,7 +1,8 @@
 use sea_orm::{ColumnTrait, DatabaseConnection, EntityTrait, Set, QueryFilter};
 
-use crate::dto::request_dto::{PermissionState};
+use crate::dto::request_dto::{CheckRolePermissionDTO, PermissionState};
 use crate::models::roles_permissions::{ActiveModel as RolePermissionActiveModel, Column as RolePermissionColumn, Entity as RolePermission};
+use crate::models::permissions::{Column as PermissionColumn, Entity as Permission};
 
 pub async fn update_role_permissions(
     db: &DatabaseConnection,
@@ -41,4 +42,19 @@ pub async fn update_role_permissions(
     }
     
     Ok("Role permissions successfully configured".to_string())
+}
+
+pub async fn check_role_has_permission(
+    db: &DatabaseConnection,
+    data: CheckRolePermissionDTO
+) -> Result<bool, String> {
+    let exists = RolePermission::find()
+        .filter(RolePermissionColumn::RoleId.eq(data.role_id))
+        .find_also_related(Permission)
+        .filter(PermissionColumn::Name.eq(&data.permission_name))
+        .one(db)
+        .await
+        .map_err(|e| format!("Failed to check role for permission: {}", e))?;
+
+    Ok(exists.is_some())
 }

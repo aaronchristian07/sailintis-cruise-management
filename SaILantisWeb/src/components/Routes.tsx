@@ -8,7 +8,7 @@ import ViewAccountsPage from "../views/ViewAccountsPage";
 import UpdateRolePermissionPage from "../views/UpdateRolePermissionPage";
 import ViewDailyTaskPage from "../views/ViewDailyTaskPage";
 import UpdateCrewAccount from "../views/UpdateAccountPage";
-import CreatePartsRequestPage from "../views/CreatePartsRequestPage";
+import PartsRequestPage from "../views/PartsRequestPage";
 
 export interface AppRoute {
     path: string;
@@ -93,10 +93,10 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         inSidebar: true
     },
     createPartsRequest: {
-        path: '/parts-request/create',
-        name: 'Create Parts Request',
+        path: '/parts-request',
+        name: 'Parts Request',
         requiredPermission: 'create_parts_request',
-        component: <CreatePartsRequestPage />,
+        component: <PartsRequestPage />,
         isPublic: false,
         inSidebar: true
     },

@@ -1,7 +1,7 @@
 use serde::{Serialize};
 use uuid::Uuid;
 
-use crate::entities::parts::PartCondition;
+use crate::entities::{parts::PartCondition, parts_requests::Status};
 
 #[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -68,7 +68,7 @@ pub struct PartsRequestResponseDTO {
     pub request_id: i32,
     pub location: String,
     pub severity: String,
-    pub status: String,
+    pub status: Status,
     pub parts_name: String,
     pub parts_condition: PartCondition,
 }

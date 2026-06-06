@@ -83,7 +83,6 @@ pub struct CreateTaskRequestDTO {
     pub time: NaiveTime
 }
 
-
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreatePartsRequestDTO {
@@ -91,4 +90,18 @@ pub struct CreatePartsRequestDTO {
     pub severity: String,
     pub parts_id: i32,
     pub crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CheckRolePermissionDTO {
+    pub role_id: i32,
+    pub permission_name: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdatePartsRequestDTO {
+    pub request_id: i32,
+    pub status: String,
 }

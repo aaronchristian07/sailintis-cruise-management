@@ -76,11 +76,14 @@ pub fn run() {
             permission_controller::get_all_permissions,
             permission_controller::get_permissions_for_role,
             role_permission_controller::update_role_permissions,
+            role_permission_controller::check_permission,
             task_controller::get_tasks_for_crew,
             task_controller::create_task,
             part_controller::get_all_parts,
             part_request_controller::get_parts_requests_by_crew,
             part_request_controller::create_parts_request,
+            part_request_controller::update_request_status,
+            part_request_controller::get_all_parts_requests,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

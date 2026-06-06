@@ -3,6 +3,31 @@
 use sea_orm::entity::prelude::*;
 use serde::{Deserialize, Serialize};
 
+#[derive(Clone, Debug, PartialEq, Eq, EnumIter, DeriveActiveEnum, Serialize, Deserialize)]
+#[sea_orm(rs_type = "String", db_type = "String(StringLen::N(50))")]
+pub enum Status {
+    #[sea_orm(string_value = "Unprocessed")]
+    Unprocessed,
+    #[sea_orm(string_value = "On Hold")]
+    OnHold,
+    #[sea_orm(string_value = "Accepted")]
+    Accepted,
+    #[sea_orm(string_value = "Rejected")]
+    Rejected,
+}
+
+impl Status {
+    pub fn from_str(s: &str) -> Self {
+        match s {
+            "Unprocessed" => Self::Unprocessed,
+            "On Hold" => Self::OnHold,
+            "Accepted" => Self::Accepted,
+            "Rejected" => Self::Rejected,
+            _ => Self::Unprocessed,
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, DeriveEntityModel, Eq, Serialize, Deserialize)]
 #[sea_orm(table_name = "parts_requests")]
 pub struct Model {
@@ -10,7 +35,7 @@ pub struct Model {
     pub id: i32,
     pub location: String,
     pub severity: String,
-    pub status: String,
+    pub status: Status,
     pub parts_id: i32,
     pub crew_id: i32,
 }

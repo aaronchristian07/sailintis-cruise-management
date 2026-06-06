@@ -1,7 +1,7 @@
 use tauri::State;
 use crate::AppState;
 use crate::services::part_request_service::PartRequestService;
-use crate::dto::request_dto::CreatePartsRequestDTO;
+use crate::dto::request_dto::{CreatePartsRequestDTO, UpdatePartsRequestDTO};
 use crate::dto::response_dto::PartsRequestResponseDTO;
 
 #[tauri::command]
@@ -15,6 +15,15 @@ pub async fn get_parts_requests_by_crew(
 }
 
 #[tauri::command]
+pub async fn get_all_parts_requests(
+    state: State<'_, AppState>,
+) -> Result<Vec<PartsRequestResponseDTO>, String> {
+    PartRequestService::get_all_requests(&state.db_conn)
+        .await
+        .map_err(|e| format!("Database error fetching all requests: {}", e))
+}
+
+#[tauri::command]
 pub async fn create_parts_request(
     state: State<'_, AppState>,
     data: CreatePartsRequestDTO,
@@ -23,4 +32,12 @@ pub async fn create_parts_request(
         .await
         .map(|model| format!("Successfully created request #{}", model.id))
         .map_err(|e| format!("Database execution failure creating request: {}", e))
+}
+
+#[tauri::command]
+pub async fn update_request_status(
+    state: State<'_, AppState>,
+    data: UpdatePartsRequestDTO,
+) -> Result<String, String> {
+    PartRequestService::update_status(&state.db_conn, data).await
 }

@@ -35,3 +35,8 @@ export interface CreatePartsRequestDTO {
   partsId: number;
   crewId: number;
 }
+
+export interface CheckRolePermissionDTO {
+  roleId: number;
+  permissionName: string;
+}

@@ -12,6 +12,8 @@ This template should help get you started developing with Tauri, React and Types
 `sea-orm-cli migrate refresh`
 
 ### in psql:
+BEGIN;
+
 INSERT INTO roles (name) VALUES 
 ('Passenger'),
 ('HR Manager'),
@@ -35,14 +37,6 @@ INSERT INTO roles (name) VALUES
 ('Travel Agent'),
 ('Supplier'),
 ('Port Authority Officer');
-
-insert into permissions
-(id, name)
-values
-(0, 'home'),
-(1, 'profile'),
-(2, 'create-crew-account'),
-(3, 'view-accounts');
 
 INSERT INTO roles_permissions
 (role_id, permission_id)
@@ -95,41 +89,18 @@ VALUES
 (22, 1),
 (22, 2);
 
-INSERT INTO roles (name) VALUES 
-('Passenger'),
-('HR Manager'),
-('Finance Manager'),
-('Cruise Line Executive Director'),
-('IT System Administrator'),
-('Cruise Operations Director'),
-('Ship Captain'),
-('Operations Manager'),
-('Engineer'),
-('Chief Engineer'),
-('Safety Officer'),
-('Front Desk Officer'),
-('Housekeeping Staff'),
-('Housekeeping Supervisor'),
-('Restaurant Manager'),
-('Entertainment Staff'),
-('Entertainment Manager'),
-('Medical Officer'),
-('Onboard Security Officer'),
-('Travel Agent'),
-('Supplier'),
-('Port Authority Officer');
-
 insert into permissions (name)
 values
 ('home'),
 ('profile'),
 ('create_crew_account'),
 ('get_all_users'),
-('update_crew_account');
+('update_crew_account'),
+('get_tasks_for_crew');
 
 ### optional (for after truncate): reset auto_increment start value 
 SELECT setval(
-    pg_get_serial_sequence('table_name', 'column_name'),
-    COALESCE((SELECT MAX(column_name) FROM table_name), 0) + 1,
+    pg_get_serial_sequence('permissions', 'id'),
+    COALESCE((SELECT MAX(id) FROM permissions), 0) + 1,
     false
 );

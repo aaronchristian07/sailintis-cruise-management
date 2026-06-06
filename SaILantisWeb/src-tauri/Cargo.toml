@@ -30,3 +30,4 @@ log = "0.4.30"
 migration = { path = "./migration" }
 argon2 = "0.5.3"
 uuid = { version = "1.8", features = ["v4"] }
+chrono = "0.4.45"

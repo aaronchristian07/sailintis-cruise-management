@@ -83,6 +83,20 @@ impl MigrationTrait for Migration {
                     .to_owned()
             ).await?;
 
+        manager
+            .create_table(
+                Table::create()
+                    .table(Tasks::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(Tasks::Id).integer().not_null().auto_increment().primary_key())
+                    .col(ColumnDef::new(Tasks::Name).string_len(255).not_null())
+                    .col(ColumnDef::new(Tasks::Description).text().null())
+                    .col(ColumnDef::new(Tasks::Date).date().not_null())
+                    .col(ColumnDef::new(Tasks::Time).time().not_null())
+                    .col(ColumnDef::new(Tasks::CrewId).integer().null())
+                    .to_owned()
+            ).await?;
+
         Ok(())
     }
 
@@ -104,6 +118,9 @@ impl MigrationTrait for Migration {
             .await?;
         manager
             .drop_table(Table::drop().table(RolesPermissions::Table).to_owned())
+            .await?;
+        manager
+            .drop_table(Table::drop().table(Tasks::Table).to_owned())
             .await?;
         Ok(())
     }
@@ -159,4 +176,15 @@ enum RolesPermissions {
     Table,
     RoleId,
     PermissionId
+}
+
+#[derive(Iden)]
+enum Tasks {
+    Table,
+    Id,
+    Name,
+    Description,
+    Date,
+    Time,
+    CrewId
 }

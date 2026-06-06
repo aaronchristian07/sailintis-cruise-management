@@ -28,3 +28,15 @@ export interface GetPermissionResponseDTO {
   permissionId: number,
   permissionName: string,
 }
+
+export interface GetTaskResponseDTO {
+  taskId: number,
+  name: string,
+  description: string | null,
+  time: string
+}
+
+export interface GetTaskRequestDTO {
+  crewId: number,
+  date: string
+}

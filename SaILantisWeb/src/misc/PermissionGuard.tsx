@@ -9,6 +9,7 @@ import ViewAccountsPage from '../views/ViewAccountsPage';
 import { useLocation } from 'react-router';
 import UpdateCrewAccount from '../views/UpdateAccountPage';
 import UpdateRolePermissionPage from '../views/UpdateRolePermissionPage';
+import ViewDailyTaskPage from '../views/ViewDailyTaskPage';
 
 export interface AppRoute {
     path: string;
@@ -81,6 +82,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Update Role Permissions',
         requiredPermission: 'update_role_permsission',
         component: <UpdateRolePermissionPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    viewDailyTasks: {
+        path: '/tasks',
+        name: 'Daily Tasks',
+        requiredPermission: 'get_tasks_for_crew',
+        component: <ViewDailyTaskPage />,
         isPublic: false,
         inSidebar: true
     }

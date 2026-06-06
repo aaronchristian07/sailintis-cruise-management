@@ -23,8 +23,7 @@ pub async fn register_passenger(db: &DatabaseConnection, data: PassengerRegister
         password_hash: Set(hashed_password),
         display_name: Set(data.display_name),
         user_type: Set(user_type.to_string()),
-        // role_id: Set(data.role_id),
-        role_id: Set(0),
+        role_id: Set(1),
         passenger_id: Set(Some(passenger.id)),
         crew_member_id: Set(None),
         ..Default::default()

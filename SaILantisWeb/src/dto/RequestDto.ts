@@ -20,3 +20,11 @@ export interface CrewData {
   roleName: string;
   isActive: boolean;
 }
+
+export interface CreateTaskRequestDTO {
+  name: string,
+  description: string | null,
+  date: string
+  time: string
+  crewId: number
+}

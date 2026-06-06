@@ -50,3 +50,12 @@ pub struct GetPermissionResponseDTO {
     pub permission_id: i32,
     pub permission_name: String,
 }
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GetTaskResponseDTO {
+    pub task_id: i32,
+    pub name: String,
+    pub description: Option<String>,
+    pub time: String,
+}

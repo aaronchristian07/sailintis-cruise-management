@@ -1,5 +1,6 @@
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
+use chrono::{NaiveDate, NaiveTime};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -63,4 +64,21 @@ pub struct UpdateRolePermissionRequestDTO {
 pub struct PermissionState {
     pub permission_id: i32,
     pub is_enabled: bool
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GetTasksRequestDTO {
+    pub crew_id: i32,
+    pub date: NaiveDate,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTaskRequestDTO {
+    pub crew_id: i32,
+    pub name: String,
+    pub description: Option<String>,
+    pub date: NaiveDate,
+    pub time: NaiveTime
 }

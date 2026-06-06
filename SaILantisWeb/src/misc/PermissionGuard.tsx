@@ -8,6 +8,7 @@ import CreateCrewAccountPage from '../views/CreateCrewAccountPage';
 import ViewAccountsPage from '../views/ViewAccountsPage';
 import { useLocation } from 'react-router';
 import UpdateCrewAccount from '../views/UpdateAccountPage';
+import UpdateRolePermissionPage from '../views/UpdateRolePermissionPage';
 
 export interface AppRoute {
     path: string;
@@ -74,6 +75,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <UpdateCrewAccount />,
         isPublic: false,
         inSidebar: false
+    },
+    editRoles: {
+        path: '/roles/update',
+        name: 'Update Role Permissions',
+        requiredPermission: 'update_role_permsission',
+        component: <UpdateRolePermissionPage />,
+        isPublic: false,
+        inSidebar: true
     }
 };
 

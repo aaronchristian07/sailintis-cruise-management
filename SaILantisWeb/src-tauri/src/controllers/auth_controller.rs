@@ -33,8 +33,6 @@ pub async fn verify_page_access(
     state: State<'_, AppState>,
     target_permission: String
 ) -> Result<bool, String> {
-    println!("verifying permission access for {}...", target_permission);
-
     let role_id = {
         let session_guard = state.session_user.lock()
             .map_err(|e| e.to_string())?;

@@ -50,3 +50,17 @@ pub struct UpdateCrewRequestDTO {
     pub role_id: i32,
     pub is_active: bool,
 }
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateRolePermissionRequestDTO {
+    pub role_id: i32,
+    pub permission_states: Vec<PermissionState>
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct PermissionState {
+    pub permission_id: i32,
+    pub is_enabled: bool
+}

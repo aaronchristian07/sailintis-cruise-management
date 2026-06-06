@@ -23,3 +23,8 @@ export interface GetRoleResponseDTO {
   roleId: number,
   roleName: string,
 }
+
+export interface GetPermissionResponseDTO {
+  permissionId: number,
+  permissionName: string,
+}

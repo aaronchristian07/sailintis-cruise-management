@@ -6,7 +6,7 @@ import { GetRoleResponseDTO } from "../dto/ResponseDto";
 const CreateCrewAccountPage = () => {
     const [username, setUsername] = useState("");
     const [displayName, setDisplayName] = useState("");
-    const [roleId, setRoleId] = useState(2);
+    const [roleId, setRoleId] = useState<number | ''>('');
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -29,10 +29,11 @@ const CreateCrewAccountPage = () => {
             alert("Passswords are not the same")
             return false;
         }
-        // if (role) {
-        //     alert(`"${role}" Invalid role`)
-        //     return false;
-        // }
+        if (roleId == '') {
+            alert("Select a role!");
+            return false;
+        }
+        
         return true;
     }
 
@@ -45,7 +46,7 @@ const CreateCrewAccountPage = () => {
         if (isLoading) return;
         setIsLoading(true);
         try {
-            alert(`${username}, ${password}, ${displayName}, ${roleId}: ${roleOptions[roleId]}`)
+            alert(`${username}, ${password}, ${displayName}, ${roleId}: ${roleOptions[Number(roleId)]}`)
             const response = await invoke('enter_crew_account', {
                 data: {
                     crewUsername: username,
@@ -142,6 +143,7 @@ const CreateCrewAccountPage = () => {
                                 onChange={(e) => setRoleId(Number(e.target.value))}
                                 className="px-4 py-2 rounded bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/50 w-full"
                             >
+                                <option value="" disabled>Choose a role...</option>
                                 {roleOptions.map((roleOption: GetRoleResponseDTO) => (
                                     <option key={roleOption.roleId} value={roleOption.roleId} className="text-black">
                                         {roleOption.roleName}

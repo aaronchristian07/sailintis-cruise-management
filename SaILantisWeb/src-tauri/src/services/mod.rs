@@ -4,3 +4,4 @@ pub mod user_service;
 pub mod passenger_service;
 pub mod permission_service;
 pub mod role_service;
+pub mod role_permission_service;

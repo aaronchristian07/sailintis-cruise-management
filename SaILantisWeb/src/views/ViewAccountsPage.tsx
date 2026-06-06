@@ -35,9 +35,9 @@ const ViewAccountsPage = () => {
         } 
     })}
 
-    const handleDelete = async (userId: string) => {
+    const handleDelete = async (id: string) => {
         try {
-            const response = await invoke<string>('delete_user', { userId });
+            const response = await invoke<string>('delete_user', { id });
             alert(`deleted user successfully: ${response}`);
         } catch (error) {
             console.error(`Failed to delete user: ${error}`);

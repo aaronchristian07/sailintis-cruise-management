@@ -51,3 +51,9 @@ export interface CreatePerformanceDTO {
   time_to: string;
   schedule_id: number;
 }
+
+export interface BookSeatsRequestDTO {
+  performanceId: number;
+  seatIds: number[];
+  passengerId: number;
+}

@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Plus, Calendar, Clock, MapPin, List } from "react-feather";
-import { ScheduleWithPerformancesDTO } from "../dto/ResponseDto";
+import { PerformanceResponseDTO, ScheduleWithPerformancesDTO } from "../dto/ResponseDto";
+import { useNavigate } from "react-router";
 
 const EventSchedulePage = () => {
+    const navigate = useNavigate();
+
     const [program, setProgram] = useState<ScheduleWithPerformancesDTO[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
 
@@ -72,13 +75,24 @@ const EventSchedulePage = () => {
         }
     };
 
-    const renderPerformanceItem = (perf: ScheduleWithPerformancesDTO["performances"][0]) => {
+    const handlePerformanceClick = (perf: PerformanceResponseDTO, dateStr: string) => {
+        console.log("navigating to performance");
+        navigate('/event-schedule/performance', {
+            state: {
+                performance: perf,
+                scheduleDate: dateStr
+            }
+        });
+    };
+
+    const renderPerformanceItem = (perf: ScheduleWithPerformancesDTO["performances"][0], dateStr: string) => {
         const displayFrom = perf.timeFrom.substring(0, 5);
         const displayTo = perf.timeTo.substring(0, 5);
 
         return (
             <div 
-                key={perf.performance_id}
+                key={perf.performanceId}
+                onClick={() => handlePerformanceClick(perf, dateStr)}
                 className="flex items-center justify-between py-3 px-4 bg-white border border-gray-100 rounded-xl shadow-sm hover:border-gray-300 transition-all select-none"
             >
                 <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-6">
@@ -241,7 +255,7 @@ const EventSchedulePage = () => {
                         ) : (
                             day.performances.map((perf, index) => (
                                 <div key={index}> 
-                                    {renderPerformanceItem(perf)}
+                                    {renderPerformanceItem(perf, day.date)}
                                 </div>
                             ))
                         )}

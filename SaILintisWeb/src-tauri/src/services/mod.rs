@@ -10,3 +10,4 @@ pub mod task_service;
 pub mod user_service;
 pub mod event_schedule_service;
 pub mod performance_service;
+pub mod performance_seat_service;

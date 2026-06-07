@@ -10,3 +10,4 @@ pub mod task_controller;
 pub mod user_controller;
 pub mod event_schedule_controller;
 pub mod performance_controller;
+pub mod performance_seat_controller;

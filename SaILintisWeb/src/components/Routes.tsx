@@ -11,6 +11,7 @@ import UpdateCrewAccount from "../views/UpdateAccountPage";
 import PartsRequestPage from "../views/PartsRequestPage";
 import PartsRequestDetailPage from "../views/PartsRequestDetailPage";
 import EventSchedulePage from "../views/EventSchedulePage";
+import PerformanceSeatingPage from "../views/PerformanceSeatingPage";
 
 export interface AppRoute {
     path: string;
@@ -113,9 +114,17 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     eventSchedule: {
         path: '/event-schedule',
         name: 'Event Schedule',
-        requiredPermission: 'enter_schedule',
+        requiredPermission: 'get_event_performances',
         component: <EventSchedulePage />,
         isPublic: false,
         inSidebar: true
+    },
+    performanceDetail: {
+        path: '/event-schedule/performance',
+        name: 'Update Event Schedule',
+        requiredPermission: 'update_performance',
+        component: <PerformanceSeatingPage />,
+        isPublic: false,
+        inSidebar: false
     },
 };

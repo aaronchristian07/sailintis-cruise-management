@@ -59,7 +59,7 @@ export interface GetPartsResponseDTO {
 }
 
 export interface PerformanceResponseDTO {
-  performance_id: number;
+  performanceId: number;
   venue: string;
   timeFrom: string;
   timeTo: string;
@@ -69,4 +69,19 @@ export interface ScheduleWithPerformancesDTO {
   scheduleId: number;
   date: string;
   performances: PerformanceResponseDTO[];
+}
+
+export interface PerformanceSeatDTO {
+  seatId: number;
+  performanceId: number;
+  rowIndex: number;
+  colIndex: number;
+  seatLabel: string;
+  isOccupied: boolean;
+  occupiedByPassengerId: number | null;
+}
+
+export interface PerformanceDetailDTO {
+  performance: PerformanceResponseDTO;
+  scheduleDate: string;
 }

@@ -11,3 +11,4 @@ pub use super::tasks::Entity as Tasks;
 pub use super::users::Entity as Users;
 pub use super::event_schedule::Entity as EventSchedule;
 pub use super::performance::Entity as Performance;
+pub use super::performance_seats::Entity as PerformanceSeats;

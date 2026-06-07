@@ -6,7 +6,7 @@ use crate::{dto::request_dto::CreatePerformanceDTO, models::{
 pub async fn create_performance(
     db: &DatabaseConnection,
     data: CreatePerformanceDTO,
-) -> Result<PerformanceModel, String> {
+) -> Result<i32, String> {
     let active_performance = PerformanceActiveModel {
         venue: Set(data.venue),
         time_from: Set(data.time_from),
@@ -20,5 +20,5 @@ pub async fn create_performance(
         .await
         .map_err(|e| format!("Failed to create performance: {}", e))?;
 
-    Ok(performance)
+    Ok(performance.performance_id)
 }

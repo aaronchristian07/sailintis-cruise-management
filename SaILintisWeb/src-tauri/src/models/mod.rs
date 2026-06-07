@@ -11,3 +11,4 @@ pub mod roles_permissions;
 pub mod tasks;
 pub mod event_schedule;
 pub mod performance;
+pub mod performance_seats;

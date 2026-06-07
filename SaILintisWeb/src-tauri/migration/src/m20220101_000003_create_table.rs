@@ -38,16 +38,64 @@ impl MigrationTrait for Migration {
             )
             .await?;
 
+        manager
+            .create_table(
+                Table::create()
+                    .table(PerformanceSeats::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(PerformanceSeats::SeatId)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(PerformanceSeats::PerformanceId).integer().not_null())
+                    .col(ColumnDef::new(PerformanceSeats::RowIndex).integer().not_null())
+                    .col(ColumnDef::new(PerformanceSeats::ColIndex).integer().not_null())
+                    .col(ColumnDef::new(PerformanceSeats::IsOccupied).boolean().not_null().default(false))
+                    .col(ColumnDef::new(PerformanceSeats::OccupiedByPassengerId).integer().null())
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_performance_seats_performance")
+                            .from(PerformanceSeats::Table, PerformanceSeats::PerformanceId)
+                            .to(Performance::Table, Performance::PerformanceId)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .index(
+                        Index::create()
+                            .name("uq_performance_seat_coordinates")
+                            .unique()
+                            .col(PerformanceSeats::PerformanceId)
+                            .col(PerformanceSeats::RowIndex)
+                            .col(PerformanceSeats::ColIndex),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .name("idx_performance_seats_perf_lookup")
+                    .table(PerformanceSeats::Table)
+                    .col(PerformanceSeats::PerformanceId)
+                    .to_owned(),
+            )
+            .await?;
+        
         Ok(())
     }
-
+    
     async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
         manager
             .drop_table(Table::drop().table(Performance::Table).to_owned())
             .await?;
-
         manager
             .drop_table(Table::drop().table(EventSchedule::Table).to_owned())
+            .await?;
+        manager
+            .drop_table(Table::drop().table(PerformanceSeats::Table).to_owned())
             .await?;
 
         Ok(())
@@ -69,4 +117,15 @@ enum Performance {
     TimeFrom,
     TimeTo,
     ScheduleId,
+}
+
+#[derive(DeriveIden)]
+enum PerformanceSeats {
+    Table,
+    SeatId,
+    PerformanceId,
+    RowIndex,
+    ColIndex,
+    IsOccupied,
+    OccupiedByPassengerId,
 }

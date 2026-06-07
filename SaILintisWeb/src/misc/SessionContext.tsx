@@ -1,4 +1,3 @@
-// context/SessionContext.tsx
 import { createContext, useContext, useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 

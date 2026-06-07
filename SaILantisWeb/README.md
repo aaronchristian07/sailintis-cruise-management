@@ -98,6 +98,17 @@ values
 ('update_crew_account'),
 ('get_tasks_for_crew');
 
+insert into parts (name, inventory_count, condition) values
+('Piston Rings', 10, 'New'),
+('Piston Rings', 3, 'Used'),
+('Piston Rings', 5, 'Damaged'),
+('Bearings', 100, 'New'),
+('Bearings', 50, 'Used'),
+('Bearings', 20, 'Damaged'),
+('Mechanical Seals', 67, 'New'),
+('Mechanical Seals', 21, 'Used'),
+('Mechanical Seals', 9, 'Damaged');
+
 ### optional (for after truncate): reset auto_increment start value 
 SELECT setval(
     pg_get_serial_sequence('permissions', 'id'),

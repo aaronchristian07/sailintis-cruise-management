@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Plus, Settings, AlertTriangle, MapPin, Eye } from "react-feather";
-import { GetPartsRequestResponseDTO, GetPartsResponseDTO } from "../dto/ResponseDto";
+import { GetPartsRequestResponseDTO } from "../dto/ResponseDto";
 import { CheckRolePermissionDTO, CreatePartsRequestDTO } from "../dto/RequestDto";
 import { useSession } from "../misc/SessionContext";
 import { STATUS_COLORS } from "../util/Colors";
+import { useNavigate } from "react-router";
 
 const PartsRequestPage = () => {
+    const navigate = useNavigate();
+
     const [requests, setRequests] = useState<GetPartsRequestResponseDTO[]>([]);
     const [partOptions, setPartOptions] = useState<string[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -135,23 +138,32 @@ const PartsRequestPage = () => {
         }
     };
 
-    const handleEdit = async (requestId: number) => {
-        if (!confirm("Process request?")) {   
-            return;
+    const handleEdit = async (request: GetPartsRequestResponseDTO) => {
+        if (request.status !== "Unprocessed" && request.status !== "OnHold") return;
+        if (request.status === "Unprocessed") {
+            if (!confirm("Process request?")) {
+                return;
+            }
+            try {
+                await invoke('update_request_status', {
+                    data: {
+                        requestId: request.requestId,
+                        status: "On Hold"
+                    }
+                });
+                console.log(`Request ${request.requestId} status updated to On Hold successfully.`);
+                fetchAllRequests();
+            } catch (error) {
+                console.error("Failed to update status:", error);
+            }
         }
 
-        try {
-            await invoke('update_request_status', {
-                data: {
-                    requestId: requestId,
-                    status: "On Hold"
-                }
-            });
-            console.log(`Request ${requestId} status updated to On Hold successfully.`);
-            fetchAllRequests();
-        } catch (error) {
-            console.error("Failed to update status:", error);
-        }
+        console.log("nav to req detail");
+        console.log(request)
+        navigate('/parts-request/detail', { 
+        state: {
+            request: request
+        }})
     };
 
     const requestItem = (req: GetPartsRequestResponseDTO) => {
@@ -159,7 +171,7 @@ const PartsRequestPage = () => {
             <div 
                 key={req.requestId} 
                 onClick={isChief
-                    ? () => handleEdit(req.requestId)
+                    ? () => handleEdit(req)
                     : undefined
                 }
                 className="group w-full mx-auto py-4 border-t border-b border-gray-300 flex justify-between items-center transition-colors hover:bg-gray-200 px-2 cursor-pointer select-none"
@@ -183,19 +195,7 @@ const PartsRequestPage = () => {
                     </p>
                 </div>
 
-                {isChief && (
-                    <div className="flex items-center gap-2 border-l pl-4 border-gray-200">
-                        <button
-                            onClick={(e) => {
-                                e.stopPropagation(); 
-                                handleEdit(req.requestId);
-                            }}
-                            className="p-1 text-gray-500 hover:text-blue-600 rounded transition-colors"
-                        >
-                            <Eye size={18} />
-                        </button>
-                    </div>
-                )}
+                <Eye size={18} />
             </div>
         );
     };

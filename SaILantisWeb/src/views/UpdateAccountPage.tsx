@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useLocation, useNavigate } from 'react-router';
-import { CrewData, UpdateCrewRequestDTO } from '../dto/RequestDto';
+import { CrewData } from '../dto/RequestDto';
 import { getRoleOptions } from '../util/Roles';
 import { GetRoleResponseDTO } from '../dto/ResponseDto';
 

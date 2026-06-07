@@ -45,7 +45,7 @@ export interface GetPartsRequestResponseDTO {
   requestId: number;
   location: string;
   severity: string;
-  status: "Unprocessed" | "On Hold" | "Accepted" | "Rejected";
+  status: "Unprocessed" | "On Hold" | "OnHold" | "Accepted" | "Rejected";
   partsName: string;
   partsCondition: string;
   crewUsername: string;

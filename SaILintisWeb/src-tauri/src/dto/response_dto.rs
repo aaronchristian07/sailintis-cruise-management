@@ -3,6 +3,7 @@ use serde::{Serialize};
 use uuid::Uuid;
 
 use crate::models::{parts::PartCondition, parts_requests::Status};
+use crate::{models::performance_seats::{Model as PerformanceSeatModel}};
 
 #[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -99,4 +100,13 @@ pub struct ScheduleWithPerformancesDTO {
     pub schedule_id: i32,
     pub date: NaiveDate,
     pub performances: Vec<PerformanceResponseDTO>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PerformanceSeatsResponseDTO {
+    pub total_seats: usize,
+    pub occupied_seats: usize,
+    pub vacant_seats: usize,
+    pub seats: Vec<PerformanceSeatModel>,
 }

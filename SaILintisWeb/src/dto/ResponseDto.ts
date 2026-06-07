@@ -71,7 +71,7 @@ export interface ScheduleWithPerformancesDTO {
   performances: PerformanceResponseDTO[];
 }
 
-export interface PerformanceSeatDTO {
+export interface SeatData {
   seatId: number;
   performanceId: number;
   rowIndex: number;
@@ -79,6 +79,13 @@ export interface PerformanceSeatDTO {
   seatLabel: string;
   isOccupied: boolean;
   occupiedByPassengerId: number | null;
+}
+
+export interface PerformanceSeatDTO {
+  totalSeats: number,
+  occupiedSeats: number,
+  vacantSeats: number,
+  seats: SeatData[],
 }
 
 export interface PerformanceDetailDTO {

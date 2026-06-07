@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Plus, Settings, AlertTriangle, MapPin, Eye } from "react-feather";
 import { GetPartsRequestResponseDTO } from "../dto/ResponseDto";
-import { CheckRolePermissionDTO, CreatePartsRequestDTO } from "../dto/RequestDto";
+import { CreatePartsRequestDTO } from "../dto/RequestDto";
 import { useSession } from "../misc/SessionContext";
 import { STATUS_COLORS } from "../util/Colors";
 import { useNavigate } from "react-router";
+import { fetchAdminPrivilege } from "../util/Roles";
 
 const PartsRequestPage = () => {
     const navigate = useNavigate();
@@ -43,7 +44,8 @@ const PartsRequestPage = () => {
 
         async function fetchAll() {
             if (crewId > 0) {
-                const hasChiefPrivilege = await fetchChiefPrivilege(roleId);
+                const hasChiefPrivilege = await fetchAdminPrivilege(roleId, "get_all_parts_requests");
+                setIsChief(hasChiefPrivilege);
                 if (hasChiefPrivilege) {
                     fetchAllRequests();
                 }
@@ -56,25 +58,7 @@ const PartsRequestPage = () => {
 
         fetchAll()
     }, [user]);
-
-    const fetchChiefPrivilege = async (roleId: number): Promise<boolean> => {
-        const data: CheckRolePermissionDTO = {
-            roleId: roleId,
-            permissionName: "get_all_parts_requests",
-        }
-
-        try {
-            const response = await invoke<boolean>("check_permission", { data: data });
-            setIsChief(response);
-            console.log(`isChief: ${response}`);
-            return response
-        }
-        catch (err) {
-            console.error(`Fetch chief privilege error: ${err}`);
-            return false;
-        }
-    }
-
+    
     async function fetchRequestsById(id: number) {
         if (user)
         try {
@@ -195,7 +179,7 @@ const PartsRequestPage = () => {
                     </p>
                 </div>
 
-                <Eye size={18} />
+                {isChief && <Eye size={18} />}
             </div>
         );
     };

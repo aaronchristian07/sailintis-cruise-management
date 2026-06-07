@@ -3,9 +3,14 @@ import { invoke } from "@tauri-apps/api/core";
 import { Plus, Calendar, Clock, MapPin, List } from "react-feather";
 import { PerformanceResponseDTO, ScheduleWithPerformancesDTO } from "../dto/ResponseDto";
 import { useNavigate } from "react-router";
+import { useSession } from "../misc/SessionContext";
+import { fetchAdminPrivilege, getRoleId } from "../util/Roles";
 
 const EventSchedulePage = () => {
     const navigate = useNavigate();
+    const { user } = useSession();
+
+    const [isManager, setIsManager] = useState<boolean>(false);
 
     const [program, setProgram] = useState<ScheduleWithPerformancesDTO[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -21,6 +26,21 @@ const EventSchedulePage = () => {
     useEffect(() => {
         fetchEventProgram();
     }, []);
+
+    useEffect(() => {
+        const roleId = getRoleId(user);
+        
+        async function fetchAll() {
+            if (roleId > 0) {
+                const privilegeA = await fetchAdminPrivilege(roleId, "enter_schedule");
+                const privilegeB = await fetchAdminPrivilege(roleId, "enter_performance");
+                const hasManagerPrivilege = privilegeA && privilegeB;
+                setIsManager(hasManagerPrivilege);
+            }
+        }
+        fetchAll()
+
+    }, [user])
 
     const fetchEventProgram = async () => {
         try {
@@ -120,11 +140,11 @@ const EventSchedulePage = () => {
 
             <div className="border-b border-gray-200 mb-6 w-full" />
 
-            <div className="flex flex-col mb-6">
-                <button
+            <div className="flex flex-col">
+                {isManager && <button
                     disabled={isCreatingSchedule}
                     onClick={() => setIsCreatingSchedule(true)}
-                    className={`flex items-center gap-2 font-medium px-4 py-2 rounded-lg transition-all w-fit ${
+                    className={`flex items-center gap-2 font-medium px-4 py-2 mb-6 rounded-lg transition-all w-fit ${
                         isCreatingSchedule 
                             ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200" 
                             : "bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
@@ -132,7 +152,7 @@ const EventSchedulePage = () => {
                 >
                     <Plus size={16} />
                     <span>Add New Event Date</span>
-                </button>
+                </button>}
 
                 {isCreatingSchedule && (
                     <div className="mt-4 bg-gray-50 border border-gray-300 rounded-xl p-5 animate-fadeIn shadow-sm max-w-md">
@@ -192,13 +212,13 @@ const EventSchedulePage = () => {
                             </h2>
                         </div>
 
-                        <button
+                        {isManager && <button
                             onClick={() => setActiveScheduleIdForPerformance(day.scheduleId)}
                             className="flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-white border border-blue-200 px-3 py-1.5 rounded-lg shadow-sm hover:bg-blue-50 transition-colors w-fit"
                         >
                             <Plus size={14} />
                             <span>Add Performance</span>
-                        </button>
+                        </button>}
                     </div>
 
                     {activeScheduleIdForPerformance === day.scheduleId && (

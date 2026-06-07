@@ -1,5 +1,12 @@
-use crate::models::performance_seats::{Model as PerformanceSeatModel, ActiveModel as PerformanceSeatActiveModel, Column as PerformanceSeatsColumn, Entity as PerformanceSeat};
-use sea_orm::{DatabaseConnection, EntityTrait, Set, QueryFilter, QueryOrder, ColumnTrait};
+use crate::{dto::{request_dto::BookSeatsRequestDTO, response_dto::PerformanceSeatsResponseDTO},
+    models::performance_seats::{
+        ActiveModel as PerformanceSeatActiveModel,
+        Column as PerformanceSeatsColumn,
+        Entity as PerformanceSeat,
+        Model as PerformanceSeatModel
+    }
+};
+use sea_orm::{ActiveModelTrait, ColumnTrait, DatabaseConnection, EntityTrait, QueryFilter, QueryOrder, Set, TransactionTrait};
 
 pub async fn generate_seats_for_performance(
     db: &DatabaseConnection,
@@ -29,16 +36,73 @@ pub async fn generate_seats_for_performance(
     Ok(())
 }
 
-
 pub async fn get_seats_by_performance_id(
     db: &DatabaseConnection,
     performance_id: i32,
-) -> Result<Vec<PerformanceSeatModel>, String> {
-    PerformanceSeat::find()
+) -> Result<PerformanceSeatsResponseDTO, String> {
+    let seats = PerformanceSeat::find()
         .filter(PerformanceSeatsColumn::PerformanceId.eq(performance_id))
         .order_by_asc(PerformanceSeatsColumn::RowIndex)
         .order_by_asc(PerformanceSeatsColumn::ColIndex)
         .all(db)
         .await
-        .map_err(|e| format!("Failed to retrieve seats for performance: {}", e))
+        .map_err(|e| format!("Failed to retrieve seats for performance: {}", e))?;
+
+    let total_seats = seats.len();
+    let occupied_seats = seats.iter().filter(|seat| seat.is_occupied).count();
+    let vacant_seats = total_seats - occupied_seats;
+
+    Ok(PerformanceSeatsResponseDTO {
+        total_seats,
+        occupied_seats,
+        vacant_seats,
+        seats,
+    })
+}
+
+pub async fn book_performance_seats_transaction(
+    db: &DatabaseConnection,
+    data: BookSeatsRequestDTO,
+) -> Result<(), String> {
+    let txn = db
+        .begin()
+        .await
+        .map_err(|e| format!("Failed to initialize database transaction: {}", e))?;
+
+    let target_seats = PerformanceSeat::find()
+        .filter(PerformanceSeatsColumn::PerformanceId.eq(data.performance_id))
+        .filter(PerformanceSeatsColumn::SeatId.is_in(data.seat_ids.clone()))
+        .all(&txn)
+        .await
+        .map_err(|e| format!("Failed to verify targeted seats: {}", e))?;
+
+    if target_seats.len() != data.seat_ids.len() {
+        return Err("some of the seats to be booked do not exist".to_string());
+    }
+
+    for seat in &target_seats {
+        if seat.is_occupied {
+            return Err(format!(
+                "seat slot(s) already occupied"
+            ));
+        }
+    }
+
+    for seat in target_seats {
+        let mut active_seat: PerformanceSeatActiveModel = seat.into();
+        
+        active_seat.is_occupied = Set(true);
+        active_seat.occupied_by_passenger_id = Set(Some(data.passenger_id));
+
+        active_seat
+            .update(&txn)
+            .await
+            .map_err(|e| format!("Failed to update state for seat: {}", e))?;
+    }
+
+    txn.commit()
+        .await
+        .map_err(|e| format!("Failed to commit seat reservation transaction: {}", e))?;
+
+    Ok(())
 }

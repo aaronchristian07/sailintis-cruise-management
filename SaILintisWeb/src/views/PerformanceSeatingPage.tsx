@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { invoke } from "@tauri-apps/api/core";
 import { ArrowLeft, CheckCircle } from "react-feather";
 import { useSession } from "../misc/SessionContext";
-import { PerformanceDetailDTO, PerformanceSeatDTO } from "../dto/ResponseDto";
+import { PerformanceDetailDTO, PerformanceSeatDTO, SeatData } from "../dto/ResponseDto";
 import { BookSeatsRequestDTO } from "../dto/RequestDto";
 
 const PerformanceSeatingPage = () => {
@@ -13,7 +13,7 @@ const PerformanceSeatingPage = () => {
 
     const castedState = location.state as PerformanceDetailDTO | null;
 
-    const [seats, setSeats] = useState<PerformanceSeatDTO[]>([]);
+    const [allSeats, setAllSeats] = useState<PerformanceSeatDTO | null>(null);
     const [selectedSeatIds, setSelectedSeatIds] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [isSaving, setIsSaving] = useState<boolean>(false);
@@ -34,11 +34,21 @@ const PerformanceSeatingPage = () => {
         return user.passenger.id;
     }
 
+    const passengerId = useMemo(() => {
+        return getPassengerId();
+    }, [user])
+
     const fetchPerformanceSeats = async (perfId: number) => {
         try {
             setLoading(true);
-            const response = await invoke<PerformanceSeatDTO[]>("get_seats_for_performance", { performanceId: perfId });
-            setSeats(Array.isArray(response) ? response : []);
+            const response = await invoke<PerformanceSeatDTO>("get_seats_for_performance", { performanceId: perfId });
+            console.log(response);
+            if (response && Array.isArray(response.seats)) {
+                setAllSeats(response);
+            } else {
+                console.warn("Received invalid seat data structure:", response);
+                setAllSeats(null);
+            }        
         } catch (error) {
             console.error(`Failed to fetch performance layout: ${error}`);
         } finally {
@@ -63,7 +73,7 @@ const PerformanceSeatingPage = () => {
     const displayFrom = performance.timeFrom.substring(0, 5);
     const displayTo = performance.timeTo.substring(0, 5);
 
-    const handleSeatClick = (seat: PerformanceSeatDTO) => {
+    const handleSeatClick = (seat: PerformanceSeatDTO['seats'][0]) => {
         if (seat.isOccupied) return;
 
         setSelectedSeatIds((prev) =>
@@ -86,7 +96,7 @@ const PerformanceSeatingPage = () => {
         try {
             setIsSaving(true);
             await invoke("book_performance_seats", { data });
-            alert("Seats successfully registered to your pass profile!");
+            alert("Seats successfully booked!");
             setSelectedSeatIds([]);
             await fetchPerformanceSeats(performance.performanceId);
         } catch (error) {
@@ -96,24 +106,35 @@ const PerformanceSeatingPage = () => {
         }
     };
 
-    const getSeatColorClass = (seat: PerformanceSeatDTO) => {
-        if (seat.isOccupied) return "bg-red-500 text-white cursor-not-allowed";
-        if (selectedSeatIds.includes(seat.seatId)) return "bg-yellow-400 text-black font-bold scale-105 animate-pulse";
+    const getSeatColorClass = (seat: PerformanceSeatDTO['seats'][0]) => {
+        if (seat.isOccupied && user && seat.occupiedByPassengerId === passengerId)
+            return "bg-sky-500 text-white font-bold ring-2 ring-sky-600 shadow-md scale-100 hover:scale-105 cursor-default transition-transform";
+        
+        if (seat.isOccupied)
+            return "bg-red-500 text-white cursor-not-allowed";
+        
+        if (selectedSeatIds.includes(seat.seatId))
+            return "bg-yellow-400 text-black font-bold scale-105 animate-pulse";
+
         return "bg-emerald-500 text-white hover:bg-emerald-600 cursor-pointer hover:scale-105";
     };
     
     const gridMatrix = useMemo(() => {
-        if (!seats || seats.length === 0) return [];
+        if (!allSeats || !allSeats.seats || allSeats.seats.length === 0) return [];
 
         return Array.from({ length: 5 }, (_, i) => {
             const rowNum = i + 1;
+
             return Array.from({ length: 15 }, (_, j) => {
                 const colNum = j + 1;
-                return seats.find((s) => s.rowIndex === rowNum && s.colIndex === colNum);
-            }).filter(Boolean) as PerformanceSeatDTO[];
+
+                return allSeats.seats.find(
+                    (s: SeatData) => s.rowIndex === rowNum && s.colIndex === colNum
+                );
+            }).filter(Boolean) as SeatData[];
         });
-    }, [seats]);
-     
+    }, [allSeats]);
+
 
     const generateSeatLabel = (rowIndex: number, colIndex: number): string => {
         const rowLetter = String.fromCharCode(64 + rowIndex); 
@@ -121,11 +142,8 @@ const PerformanceSeatingPage = () => {
         return `${rowLetter}-${colNumber}`;
     };
 
-    console.log("grid matrix:", {
-        totalSeatsInState: seats.length,
-        gridMatrixRowsGenerated: gridMatrix.length,
-        rawMatrixData: gridMatrix
-    });
+
+    console.log(gridMatrix);
 
     return (
         <div className="flex flex-col p-6 max-w-6xl mx-auto w-full min-h-screen select-none">

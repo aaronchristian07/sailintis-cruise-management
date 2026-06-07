@@ -120,3 +120,11 @@ pub struct CreatePerformanceDTO {
     pub time_to: NaiveTime,
     pub schedule_id: i32,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BookSeatsRequestDTO {
+    pub performance_id: i32,
+    pub seat_ids: Vec<i32>,
+    pub passenger_id: i32,
+}

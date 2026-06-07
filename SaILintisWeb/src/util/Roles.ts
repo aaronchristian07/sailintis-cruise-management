@@ -1,5 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { GetPermissionResponseDTO, GetRoleResponseDTO } from "../dto/ResponseDto";
+import { CheckRolePermissionDTO } from "../dto/RequestDto";
+import { SessionUser } from "../misc/SessionContext";
 
 export async function getRoleOptions(): Promise<GetRoleResponseDTO[]> {
     try {
@@ -41,4 +43,27 @@ export async function getRolePermissions(roleId: number): Promise<GetPermissionR
         console.error("Failed to fetch role_permissions:", error);
         return [];
     }
+}
+
+export const fetchAdminPrivilege = async (roleId: number, permissionName: string): Promise<boolean> => {
+    const data: CheckRolePermissionDTO = {
+        roleId: roleId,
+        permissionName: permissionName,
+    }
+
+    try {
+        const response = await invoke<boolean>("check_permission", { data: data });
+        return response
+    }
+    catch (err) {
+        console.error(`Fetch chief privilege error: ${err}`);
+        return false;
+    }
+}
+
+export const getRoleId = (user: SessionUser | null): number => {
+    if (!user) {
+        return -1;
+    }
+    return user.roleId;
 }

@@ -88,6 +88,7 @@ pub fn run() {
             event_schedule_controller::get_event_performances,
             performance_controller::enter_performance,
             performance_seat_controller::get_seats_for_performance,
+            performance_seat_controller::book_performance_seats,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

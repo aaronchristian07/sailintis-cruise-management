@@ -1,20 +1,25 @@
 use sea_orm::*;
 use crate::{dto::{request_dto::{CreatePartsRequestDTO, UpdatePartsRequestDTO}, response_dto::PartsRequestResponseDTO}, entities::parts_requests::Status};
-use crate::entities::{parts, parts_requests};
+use crate::entities::{parts, parts_requests, crew_members};
 
 pub struct PartRequestService;
 
 impl PartRequestService {
     pub async fn get_all_requests(db: &DatabaseConnection) -> Result<Vec<PartsRequestResponseDTO>, DbErr> {
         let results = parts_requests::Entity::find()
-            .find_also_related(parts::Entity)
+            .find_also_related(parts::Entity) 
+            .find_also_related(crew_members::Entity) 
             .order_by_desc(parts::Column::Name)
             .all(db)
             .await?;
 
         let requests = results
             .into_iter()
-            .filter_map(|(req, related_part)| {
+            .filter_map(|(req, related_part, related_crew)| {
+                let crew_username = related_crew
+                    .map(|c| c.crew_username)
+                    .unwrap_or_else(|| String::from("Unknown"));
+
                 related_part.map(|part| PartsRequestResponseDTO {
                     request_id: req.id,
                     location: req.location,
@@ -22,6 +27,7 @@ impl PartRequestService {
                     status: req.status,
                     parts_name: part.name,
                     parts_condition: part.condition,
+                    crew_username: crew_username,
                 })
             })
             .collect();
@@ -36,12 +42,19 @@ impl PartRequestService {
         let results = parts_requests::Entity::find()
             .filter(parts_requests::Column::CrewId.eq(crew_id))
             .find_also_related(parts::Entity)
+            .find_also_related(crew_members::Entity)
             .all(db)
             .await?;
 
         let mut dtos = Vec::new();
-        for (req, related_part) in results {
+        
+        for (req, related_part, related_crew) in results {
             if let Some(part) = related_part {
+                
+                let crew_username = related_crew
+                    .map(|c| c.crew_username)
+                    .unwrap_or_else(|| String::from("Unknown"));
+
                 dtos.push(PartsRequestResponseDTO {
                     request_id: req.id,
                     location: req.location,
@@ -49,6 +62,7 @@ impl PartRequestService {
                     status: req.status,
                     parts_name: part.name,
                     parts_condition: part.condition,
+                    crew_username: crew_username,
                 });
             }
         }

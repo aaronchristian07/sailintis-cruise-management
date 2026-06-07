@@ -50,11 +50,26 @@ pub enum Relation {
         on_delete = "Cascade"
     )]
     Parts,
+
+    #[sea_orm(
+        belongs_to = "super::crew_members::Entity",
+        from = "Column::CrewId",
+        to = "super::crew_members::Column::Id",
+        on_update = "Cascade",
+        on_delete = "Cascade"
+    )]
+    CrewMembers,
 }
 
 impl Related<super::parts::Entity> for Entity {
     fn to() -> RelationDef {
         Relation::Parts.def()
+    }
+}
+
+impl Related<super::crew_members::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::CrewMembers.def()
     }
 }
 

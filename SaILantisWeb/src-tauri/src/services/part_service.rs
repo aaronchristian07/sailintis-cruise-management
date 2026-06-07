@@ -20,4 +20,17 @@ impl PartService {
             })
             .collect())
     }
+
+    pub async fn get_unique_part_names(db: &DatabaseConnection) -> Result<Vec<String>, DbErr> {
+        let part_names = parts::Entity::find()
+            .select_only()
+            .column(parts::Column::Name)
+            .distinct()
+            .order_by_asc(parts::Column::Name)
+            .into_tuple::<String>()
+            .all(db)
+            .await?;
+
+        Ok(part_names)
+    }
 }

@@ -71,6 +71,7 @@ pub struct PartsRequestResponseDTO {
     pub status: Status,
     pub parts_name: String,
     pub parts_condition: PartCondition,
+    pub crew_username: String,
 }
 
 #[derive(Serialize)]

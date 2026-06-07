@@ -48,11 +48,12 @@ export interface GetPartsRequestResponseDTO {
   status: "Unprocessed" | "On Hold" | "Accepted" | "Rejected";
   partsName: string;
   partsCondition: string;
+  crewUsername: string;
 }
 
 export interface GetPartsResponseDTO {
   partId: number;
   partName: string;
   inventoryCount: number;
-  condition: "Faulty";
+  condition: "New" | "Used" | "Damaged";
 }

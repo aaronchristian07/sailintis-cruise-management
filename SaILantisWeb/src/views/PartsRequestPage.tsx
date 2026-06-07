@@ -4,12 +4,11 @@ import { Plus, Settings, AlertTriangle, MapPin, Eye } from "react-feather";
 import { GetPartsRequestResponseDTO, GetPartsResponseDTO } from "../dto/ResponseDto";
 import { CheckRolePermissionDTO, CreatePartsRequestDTO } from "../dto/RequestDto";
 import { useSession } from "../misc/SessionContext";
-import { toUpperCase } from "../util/StringManager";
 import { STATUS_COLORS } from "../util/Colors";
 
 const PartsRequestPage = () => {
     const [requests, setRequests] = useState<GetPartsRequestResponseDTO[]>([]);
-    const [partOptions, setPartOptions] = useState<GetPartsResponseDTO[]>([]);
+    const [partOptions, setPartOptions] = useState<string[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
 
     const [isCreating, setIsCreating] = useState<boolean>(false);
@@ -91,8 +90,6 @@ const PartsRequestPage = () => {
         try {
             setLoading(true);
             const response = await invoke<GetPartsRequestResponseDTO[]>("get_all_parts_requests");
-            console.log("==== all req =====")
-            console.log(response)
             setRequests(Array.isArray(response) ? response : []);
         } catch (error) {
             console.error(`Fetch (all) parts requests failed: ${error}`);
@@ -103,7 +100,7 @@ const PartsRequestPage = () => {
 
     async function fetchPartOptions() {
         try {
-            const response = await invoke<GetPartsResponseDTO[]>("get_all_parts");
+            const response = await invoke<string[]>("get_part_options");
             console.log(response);
             setPartOptions(Array.isArray(response) ? response : []);
         } catch (error) {
@@ -139,6 +136,10 @@ const PartsRequestPage = () => {
     };
 
     const handleEdit = async (requestId: number) => {
+        if (!confirm("Process request?")) {   
+            return;
+        }
+
         try {
             await invoke('update_request_status', {
                 data: {
@@ -176,6 +177,10 @@ const PartsRequestPage = () => {
                         <span className="flex items-center gap-1"><AlertTriangle size={14}/> Severity: {req.severity}</span>
                         <span className="flex items-center gap-1"><Settings size={14}/> Status: {req.status}</span>
                     </div>
+
+                    <p className="text-sm font-medium text-gray-500 whitespace-nowrap">
+                        {req.crewUsername}
+                    </p>
                 </div>
 
                 {isChief && (
@@ -255,9 +260,9 @@ const PartsRequestPage = () => {
                                         className="p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-black w-full"
                                     >
                                         <option value="" disabled>Choose a part...</option>
-                                        {partOptions.map((part: GetPartsResponseDTO) => (
-                                            <option key={part.partId} value={part.partId} className="text-black">
-                                                {part.partName} - {toUpperCase(part.condition)} ({part.inventoryCount})
+                                        {partOptions.map((part: string) => (
+                                            <option key={part} value={part} className="text-black">
+                                                {part}
                                             </option>
                                         ))}
                                     </select>

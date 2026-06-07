@@ -80,6 +80,7 @@ pub fn run() {
             task_controller::get_tasks_for_crew,
             task_controller::create_task,
             part_controller::get_all_parts,
+            part_controller::get_part_options,
             part_request_controller::get_parts_requests_by_crew,
             part_request_controller::create_parts_request,
             part_request_controller::update_request_status,

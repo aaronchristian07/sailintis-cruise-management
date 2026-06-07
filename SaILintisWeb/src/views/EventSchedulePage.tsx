@@ -1,0 +1,255 @@
+import { useState, useEffect } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import { Plus, Calendar, Clock, MapPin, List } from "react-feather";
+import { ScheduleWithPerformancesDTO } from "../dto/ResponseDto";
+
+const EventSchedulePage = () => {
+    const [program, setProgram] = useState<ScheduleWithPerformancesDTO[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+
+    const [isCreatingSchedule, setIsCreatingSchedule] = useState<boolean>(false);
+    const [activeScheduleIdForPerformance, setActiveScheduleIdForPerformance] = useState<number | null>(null);
+
+    const [newDate, setNewDate] = useState<string>("");
+    const [venue, setVenue] = useState<string>("");
+    const [timeFrom, setTimeFrom] = useState<string>("");
+    const [timeTo, setTimeTo] = useState<string>("");
+
+    useEffect(() => {
+        fetchEventProgram();
+    }, []);
+
+    const fetchEventProgram = async () => {
+        try {
+            setLoading(true);
+            const response = await invoke<ScheduleWithPerformancesDTO[]>("get_event_performances");
+            console.log(response)
+            setProgram(Array.isArray(response) ? response : []);
+        } catch (error) {
+            console.error(`Fetch event program failed: ${error}`);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleSaveSchedule = async () => {
+        if (!newDate) return;
+
+        try {
+            await invoke("enter_schedule", { data: { date: newDate } });
+            setIsCreatingSchedule(false);
+            setNewDate("");
+            await fetchEventProgram();
+        } catch (error) {
+            alert(`Failed to register schedule day: ${error}`);
+        }
+    };
+
+    const handleSavePerformance = async (scheduleId: number) => {
+        if (!venue || !timeFrom || !timeTo) return;
+
+        
+        const formattedTimeFrom = timeFrom.length === 5 ? `${timeFrom}:00` : timeFrom;
+        const formattedTimeTo = timeTo.length === 5 ? `${timeTo}:00` : timeTo;
+        
+        console.log(venue, formattedTimeFrom, formattedTimeTo, scheduleId);
+        try {
+            await invoke("enter_performance", {
+                data: {
+                    venue,
+                    timeFrom: formattedTimeFrom,
+                    timeTo: formattedTimeTo,
+                    scheduleId: scheduleId,
+                },
+            });
+            setActiveScheduleIdForPerformance(null);
+            setVenue("");
+            setTimeFrom("");
+            setTimeTo("");
+            await fetchEventProgram();
+        } catch (error) {
+            alert(`Failed to add performance slot: ${error}`);
+        }
+    };
+
+    const renderPerformanceItem = (perf: ScheduleWithPerformancesDTO["performances"][0]) => {
+        const displayFrom = perf.timeFrom.substring(0, 5);
+        const displayTo = perf.timeTo.substring(0, 5);
+
+        return (
+            <div 
+                key={perf.performance_id}
+                className="flex items-center justify-between py-3 px-4 bg-white border border-gray-100 rounded-xl shadow-sm hover:border-gray-300 transition-all select-none"
+            >
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-6">
+                    <div className="flex items-center gap-2 text-gray-800 font-medium text-base">
+                        <MapPin size={16} className="text-blue-500" />
+                        <span>{perf.venue}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-sm text-gray-500">
+                        <Clock size={14} className="text-gray-400" />
+                        <span>{displayFrom} - {displayTo}</span>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+    return (
+        <div className="flex flex-col p-6 max-w-5xl mx-auto w-full animate-fadeIn">
+            <div className="flex items-center justify-between mb-4">
+                <h1 className="text-3xl font-bold text-black flex items-center gap-3">
+                    <List className="text-blue-600" size={32} />
+                    <span>Event Program Schedule</span>
+                </h1>
+            </div>
+
+            <div className="border-b border-gray-200 mb-6 w-full" />
+
+            <div className="flex flex-col mb-6">
+                <button
+                    disabled={isCreatingSchedule}
+                    onClick={() => setIsCreatingSchedule(true)}
+                    className={`flex items-center gap-2 font-medium px-4 py-2 rounded-lg transition-all w-fit ${
+                        isCreatingSchedule 
+                            ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200" 
+                            : "bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
+                    }`}
+                >
+                    <Plus size={16} />
+                    <span>Add New Event Date</span>
+                </button>
+
+                {isCreatingSchedule && (
+                    <div className="mt-4 bg-gray-50 border border-gray-300 rounded-xl p-5 animate-fadeIn shadow-sm max-w-md">
+                        <h3 className="text-md font-semibold text-gray-900 mb-3">Configure Day Parameter</h3>
+                        <div className="flex flex-col gap-1">
+                            <label className="text-xs font-semibold text-gray-600 uppercase">Target Date</label>
+                            <input 
+                                type="date"
+                                value={newDate}
+                                onChange={(e) => setNewDate(e.target.value)}
+                                className="p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-black"
+                            />
+                        </div>
+                        <div className="flex justify-end gap-3 mt-4 pt-3 border-t border-gray-200">
+                            <button
+                                onClick={() => { setIsCreatingSchedule(false); setNewDate(""); }}
+                                className="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 rounded-lg transition-colors"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={handleSaveSchedule}
+                                disabled={!newDate}
+                                className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed rounded-lg transition-all"
+                            >
+                                Save Date
+                            </button>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            {loading && <p className="text-center text-gray-500 py-8">Loading schedules...</p>}
+            
+            {!loading && program.length === 0 && (
+                <div className="text-center text-gray-400 py-12 border-2 border-dashed border-gray-200 rounded-2xl">
+                    <Calendar className="mx-auto mb-2 text-gray-300" size={40} />
+                    <p className="text-base">No scheduled performances mapped yet.</p>
+                </div>
+            )}
+            
+            {!loading && program.map((day) => (
+                <div 
+                    key={day.scheduleId}
+                    className="mb-6 bg-gray-50 border border-gray-200 rounded-2xl shadow-sm p-6 flex flex-col gap-4 animate-fadeIn"
+                >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-200 pb-3 gap-2">
+                        <div className="flex items-center gap-3 text-gray-900">
+                            <Calendar className="text-blue-600" size={22} />
+                            <h2 className="text-xl font-bold tracking-tight">
+                                {new Date(day.date).toLocaleDateString(undefined, { 
+                                    weekday: 'long', 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                })}
+                            </h2>
+                        </div>
+
+                        <button
+                            onClick={() => setActiveScheduleIdForPerformance(day.scheduleId)}
+                            className="flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-white border border-blue-200 px-3 py-1.5 rounded-lg shadow-sm hover:bg-blue-50 transition-colors w-fit"
+                        >
+                            <Plus size={14} />
+                            <span>Add Performance</span>
+                        </button>
+                    </div>
+
+                    {activeScheduleIdForPerformance === day.scheduleId && (
+                        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-inner grid grid-cols-1 md:grid-cols-3 gap-4 animate-fadeIn">
+                            <div className="flex flex-col gap-1">
+                                <label className="text-xs font-bold text-gray-500 uppercase">Venue Stage</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="Main Stage, Pavilion Hall..."
+                                    value={venue}
+                                    onChange={(e) => setVenue(e.target.value)}
+                                    className="p-2 border border-gray-300 rounded-lg text-black bg-white focus:ring-2 focus:ring-blue-500 text-sm"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                                <label className="text-xs font-bold text-gray-500 uppercase">Start Time</label>
+                                <input 
+                                    type="time" 
+                                    value={timeFrom}
+                                    onChange={(e) => setTimeFrom(e.target.value)}
+                                    className="p-2 border border-gray-300 rounded-lg text-black bg-white focus:ring-2 focus:ring-blue-500 text-sm h-[38px]"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                                <label className="text-xs font-bold text-gray-500 uppercase">End Time</label>
+                                <input 
+                                    type="time" 
+                                    value={timeTo}
+                                    onChange={(e) => setTimeTo(e.target.value)}
+                                    className="p-2 border border-gray-300 rounded-lg text-black bg-white focus:ring-2 focus:ring-blue-500 text-sm h-[38px]"
+                                />
+                            </div>
+                            <div className="md:col-span-3 flex justify-end gap-2.5 pt-2 border-t border-gray-100">
+                                <button 
+                                    onClick={() => { setActiveScheduleIdForPerformance(null); setVenue(""); setTimeFrom(""); setTimeTo(""); }}
+                                    className="px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-100 rounded-md transition-colors"
+                                >
+                                    Cancel
+                                </button>
+                                <button 
+                                    onClick={() => handleSavePerformance(day.scheduleId)}
+                                    disabled={!venue || !timeFrom || !timeTo}
+                                    className="px-4 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed rounded-md transition-all"
+                                >
+                                    Insert Performance
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    <div className="flex flex-col gap-2.5">
+                        {day.performances.length === 0 ? (
+                            <p className="text-sm italic text-gray-400 py-2 px-1">No scheduled performances tracked for this date.</p>
+                        ) : (
+                            day.performances.map((perf, index) => (
+                                <div key={index}> 
+                                    {renderPerformanceItem(perf)}
+                                </div>
+                            ))
+                        )}
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+};
+
+export default EventSchedulePage;

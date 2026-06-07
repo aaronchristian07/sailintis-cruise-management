@@ -1,0 +1,121 @@
+import { ReactNode } from "react";
+import LoginPage from "../views/LoginPage";
+import RegisterPage from "../views/RegisterPage";
+import HomePage from "../views/HomePage";
+import CreateCrewAccountPage from "../views/CreateCrewAccountPage";
+import ProfilePage from "../views/ProfilePage";
+import ViewAccountsPage from "../views/ViewAccountsPage";
+import UpdateRolePermissionPage from "../views/UpdateRolePermissionPage";
+import ViewDailyTaskPage from "../views/ViewDailyTaskPage";
+import UpdateCrewAccount from "../views/UpdateAccountPage";
+import PartsRequestPage from "../views/PartsRequestPage";
+import PartsRequestDetailPage from "../views/PartsRequestDetailPage";
+import EventSchedulePage from "../views/EventSchedulePage";
+
+export interface AppRoute {
+    path: string;
+    name: string;
+    requiredPermission: string | null;
+    component: ReactNode;
+    isPublic: boolean;
+    inSidebar: boolean;
+}
+
+export const APP_ROUTES: Record<string, AppRoute> = {
+    login: {
+        path: '/login',
+        name: 'Login',
+        requiredPermission: null,
+        component: <LoginPage />,
+        isPublic: true,
+        inSidebar: false
+    },
+    register: {
+        path: '/register',
+        name: 'Register',
+        requiredPermission: null,
+        component: <RegisterPage />,
+        isPublic: true,
+        inSidebar: false
+    },
+    home: {
+        path: '/home',
+        name: 'Home',
+        requiredPermission: 'home',
+        component: <HomePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    profile: {
+        path: '/profile',
+        name: 'Profile',
+        requiredPermission: 'profile',
+        component: <ProfilePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    createCrew: {
+        path: '/crew/create',
+        name: 'Create Crew Account',
+        requiredPermission: 'create_crew_account',
+        component: <CreateCrewAccountPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    viewAccounts: {
+        path: '/accounts',
+        name: 'View Accounts',
+        requiredPermission: 'get_all_users',
+        component: <ViewAccountsPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    editAccount: {
+        path: '/accounts/update',
+        name: 'Update Accounts',
+        requiredPermission: 'update_crew_account',
+        component: <UpdateCrewAccount />,
+        isPublic: false,
+        inSidebar: false
+    },
+    editRoles: {
+        path: '/roles/update',
+        name: 'Update Role Permissions',
+        requiredPermission: 'update_role_permsission',
+        component: <UpdateRolePermissionPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    viewDailyTasks: {
+        path: '/tasks',
+        name: 'Daily Tasks',
+        requiredPermission: 'get_tasks_for_crew',
+        component: <ViewDailyTaskPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    createPartsRequest: {
+        path: '/parts-request',
+        name: 'Parts Request',
+        requiredPermission: 'create_parts_request',
+        component: <PartsRequestPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    partsRequestDetail: {
+        path: '/parts-request/detail',
+        name: 'Parts Request Detail',
+        requiredPermission: 'update_parts_request',
+        component: <PartsRequestDetailPage />,
+        isPublic: false,
+        inSidebar: false
+    },
+    eventSchedule: {
+        path: '/event-schedule',
+        name: 'Event Schedule',
+        requiredPermission: 'enter_schedule',
+        component: <EventSchedulePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+};

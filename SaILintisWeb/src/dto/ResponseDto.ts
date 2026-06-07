@@ -1,0 +1,72 @@
+export interface PassengerDetail {
+  email: string;
+  isVip: boolean;
+}
+
+export interface CrewDetail {
+  crewUsername: string;
+}
+
+export interface UserResponseDTO {
+  id: string;
+  displayName: string;
+  profilePicture: string;
+  userType: string;
+  roleId: number;
+  roleName: string;
+  isActive: boolean;
+  passenger: PassengerDetail | null;
+  crew: CrewDetail | null;
+}
+
+export interface GetRoleResponseDTO {
+  roleId: number,
+  roleName: string,
+}
+
+export interface GetPermissionResponseDTO {
+  permissionId: number,
+  permissionName: string,
+}
+
+export interface GetTaskResponseDTO {
+  taskId: number,
+  name: string,
+  description: string | null,
+  time: string
+}
+
+export interface GetTaskRequestDTO {
+  crewId: number,
+  date: string
+}
+
+export interface GetPartsRequestResponseDTO {
+  requestId: number;
+  location: string;
+  severity: string;
+  status: "Unprocessed" | "On Hold" | "OnHold" | "Accepted" | "Rejected";
+  partsName: string;
+  partsCondition: string;
+  crewUsername: string;
+}
+
+export interface GetPartsResponseDTO {
+  partId: number;
+  partName: string;
+  inventoryCount: number;
+  condition: "New" | "Used" | "Damaged";
+}
+
+export interface PerformanceResponseDTO {
+  performance_id: number;
+  venue: string;
+  timeFrom: string;
+  timeTo: string;
+}
+
+export interface ScheduleWithPerformancesDTO {
+  scheduleId: number;
+  date: string;
+  performances: PerformanceResponseDTO[];
+}

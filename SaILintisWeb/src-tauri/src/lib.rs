@@ -1,0 +1,93 @@
+// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
+
+use std::sync::Mutex;
+
+use sea_orm::DatabaseConnection;
+use serde::{Deserialize, Serialize};
+mod database;
+pub mod util;
+pub mod models;
+pub mod controllers;
+pub use controllers::*;
+pub mod services;
+pub mod dto;
+use sqlx::types::Uuid;
+
+pub struct AppState {
+    db_conn: DatabaseConnection,
+    pub session_user: Mutex<Option<SessionUser>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SessionUser {
+    pub id: Uuid,
+    pub display_name: String,
+    pub user_type: String,
+    pub profile_picture: String,
+    pub role_id: i32,
+    pub role_name: String,
+    pub passenger: Option<PassengerProfile>,
+    pub crew: Option<CrewProfile>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PassengerProfile {
+    pub id: i32,
+    pub email: String,
+    pub is_vip: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CrewProfile {
+    pub id: i32,
+    pub crew_username: String,
+    // pub role: bool,
+    // pub department: String,
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    dotenvy::dotenv().ok(); 
+    let conn = database::connection::create_connection();
+    
+    tauri::Builder::default()
+    .plugin(tauri_plugin_opener::init())
+        .manage(AppState {
+            db_conn: conn,
+            session_user: Mutex::new(None),
+        })
+        .invoke_handler(tauri::generate_handler![
+            passenger_controller::enter_passenger,
+            crew_controller::enter_crew_account,
+            auth_controller::login_user,
+            util::session::get_session_user,
+            auth_controller::verify_page_access,
+            auth_controller::logout_user,
+            user_controller::get_all_users,
+            user_controller::get_user_by_id,
+            user_controller::update_passenger,
+            crew_controller::update_crew_account,
+            user_controller::delete_user,
+            role_controller::get_all_roles,
+            permission_controller::get_all_permissions,
+            permission_controller::get_permissions_for_role,
+            role_permission_controller::update_role_permissions,
+            role_permission_controller::check_permission,
+            task_controller::get_tasks_for_crew,
+            task_controller::create_task,
+            part_controller::get_all_parts,
+            part_controller::get_part_options,
+            part_request_controller::get_parts_requests_by_crew,
+            part_request_controller::create_parts_request,
+            part_request_controller::update_request_status,
+            part_request_controller::get_all_parts_requests,
+            event_schedule_controller::enter_schedule,
+            event_schedule_controller::get_event_performances,
+            performance_controller::enter_performance,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}

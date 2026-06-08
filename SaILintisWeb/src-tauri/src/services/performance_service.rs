@@ -1,8 +1,8 @@
 use chrono::Duration;
 use sea_orm::*;
-use crate::{dto::{request_dto::CreatePerformanceDTO, response_dto::PerformanceOccupancyCounts}, models::{
-    event_schedule::{Entity as Schedule, Relation::Performance},
-    performance::{ActiveModel as PerformanceActiveModel, Column as PerformanceColumn, Entity as PerformanceEntity, Model as PerformanceModel},
+use crate::{dto::{request_dto::{CreatePerformanceDTO, EditPerformanceDTO}, response_dto::PerformanceOccupancyCounts}, models::{
+    event_schedule::{Entity as Schedule},
+    performance::{ActiveModel as PerformanceActiveModel, Entity as Performance},
     performance_seats::{Column as PerformanceSeatColumn, Entity as PerformanceSeat},
 }};
 
@@ -56,4 +56,41 @@ pub async fn count_performance_occupancy(
         occupied_seats: occupied_count as i32,
         total_seats: total_count as i32,
     })
+}
+
+pub async fn edit_performance(db: &DatabaseConnection, data: EditPerformanceDTO) -> Result<(), String> {
+    println!("service called");
+    let performance = Performance::find_by_id(data.performance_id)
+    .one(db)
+    .await
+    .map_err(|e| format!("DB lookup error: {}", e))?
+    .ok_or_else(|| format!("Performance with ID {} not found", data.performance_id))?;
+
+    println!("service finished finding");
+    let mut active_model: PerformanceActiveModel = performance.into();
+    active_model.venue = Set(data.venue);
+    active_model.time_from = Set(data.time_from);
+    active_model.time_to = Set(data.time_to);
+    
+    println!("service finished settings");
+    active_model.update(db)
+    .await
+    .map_err(|e| format!("Failed to update performance: {}", e))?;
+    println!("service finished confirm update");
+
+    Ok(())
+}
+
+pub async fn delete_performance(db: &DatabaseConnection, performance_id: i32) -> Result<(), String> {
+    let performance = Performance::find_by_id(performance_id)
+        .one(db)
+        .await
+        .map_err(|e| format!("DB lookup error: {}", e))?
+        .ok_or_else(|| format!("Performance with ID {} not found", performance_id))?;
+
+    performance.delete(db)
+        .await
+        .map_err(|e| format!("Failed to delete performance: {}", e))?;
+
+    Ok(())
 }

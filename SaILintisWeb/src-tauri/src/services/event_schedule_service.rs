@@ -1,8 +1,10 @@
 use chrono::Utc;
 use sea_orm::*;
-use crate::{dto::{request_dto::CreateScheduleDTO, response_dto::{PerformanceResponseDTO, ScheduleWithPerformancesDTO}}, services::performance_service::count_performance_occupancy};
+use crate::{
+    dto::{request_dto::{CreateScheduleDTO, EditScheduleDTO}, response_dto::{PerformanceResponseDTO, ScheduleWithPerformancesDTO}}, services::performance_service::count_performance_occupancy
+};
 use crate::models::{
-    event_schedule::{ActiveModel as ScheduleActiveModel, Entity as EventSchedule, Model as ScheduleModel},
+    event_schedule::{ActiveModel as ScheduleActiveModel, Entity as EventSchedule, Model as ScheduleModel, Column as EventScheduleColumn},
     performance::{Entity as Performance, Column as PerformanceColumn},
     passengers::{Entity as Passenger},
 };
@@ -44,6 +46,7 @@ pub async fn get_all_schedules_with_performances(
     }
 
     let schedules = EventSchedule::find()
+        .order_by_asc(EventScheduleColumn::Date)
         .all(db)
         .await
         .map_err(|e| format!("Failed to fetch schedules: {}", e))?;
@@ -60,6 +63,7 @@ pub async fn get_all_schedules_with_performances(
         }
 
         let performances = query
+            .order_by_asc(PerformanceColumn::TimeFrom)
             .all(db)
             .await
             .map_err(|e| format!("Failed to fetch performances for schedule {}: {}", schedule.schedule_id, e))?;
@@ -90,4 +94,41 @@ pub async fn get_all_schedules_with_performances(
     }
 
     Ok(response_dtos)
+}
+
+pub async fn edit_schedule(
+    db: &DatabaseConnection,
+    data: EditScheduleDTO
+) -> Result<(), String> {
+    let schedule = EventSchedule::find_by_id(data.schedule_id)
+        .one(db)
+        .await
+        .map_err(|e| format!("DB lookup error: {}", e))?
+        .ok_or_else(|| format!("Schedule with ID {} not found", data.schedule_id))?;
+
+    let mut active_model: ScheduleActiveModel = schedule.into();
+    active_model.date = Set(data.date);
+
+    active_model.update(db)
+        .await
+        .map_err(|e| format!("Failed to update schedule: {}", e))?;
+
+    Ok(())
+}
+
+pub async fn delete_schedule(
+    db: &DatabaseConnection,
+    schedule_id: i32
+) -> Result<(), String> {
+    let schedule = EventSchedule::find_by_id(schedule_id)
+        .one(db)
+        .await
+        .map_err(|e| format!("DB lookup error: {}", e))?
+        .ok_or_else(|| format!("Schedule with ID {} not found", schedule_id))?;
+
+    schedule.delete(db)
+        .await
+        .map_err(|e| format!("Failed to delete schedule: {}", e))?;
+
+    Ok(())
 }

@@ -135,3 +135,19 @@ pub struct EarlyAccessSeatDTO {
     pub seat_id: i32,
     pub is_vip: bool,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EditScheduleDTO {
+    pub schedule_id: i32,
+    pub date: NaiveDate,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EditPerformanceDTO {
+    pub performance_id: i32,
+    pub venue: String,
+    pub time_from: NaiveTime,
+    pub time_to: NaiveTime,
+}

@@ -67,3 +67,10 @@ export interface EarlyAccessSeatsDTO {
   seatVipStates: SeatVipState[];
   openToPublic: String;
 }
+
+export interface EditPerformanceDTO {
+  performanceId: number;
+  venue: String;
+  timeFrom: String;
+  timeTo: String;
+}

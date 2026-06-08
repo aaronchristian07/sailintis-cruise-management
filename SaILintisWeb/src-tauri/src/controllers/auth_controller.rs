@@ -43,7 +43,7 @@ pub async fn verify_page_access(
         }
     };
 
-    let has_access = permission_service::verify_page_access(&state.db_conn, role_id, target_permission).await?;
+    let has_access = permission_service::verify_page_access(&state.db_conn, role_id, target_permission.trim().to_lowercase()).await?;
 
     Ok(has_access)
 }

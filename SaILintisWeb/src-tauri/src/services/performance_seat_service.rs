@@ -1,5 +1,7 @@
-use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}, response_dto::PerformanceSeatsResponseDTO},
+// use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}, response_dto::PerformanceSeatsResponseDTO},
+use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}},
     models::performance_seats::{
+        Model as PerformanceSeatModel,
         ActiveModel as PerformanceSeatActiveModel,
         Column as PerformanceSeatsColumn,
         Entity as PerformanceSeat,
@@ -39,7 +41,7 @@ pub async fn generate_seats_for_performance(
 pub async fn get_seats_by_performance_id(
     db: &DatabaseConnection,
     performance_id: i32,
-) -> Result<PerformanceSeatsResponseDTO, String> {
+) -> Result<Vec<PerformanceSeatModel>, String> {
     println!("performance_id: {}", performance_id);
 
     let seats = PerformanceSeat::find()
@@ -49,17 +51,8 @@ pub async fn get_seats_by_performance_id(
         .all(db)
         .await
         .map_err(|e| format!("Failed to retrieve seats for performance: {}", e))?;
-
-    let total_seats = seats.len();
-    let occupied_seats = seats.iter().filter(|seat| seat.is_occupied).count();
-    let vacant_seats = total_seats - occupied_seats;
-
-    Ok(PerformanceSeatsResponseDTO {
-        total_seats,
-        occupied_seats,
-        vacant_seats,
-        seats,
-    })
+    
+    Ok(seats)
 }
 
 pub async fn book_performance_seats_transaction(

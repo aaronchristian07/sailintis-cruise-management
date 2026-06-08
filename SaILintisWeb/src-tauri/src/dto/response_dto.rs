@@ -93,6 +93,8 @@ pub struct PerformanceResponseDTO {
     pub time_from: String,
     pub time_to: String,
     pub open_to_public: String,
+    pub total_seats: i32,
+    pub occupied_seats: i32,
 }
 
 #[derive(Serialize)]
@@ -103,11 +105,18 @@ pub struct ScheduleWithPerformancesDTO {
     pub performances: Vec<PerformanceResponseDTO>,
 }
 
+// #[derive(Serialize)]
+// #[serde(rename_all = "camelCase")]
+// pub struct PerformanceSeatsResponseDTO {
+//     pub total_seats: usize,
+//     pub occupied_seats: usize,
+//     pub vacant_seats: usize,
+//     pub seats: Vec<PerformanceSeatModel>,
+// }
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PerformanceSeatsResponseDTO {
-    pub total_seats: usize,
-    pub occupied_seats: usize,
-    pub vacant_seats: usize,
-    pub seats: Vec<PerformanceSeatModel>,
+pub struct PerformanceOccupancyCounts {
+    pub occupied_seats: i32,
+    pub total_seats: i32,
 }

@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from "react-router";
 import { invoke } from "@tauri-apps/api/core";
 import { ArrowLeft, CheckCircle } from "react-feather";
 import { useSession } from "../misc/SessionContext";
-import { PerformanceDetailDTO, PerformanceSeatDTO, SeatData } from "../dto/ResponseDto";
+// import { PerformanceDetailDTO, PerformanceSeatDTO, SeatData } from "../dto/ResponseDto";
+import { PerformanceDetailDTO, SeatData } from "../dto/ResponseDto";
 import { BookSeatsRequestDTO, SeatVipState } from "../dto/RequestDto";
 import { getPassengerId } from "../util/Roles";
 
@@ -14,7 +15,7 @@ const PerformanceSeatingPage = () => {
 
     const castedState = location.state as PerformanceDetailDTO | null;
     
-    const [allSeats, setAllSeats] = useState<PerformanceSeatDTO | null>(null);
+    const [allSeats, setAllSeats] = useState<SeatData[]>([]);
     const [selectedSeatIds, setSelectedSeatIds] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [isSaving, setIsSaving] = useState<boolean>(false);
@@ -50,18 +51,18 @@ const PerformanceSeatingPage = () => {
     const fetchPerformanceSeats = async (perfId: number) => {
         try {
             setLoading(true);
-            const response = await invoke<PerformanceSeatDTO>("get_seats_for_performance", { performanceId: perfId });
+            const response = await invoke<SeatData[]>("get_seats_for_performance", { performanceId: perfId });
             console.log(response);
-            if (response && Array.isArray(response.seats)) {
+            if (response && Array.isArray(response)) {
                 setAllSeats(response);
 
                 if (isManager) {
-                    const initialLookup = response.seats.map(s => ({
+                    const initialLookup = response.map(s => ({
                         seatId: s.seatId,
                         isVip: s.isVip
                     }));
                     
-                    const currentVipIds = response.seats
+                    const currentVipIds = response
                         .filter(s => s.isVip)
                         .map(s => s.seatId);
                     setSelectedSeatIds(currentVipIds);
@@ -70,7 +71,7 @@ const PerformanceSeatingPage = () => {
                 }
             } else {
                 console.warn("Received invalid seat data structure:", response);
-                setAllSeats(null);
+                setAllSeats([]);
             }        
         } catch (error) {
             console.error(`Failed to fetch performance layout: ${error}`);
@@ -96,7 +97,7 @@ const PerformanceSeatingPage = () => {
     const displayFrom = performance.timeFrom.substring(0, 5);
     const displayTo = performance.timeTo.substring(0, 5);
 
-    const handleSeatClick = (seat: PerformanceSeatDTO['seats'][0]) => {
+    const handleSeatClick = (seat: SeatData) => {
         if (seat.isOccupied) return;
 
         setSelectedSeatIds((prev) =>
@@ -124,7 +125,7 @@ const PerformanceSeatingPage = () => {
             return;
         }
 
-        const currentStates: SeatVipState[] = allSeats.seats.map((seat) => ({
+        const currentStates: SeatVipState[] = allSeats.map((seat) => ({
             seatId: seat.seatId,
             isVip: selectedSeatIds.includes(seat.seatId)
         }));
@@ -184,7 +185,7 @@ const PerformanceSeatingPage = () => {
         : handleConfirmBooking()
     }
 
-    const getSeatColorClass = (seat: PerformanceSeatDTO['seats'][0]) => {
+    const getSeatColorClass = (seat: SeatData) => {
         if (seat.isOccupied && user && seat.occupiedByPassengerId === passengerId)
             return "bg-sky-500 text-white font-bold shadow-md scale-100 hover:scale-105 cursor-default transition-transform";
         
@@ -204,7 +205,7 @@ const PerformanceSeatingPage = () => {
     };
     
     const gridMatrix = useMemo(() => {
-        if (!allSeats || !allSeats.seats || allSeats.seats.length === 0) return [];
+        if (!allSeats || !allSeats || allSeats.length === 0) return [];
 
         return Array.from({ length: 5 }, (_, i) => {
             const rowNum = i + 1;
@@ -212,7 +213,7 @@ const PerformanceSeatingPage = () => {
             return Array.from({ length: 15 }, (_, j) => {
                 const colNum = j + 1;
 
-                return allSeats.seats.find(
+                return allSeats.find(
                     (s: SeatData) => s.rowIndex === rowNum && s.colIndex === colNum
                 );
             }).filter(Boolean) as SeatData[];
@@ -241,14 +242,14 @@ const PerformanceSeatingPage = () => {
 
             <div className="text-center mb-8 flex flex-col gap-1">
                 <h1 className="text-3xl font-black tracking-tight text-gray-900">{formattedDate}</h1>
-                <p className="text-lg font-semibold text-blue-600 tracking-wide uppercase">
+                <p className="text-lg font-semibold text-black tracking-wide uppercase">
                     Time: {displayFrom} - {displayTo}
                 </p>
             </div>
 
             <div className="w-full flex justify-center mb-16">
-                <div className="w-full max-w-2xl bg-slate-800 text-gray-300 font-bold py-3 rounded-b-3xl shadow-md tracking-widest text-center uppercase border-t-4 border-blue-500">
-                    Performance Venue: <span className="text-white font-black">"{performance.venue}"</span>
+                <div className="w-full max-w-2xl bg-slate-800 text-gray-300 font-bold py-3 rounded-3xl shadow-md tracking-widest text-center uppercase">
+                    Performance Venue: <span className="text-white font-black">{performance.venue}</span>
                 </div>
             </div>
 
@@ -317,7 +318,13 @@ const PerformanceSeatingPage = () => {
                     className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white shadow-md transition-all bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
                 >
                     <CheckCircle size={18} />
-                    <span>{isSaving ? "Locking allocations..." : "Confirm Selected Tickets"}</span>
+                    <span>
+                        {isSaving
+                            ? "Locking allocations..."
+                            : isManager
+                                ? "Open Seats for Early Access"
+                                : "Book Seats"
+                        }</span>
                 </button>
             </div>
         </div>

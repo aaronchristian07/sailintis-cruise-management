@@ -64,6 +64,8 @@ export interface PerformanceResponseDTO {
   timeFrom: string;
   timeTo: string;
   openToPublic: string;
+  totalSeats: number;
+  occupiedSeats: number;
 }
 
 export interface ScheduleWithPerformancesDTO {
@@ -82,12 +84,12 @@ export interface SeatData {
   occupiedByPassengerId: number | null;
 }
 
-export interface PerformanceSeatDTO {
-  totalSeats: number,
-  occupiedSeats: number,
-  vacantSeats: number,
-  seats: SeatData[],
-}
+// export interface PerformanceSeatDTO {
+//   totalSeats: number,
+//   occupiedSeats: number,
+//   vacantSeats: number,
+//   seats: SeatData[],
+// }
 
 export interface PerformanceDetailDTO {
   performance: PerformanceResponseDTO;

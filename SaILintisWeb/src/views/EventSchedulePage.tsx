@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Plus, Calendar, Clock, MapPin, List } from "react-feather";
+import { Plus, Calendar, Clock, MapPin, List, Book } from "react-feather";
 import { PerformanceResponseDTO, ScheduleWithPerformancesDTO } from "../dto/ResponseDto";
 import { useNavigate } from "react-router";
 import { useSession } from "../misc/SessionContext";
@@ -140,6 +140,14 @@ const EventSchedulePage = () => {
                         <Clock size={14} className="text-gray-400" />
                         <span>{displayFrom} - {displayTo}</span>
                     </div>
+                </div>
+
+                <div className="flex items-center justify-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-1 text-sm font-semibold text-gray-700 shadow-sm whitespace-nowrap">
+                    <span>
+                        {perf.occupiedSeats} / {perf.totalSeats} Seats
+                    </span>
+
+                    <Book size={16}/>
                 </div>
             </div>
         );

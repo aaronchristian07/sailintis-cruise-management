@@ -1,4 +1,5 @@
 use tauri::State;
+use crate::dto::response_dto::PerformanceOccupancyCounts;
 use crate::{AppState, performance_seat_controller};
 use crate::dto::request_dto::CreatePerformanceDTO;
 use crate::services::{performance_service};
@@ -11,4 +12,14 @@ pub async fn enter_performance(
     let performance_id = performance_service::create_performance(&state.db_conn, data).await?;
 
     performance_seat_controller::init_performance_layout(state, performance_id).await
+}
+
+#[tauri::command]
+pub async fn get_performance_occupancy(
+    state: State<'_, AppState>,
+    data: CreatePerformanceDTO,
+) -> Result<PerformanceOccupancyCounts, String> {
+    let performance_id = performance_service::create_performance(&state.db_conn, data).await?;
+
+    performance_service::count_performance_occupancy(&state.db_conn, performance_id).await
 }

@@ -2,7 +2,7 @@ use chrono::Duration;
 use sea_orm::*;
 use crate::{dto::{request_dto::{CreatePerformanceDTO, EditPerformanceDTO}, response_dto::PerformanceOccupancyCounts}, models::{
     event_schedule::{Entity as Schedule},
-    performance::{ActiveModel as PerformanceActiveModel, Entity as Performance},
+    performance::{Model as PerformanceModel, ActiveModel as PerformanceActiveModel, Entity as Performance},
     performance_seats::{Column as PerformanceSeatColumn, Entity as PerformanceSeat},
 }};
 
@@ -58,7 +58,7 @@ pub async fn count_performance_occupancy(
     })
 }
 
-pub async fn edit_performance(db: &DatabaseConnection, data: EditPerformanceDTO) -> Result<(), String> {
+pub async fn edit_performance(db: &DatabaseConnection, data: EditPerformanceDTO) -> Result<PerformanceModel, String> {
     println!("service called");
     let performance = Performance::find_by_id(data.performance_id)
     .one(db)
@@ -73,12 +73,12 @@ pub async fn edit_performance(db: &DatabaseConnection, data: EditPerformanceDTO)
     active_model.time_to = Set(data.time_to);
     
     println!("service finished settings");
-    active_model.update(db)
-    .await
-    .map_err(|e| format!("Failed to update performance: {}", e))?;
-    println!("service finished confirm update");
+    let updated_performance = active_model.update(db)
+        .await
+        .map_err(|e| format!("Failed to update performance: {}", e))?;
+        println!("service finished confirm update");
 
-    Ok(())
+    Ok(updated_performance)
 }
 
 pub async fn delete_performance(db: &DatabaseConnection, performance_id: i32) -> Result<(), String> {

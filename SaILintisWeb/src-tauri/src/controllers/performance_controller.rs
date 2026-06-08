@@ -3,6 +3,7 @@ use crate::dto::response_dto::PerformanceOccupancyCounts;
 use crate::{AppState, performance_seat_controller};
 use crate::dto::request_dto::{CreatePerformanceDTO, EditPerformanceDTO};
 use crate::services::{performance_service};
+use crate::models::performance::{Model as PerformanceModel};
 
 #[tauri::command]
 pub async fn enter_performance(
@@ -28,8 +29,7 @@ pub async fn get_performance_occupancy(
 pub async fn edit_performance(
     state: State<'_, AppState>,
     data: EditPerformanceDTO,
-) -> Result<(), String> {
-    println!("controller called");
+) -> Result<PerformanceModel, String> {
     performance_service::edit_performance(&state.db_conn, data).await
 }
 

@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Plus, Calendar, Clock, MapPin, List } from "react-feather";
 import { PerformanceResponseDTO, ScheduleWithPerformancesDTO } from "../dto/ResponseDto";
 import { useNavigate } from "react-router";
 import { useSession } from "../misc/SessionContext";
-import { fetchAdminPrivilege, getRoleId } from "../util/Roles";
+import { fetchAdminPrivilege, getCrewId, getPassengerId, getRoleId } from "../util/Roles";
 
 const EventSchedulePage = () => {
     const navigate = useNavigate();
@@ -25,11 +25,20 @@ const EventSchedulePage = () => {
 
     useEffect(() => {
         fetchEventProgram();
-    }, []);
+    }, [user]);
+    
+    const passengerId = useMemo(() => {
+        return getPassengerId(user);
+    }, [user])
+
+    const crewId = useMemo(() => {
+        return getCrewId(user);
+    }, [user])
 
     useEffect(() => {
         const roleId = getRoleId(user);
-        
+        console.log("useEffect");
+        console.log(user, passengerId, crewId);
         async function fetchAll() {
             if (roleId > 0) {
                 const privilegeA = await fetchAdminPrivilege(roleId, "enter_schedule");
@@ -40,12 +49,18 @@ const EventSchedulePage = () => {
         }
         fetchAll()
 
-    }, [user])
+    }, [user, passengerId, crewId])
 
     const fetchEventProgram = async () => {
         try {
             setLoading(true);
-            const response = await invoke<ScheduleWithPerformancesDTO[]>("get_event_performances");
+            console.log("fetch perfomrances")
+            console.log(passengerId, crewId);
+            const response = await invoke<ScheduleWithPerformancesDTO[]>("get_event_performances", {
+                passengerId: passengerId,
+                crewId: crewId,
+            });
+            console.log("===== schedules =====");
             console.log(response)
             setProgram(Array.isArray(response) ? response : []);
         } catch (error) {
@@ -62,7 +77,7 @@ const EventSchedulePage = () => {
             await invoke("enter_schedule", { data: { date: newDate } });
             setIsCreatingSchedule(false);
             setNewDate("");
-            await fetchEventProgram();
+            fetchEventProgram();
         } catch (error) {
             alert(`Failed to register schedule day: ${error}`);
         }
@@ -100,7 +115,8 @@ const EventSchedulePage = () => {
         navigate('/event-schedule/performance', {
             state: {
                 performance: perf,
-                scheduleDate: dateStr
+                scheduleDate: dateStr,
+                isManager: isManager,
             }
         });
     };
@@ -190,7 +206,7 @@ const EventSchedulePage = () => {
             {!loading && program.length === 0 && (
                 <div className="text-center text-gray-400 py-12 border-2 border-dashed border-gray-200 rounded-2xl">
                     <Calendar className="mx-auto mb-2 text-gray-300" size={40} />
-                    <p className="text-base">No scheduled performances mapped yet.</p>
+                    <p className="text-base">There are no scheduled performances anytime soon!</p>
                 </div>
             )}
             

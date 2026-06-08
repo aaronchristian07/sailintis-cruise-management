@@ -67,3 +67,24 @@ export const getRoleId = (user: SessionUser | null): number => {
     }
     return user.roleId;
 }
+
+export const getPassengerId = (user: SessionUser | null): number => {
+    if (!user || !user.passenger) {
+        return -1;
+    }
+    return user.passenger.id;
+}
+
+export const getIsVip = (user: SessionUser | null): boolean => {
+    if (!user || !user.passenger) {
+        return false;
+    }
+    return user.passenger.isVip;
+}
+
+export const getCrewId = (user: SessionUser | null): number => {
+    if (!user || !user.crew) {
+        return -1;
+    }
+    return user.crew.id;
+}

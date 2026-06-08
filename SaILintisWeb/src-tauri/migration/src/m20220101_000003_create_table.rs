@@ -26,6 +26,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(Performance::Venue).string().not_null())
                     .col(ColumnDef::new(Performance::TimeFrom).time().not_null())
                     .col(ColumnDef::new(Performance::TimeTo).time().not_null())
+                    .col(ColumnDef::new(Performance::OpenToPublic).date().not_null())
                     .col(ColumnDef::new(Performance::ScheduleId).integer().not_null())
                     .foreign_key(
                         ForeignKey::create()
@@ -54,6 +55,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(PerformanceSeats::RowIndex).integer().not_null())
                     .col(ColumnDef::new(PerformanceSeats::ColIndex).integer().not_null())
                     .col(ColumnDef::new(PerformanceSeats::IsOccupied).boolean().not_null().default(false))
+                    .col(ColumnDef::new(PerformanceSeats::IsVip).boolean().not_null())
                     .col(ColumnDef::new(PerformanceSeats::OccupiedByPassengerId).integer().null())
                     .foreign_key(
                         ForeignKey::create()
@@ -116,6 +118,7 @@ enum Performance {
     Venue,
     TimeFrom,
     TimeTo,
+    OpenToPublic,
     ScheduleId,
 }
 
@@ -127,5 +130,6 @@ enum PerformanceSeats {
     RowIndex,
     ColIndex,
     IsOccupied,
+    IsVip,
     OccupiedByPassengerId,
 }

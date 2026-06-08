@@ -16,6 +16,8 @@ pub async fn enter_schedule(
 #[tauri::command]
 pub async fn get_event_performances(
     state: State<'_, AppState>,
+    passenger_id: i32,
+    crew_id: i32,
 ) -> Result<Vec<ScheduleWithPerformancesDTO>, String> {
-    event_schedule_service::get_all_schedules_with_performances(&state.db_conn).await
+    event_schedule_service::get_all_schedules_with_performances(&state.db_conn, passenger_id, crew_id).await
 }

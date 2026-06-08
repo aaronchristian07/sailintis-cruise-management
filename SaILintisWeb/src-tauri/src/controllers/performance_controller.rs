@@ -1,7 +1,7 @@
 use tauri::State;
 use crate::{AppState, performance_seat_controller};
 use crate::dto::request_dto::CreatePerformanceDTO;
-use crate::services::{performance_service, performance_seat_service};
+use crate::services::{performance_service};
 
 #[tauri::command]
 pub async fn enter_performance(

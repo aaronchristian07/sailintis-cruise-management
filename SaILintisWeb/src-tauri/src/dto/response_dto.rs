@@ -92,6 +92,7 @@ pub struct PerformanceResponseDTO {
     pub venue: String,
     pub time_from: String,
     pub time_to: String,
+    pub open_to_public: String,
 }
 
 #[derive(Serialize)]

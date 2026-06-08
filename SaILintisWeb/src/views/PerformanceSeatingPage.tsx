@@ -4,7 +4,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { ArrowLeft, CheckCircle } from "react-feather";
 import { useSession } from "../misc/SessionContext";
 import { PerformanceDetailDTO, PerformanceSeatDTO, SeatData } from "../dto/ResponseDto";
-import { BookSeatsRequestDTO } from "../dto/RequestDto";
+import { BookSeatsRequestDTO, SeatVipState } from "../dto/RequestDto";
+import { getPassengerId } from "../util/Roles";
 
 const PerformanceSeatingPage = () => {
     const location = useLocation();
@@ -12,31 +13,39 @@ const PerformanceSeatingPage = () => {
     const { user } = useSession();
 
     const castedState = location.state as PerformanceDetailDTO | null;
-
+    
     const [allSeats, setAllSeats] = useState<PerformanceSeatDTO | null>(null);
     const [selectedSeatIds, setSelectedSeatIds] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [isSaving, setIsSaving] = useState<boolean>(false);
-
+    
+    const [openToPublicDate, setOpenToPublicDate] = useState<string>("");
+    const [initialVipStates, setInitialVipStates] = useState<SeatVipState[]>([]);
+    
     const performance = castedState?.performance;
     const scheduleDate = castedState?.scheduleDate;
+    const isManager = castedState?.isManager;
 
     useEffect(() => {
         if (performance) {
+            setOpenToPublicDate(performance.openToPublic);
             fetchPerformanceSeats(performance.performanceId);
         }
     }, [performance]);
 
-    const getPassengerId = (): number => {
-        if (!user || !user.passenger) {
-            return -1;
-        }
-        return user.passenger.id;
-    }
+    const today = new Intl.DateTimeFormat('en-CA', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(new Date());
 
     const passengerId = useMemo(() => {
-        return getPassengerId();
+        return getPassengerId(user);
     }, [user])
+
+    // const isVip = useMemo(() => {
+    //     return getIsVip(user);
+    // }, []);
 
     const fetchPerformanceSeats = async (perfId: number) => {
         try {
@@ -45,6 +54,20 @@ const PerformanceSeatingPage = () => {
             console.log(response);
             if (response && Array.isArray(response.seats)) {
                 setAllSeats(response);
+
+                if (isManager) {
+                    const initialLookup = response.seats.map(s => ({
+                        seatId: s.seatId,
+                        isVip: s.isVip
+                    }));
+                    
+                    const currentVipIds = response.seats
+                        .filter(s => s.isVip)
+                        .map(s => s.seatId);
+                    setSelectedSeatIds(currentVipIds);
+                    
+                    setInitialVipStates(initialLookup);
+                }
             } else {
                 console.warn("Received invalid seat data structure:", response);
                 setAllSeats(null);
@@ -83,8 +106,57 @@ const PerformanceSeatingPage = () => {
         );
     };
 
+    const handleVipToggle = (seatId: number) => {
+        setSelectedSeatIds((prev) =>
+            prev.includes(seatId)
+                ? prev.filter((id) => id !== seatId)
+                : [...prev, seatId]
+        );
+    };
+
+    const handleOpenEarlyAccess = async () => {
+        if (!openToPublicDate) {
+            alert("Please select a valid 'Open to Public' release date window first.");
+            return;
+        }
+        if (!allSeats) {
+            alert("There are no seats available in the venue.");
+            return;
+        }
+
+        const currentStates: SeatVipState[] = allSeats.seats.map((seat) => ({
+            seatId: seat.seatId,
+            isVip: selectedSeatIds.includes(seat.seatId)
+        }));
+
+        const changedSeats = currentStates.filter((seat) => {
+            const originalRecord = initialVipStates.find(s => s.seatId === seat.seatId);
+            return originalRecord ? seat.isVip !== originalRecord.isVip : false;
+        });
+
+        if (changedSeats.length === 0) {
+            alert("No changes detected in VIP layout configurations.");
+            return;
+        }
+
+        // const data: EarlyAccessSeatsDTO = {
+        //     seatVipStates: changedSeats,
+        // }
+
+        setLoading(true);
+        try {
+            await invoke("open_early_access_seats", { data: changedSeats });
+            alert("Seats updated successfully!");
+            await fetchPerformanceSeats(performance.performanceId);
+        } catch (error) {
+            console.error("Failed updating performance allocation:", error);
+            alert(`Execution Exception: ${error}`);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const handleConfirmBooking = async () => {
-        const passengerId = getPassengerId();
         if (selectedSeatIds.length === 0 || !user || passengerId < 0) return;
 
         const data: BookSeatsRequestDTO = {
@@ -106,15 +178,27 @@ const PerformanceSeatingPage = () => {
         }
     };
 
+    const handleSaveChanges = () => {
+        isManager
+        ? handleOpenEarlyAccess()
+        : handleConfirmBooking()
+    }
+
     const getSeatColorClass = (seat: PerformanceSeatDTO['seats'][0]) => {
         if (seat.isOccupied && user && seat.occupiedByPassengerId === passengerId)
-            return "bg-sky-500 text-white font-bold ring-2 ring-sky-600 shadow-md scale-100 hover:scale-105 cursor-default transition-transform";
+            return "bg-sky-500 text-white font-bold shadow-md scale-100 hover:scale-105 cursor-default transition-transform";
         
         if (seat.isOccupied)
             return "bg-red-500 text-white cursor-not-allowed";
         
         if (selectedSeatIds.includes(seat.seatId))
             return "bg-yellow-400 text-black font-bold scale-105 animate-pulse";
+        
+        if (passengerId > 0 && !seat.isVip && today < openToPublicDate) {
+            // console.log("vip check")
+            // console.log(scheduleDate, openToPublicDate, (today < openToPublicDate)
+            return "bg-gray-500 text-white cursor-not-allowed";
+        }
 
         return "bg-emerald-500 text-white hover:bg-emerald-600 cursor-pointer hover:scale-105";
     };
@@ -178,7 +262,13 @@ const PerformanceSeatingPage = () => {
                                 {rowItems.map((seat) => (
                                     <div
                                         key={seat.seatId}
-                                        onClick={() => handleSeatClick(seat)}
+                                        onClick={() => {
+                                            if (isManager) {
+                                                handleVipToggle(seat.seatId);
+                                            } else {
+                                                handleSeatClick(seat);
+                                            }
+                                        }}
                                         className={`flex-1 h-12 flex items-center justify-center text-xs font-semibold rounded-lg transition-all shadow-sm ${getSeatColorClass(seat)}`}
                                     >
                                         {generateSeatLabel(seat.rowIndex, seat.colIndex)}
@@ -195,12 +285,22 @@ const PerformanceSeatingPage = () => {
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-5 h-5 rounded bg-yellow-400" />
-                            <span className="text-sm font-medium text-gray-600">Selected</span>
+                            <span className="text-sm font-medium text-gray-600">{isManager ? "VIP & Vacant" : "Selected"}</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-5 h-5 rounded bg-red-500" />
                             <span className="text-sm font-medium text-gray-600">Occupied</span>
                         </div>
+                        {passengerId > 0 && <div className="flex items-center gap-2">
+                            <div className="w-5 h-5 rounded bg-sky-500" />
+                            <span className="text-sm font-medium text-gray-600">Your Booking</span>
+                        </div>}
+                        {passengerId > 0 && today < openToPublicDate &&
+                        <div className="flex items-center gap-2">
+                            <div className="w-5 h-5 rounded bg-gray-500" />
+                            <span className="text-sm font-medium text-gray-600">Unavailable</span>
+                        </div>
+                        }
                     </div>
                 </div>
             )}
@@ -213,7 +313,7 @@ const PerformanceSeatingPage = () => {
                 
                 <button
                     disabled={selectedSeatIds.length === 0 || isSaving}
-                    onClick={handleConfirmBooking}
+                    onClick={handleSaveChanges}
                     className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white shadow-md transition-all bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
                 >
                     <CheckCircle size={18} />

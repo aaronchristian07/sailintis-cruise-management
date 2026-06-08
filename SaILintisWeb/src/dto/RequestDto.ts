@@ -57,3 +57,13 @@ export interface BookSeatsRequestDTO {
   seatIds: number[];
   passengerId: number;
 }
+
+export interface SeatVipState {
+  seatId: number;
+  isVip: boolean;
+}
+
+export interface EarlyAccessSeatsDTO {
+  seatVipStates: SeatVipState[];
+  openToPublic: String;
+}

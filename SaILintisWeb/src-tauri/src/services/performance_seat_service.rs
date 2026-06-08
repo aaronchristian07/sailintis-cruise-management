@@ -1,9 +1,8 @@
-use crate::{dto::{request_dto::BookSeatsRequestDTO, response_dto::PerformanceSeatsResponseDTO},
+use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}, response_dto::PerformanceSeatsResponseDTO},
     models::performance_seats::{
         ActiveModel as PerformanceSeatActiveModel,
         Column as PerformanceSeatsColumn,
         Entity as PerformanceSeat,
-        Model as PerformanceSeatModel
     }
 };
 use sea_orm::{ActiveModelTrait, ColumnTrait, DatabaseConnection, EntityTrait, QueryFilter, QueryOrder, Set, TransactionTrait};
@@ -21,6 +20,7 @@ pub async fn generate_seats_for_performance(
                 row_index: Set(row),
                 col_index: Set(col),
                 is_occupied: Set(false),
+                is_vip: Set(false),
                 occupied_by_passenger_id: Set(None),
                 ..Default::default()
             };
@@ -40,6 +40,8 @@ pub async fn get_seats_by_performance_id(
     db: &DatabaseConnection,
     performance_id: i32,
 ) -> Result<PerformanceSeatsResponseDTO, String> {
+    println!("performance_id: {}", performance_id);
+
     let seats = PerformanceSeat::find()
         .filter(PerformanceSeatsColumn::PerformanceId.eq(performance_id))
         .order_by_asc(PerformanceSeatsColumn::RowIndex)
@@ -98,6 +100,39 @@ pub async fn book_performance_seats_transaction(
             .update(&txn)
             .await
             .map_err(|e| format!("Failed to update state for seat: {}", e))?;
+    }
+
+    txn.commit()
+        .await
+        .map_err(|e| format!("Failed to commit seat reservation transaction: {}", e))?;
+
+    Ok(())
+}
+
+pub async fn open_early_access_seats(
+    db: &DatabaseConnection,
+    data: Vec<EarlyAccessSeatDTO>,
+) -> Result<(), String> {
+    let txn = db
+        .begin()
+        .await
+        .map_err(|e| format!("Failed to initialize database transaction: {}", e))?;
+    
+    for seat_dto in data {
+        let existing_seat = PerformanceSeat::find_by_id(seat_dto.seat_id)
+            .one(&txn)
+            .await
+            .map_err(|e| format!("Database error looking up seat ID {}: {}", seat_dto.seat_id, e))?
+            .ok_or_else(|| format!("Seat with ID {} not found", seat_dto.seat_id))?;
+
+        let mut active_seat: PerformanceSeatActiveModel = existing_seat.into();
+        
+        active_seat.is_vip = Set(seat_dto.is_vip);
+
+        active_seat
+            .update(&txn)
+            .await
+            .map_err(|e| format!("Failed to update seat ID {}: {}", seat_dto.seat_id, e))?;
     }
 
     txn.commit()

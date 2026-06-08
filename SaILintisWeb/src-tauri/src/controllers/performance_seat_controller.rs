@@ -1,4 +1,4 @@
-use crate::{dto::{request_dto::BookSeatsRequestDTO, response_dto::PerformanceSeatsResponseDTO}, models::performance_seats::Model as PerformanceSeatModel};
+use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}, response_dto::PerformanceSeatsResponseDTO}};
 use tauri::State;
 use crate::{AppState, services::performance_seat_service};
 
@@ -10,7 +10,7 @@ pub async fn init_performance_layout(
     Ok(())
 }
 
-#[tauri::command]
+#[tauri::command(rename_all = "camelCase")]
 pub async fn get_seats_for_performance(
     state: State<'_, AppState>,
     performance_id: i32,
@@ -24,4 +24,12 @@ pub async fn book_performance_seats(
     data: BookSeatsRequestDTO,
 ) -> Result<(), String> {
     performance_seat_service::book_performance_seats_transaction(&state.db_conn, data).await
+}
+
+#[tauri::command]
+pub async fn open_early_access_seats(
+    state: State<'_, AppState>,
+    data: Vec<EarlyAccessSeatDTO>,
+) -> Result<(), String> {
+    performance_seat_service::open_early_access_seats(&state.db_conn, data).await
 }

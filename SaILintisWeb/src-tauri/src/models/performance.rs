@@ -11,6 +11,7 @@ pub struct Model {
     pub venue: String,
     pub time_from: Time,
     pub time_to: Time,
+    pub open_to_public: Date,
     pub schedule_id: i32,
 }
 
@@ -23,7 +24,7 @@ pub enum Relation {
         on_update = "NoAction",
         on_delete = "Cascade"
     )]
-    EventSchedule,  
+    EventSchedule,
 }
 
 impl Related<super::event_schedule::Entity> for Entity {

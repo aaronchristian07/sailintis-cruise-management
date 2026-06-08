@@ -13,6 +13,7 @@ pub struct Model {
     pub row_index: i32,
     pub col_index: i32,
     pub is_occupied: bool,
+    pub is_vip: bool,
     pub occupied_by_passenger_id: Option<i32>,
 }
 

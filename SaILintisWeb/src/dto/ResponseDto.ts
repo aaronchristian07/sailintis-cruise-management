@@ -63,6 +63,7 @@ export interface PerformanceResponseDTO {
   venue: string;
   timeFrom: string;
   timeTo: string;
+  openToPublic: string;
 }
 
 export interface ScheduleWithPerformancesDTO {
@@ -76,8 +77,8 @@ export interface SeatData {
   performanceId: number;
   rowIndex: number;
   colIndex: number;
-  seatLabel: string;
   isOccupied: boolean;
+  isVip: boolean;
   occupiedByPassengerId: number | null;
 }
 
@@ -91,4 +92,5 @@ export interface PerformanceSeatDTO {
 export interface PerformanceDetailDTO {
   performance: PerformanceResponseDTO;
   scheduleDate: string;
+  isManager: boolean;
 }

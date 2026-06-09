@@ -12,3 +12,8 @@ pub mod tasks;
 pub mod event_schedule;
 pub mod performance;
 pub mod performance_seats;
+pub mod cleaning_schedule;
+pub mod linen_inventory;
+pub mod maintenance_report;
+pub mod room_status;
+pub mod staff_schedule_assignment;

@@ -1,12 +1,12 @@
-use sea_orm::{ColumnTrait, DatabaseConnection, DbErr, EntityTrait, QueryFilter, Set};
+use sea_orm::{ColumnTrait, DatabaseConnection, DbErr, EntityTrait, QueryFilter};
 use sqlx::types::Uuid;
 use crate::{ SessionUser};
-use crate::models::users::{ActiveModel as UserActiveModel, Column as UserColumn, Entity as User, Model as UserModel};
-use crate::models::passengers::{ActiveModel as PassengerActiveModel, Column as PassengerColumn, Entity as Passenger};
-use crate::models::crew_members::{ActiveModel as CrewActiveModel, Column as CrewColumn, Entity as Crew};
+use crate::models::users::{Column as UserColumn, Entity as User, Model as UserModel};
+use crate::models::passengers::{Column as PassengerColumn, Entity as Passenger};
+use crate::models::crew_members::{Column as CrewColumn, Entity as Crew};
 use crate::models::roles::{Entity as Role};
-use crate::dto::request_dto::{LoginCredentialsDTO, PassengerRegisterDTO, CrewCreateDTO};
-use crate::util::hash::{hash_password, verify_password};
+use crate::dto::request_dto::{LoginCredentialsDTO};
+use crate::util::hash::{verify_password};
 
 pub async fn read_all(db: &DatabaseConnection) -> Result<Vec<UserModel>, DbErr> {
     User::find().all(db).await

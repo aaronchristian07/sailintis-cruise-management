@@ -12,6 +12,8 @@ import PartsRequestPage from "../views/PartsRequestPage";
 import PartsRequestDetailPage from "../views/PartsRequestDetailPage";
 import EventSchedulePage from "../views/EventSchedulePage";
 import PerformanceSeatingPage from "../views/PerformanceSeatingPage";
+import HousekeepingSupervisorPage from "../views/HousekeepingSupervisorPage";
+import HousekeepingStaffPage from "../views/HousekeepingStaffPage";
 
 export interface AppRoute {
     path: string;
@@ -126,5 +128,21 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <PerformanceSeatingPage />,
         isPublic: false,
         inSidebar: false
+    },
+    housekeepingSupervisor: {
+        path: '/housekeeping',
+        name: 'Housekeeping',
+        requiredPermission: 'get_all_cleaning_schedules',
+        component: <HousekeepingSupervisorPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    housekeepingStaff: {
+        path: '/housekeeping/my-schedule',
+        name: 'My Schedule',
+        requiredPermission: 'view_my_cleaning_schedule',
+        component: <HousekeepingStaffPage />,
+        isPublic: false,
+        inSidebar: true
     },
 };

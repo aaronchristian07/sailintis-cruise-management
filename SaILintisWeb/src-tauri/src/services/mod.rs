@@ -11,3 +11,8 @@ pub mod user_service;
 pub mod event_schedule_service;
 pub mod performance_service;
 pub mod performance_seat_service;
+pub mod cleaning_schedule_service;
+pub mod housekeeping_room_service;
+pub mod housekeeping_staff_assignment_service;
+pub mod linen_inventory_service;
+pub mod maintenance_report_service;

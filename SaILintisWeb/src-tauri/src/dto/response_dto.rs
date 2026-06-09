@@ -120,3 +120,57 @@ pub struct PerformanceOccupancyCounts {
     pub occupied_seats: i32,
     pub total_seats: i32,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CleaningScheduleResponseDTO {
+    pub schedule_id: i32,
+    pub cabin_number: String,
+    pub service_type: String,
+    pub scheduled_date: String,
+    pub notes: Option<String>,
+    pub assigned_crew_ids: Vec<i32>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StaffAssignmentResponseDTO {
+    pub assignment_id: i32,
+    pub schedule_id: i32,
+    pub crew_id: i32,
+    pub assigned_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RoomStatusResponseDTO {
+    pub room_status_id: i32,
+    pub cabin_number: String,
+    pub status: String,
+    pub assigned_crew_id: Option<i32>,
+    pub updated_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LinenInventoryResponseDTO {
+    pub linen_id: i32,
+    pub item_name: String,
+    pub quantity: i32,
+    pub low_stock_threshold: i32,
+    pub is_low_stock: bool,
+    pub updated_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MaintenanceReportResponseDTO {
+    pub report_id: i32,
+    pub cabin_number: String,
+    pub description: String,
+    pub severity: String,
+    pub reported_by_crew_id: i32,
+    pub reported_at: String,
+}

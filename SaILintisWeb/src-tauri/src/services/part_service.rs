@@ -1,5 +1,5 @@
 use sea_orm::*;
-use crate::{dto::response_dto::GetPartResponseDTO, models::parts::{self, PartCondition}};
+use crate::{dto::response_dto::GetPartResponseDTO, models::parts};
 
 pub struct PartService;
 

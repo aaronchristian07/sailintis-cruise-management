@@ -1,6 +1,6 @@
 use sea_orm::{DatabaseConnection, EntityTrait};
 
-use crate::{dto::response_dto::RoleResponseDTO, models::roles::{ActiveModel as RoleActiveModel, Column as RoleColumn, Entity as Role, Model as RoleModel}};
+use crate::{dto::response_dto::RoleResponseDTO, models::roles::{Entity as Role}};
 
 pub async fn get_all_roles(
     db: &DatabaseConnection,

@@ -11,3 +11,8 @@ pub mod user_controller;
 pub mod event_schedule_controller;
 pub mod performance_controller;
 pub mod performance_seat_controller;
+pub mod cleaning_schedule_controller;
+pub mod housekeeping_staff_assignment_controller;
+pub mod linen_inventory_controller;
+pub mod maintenance_report_controller;
+pub mod housekeeping_room_controller;

@@ -12,3 +12,8 @@ pub use super::users::Entity as Users;
 pub use super::event_schedule::Entity as EventSchedule;
 pub use super::performance::Entity as Performance;
 pub use super::performance_seats::Entity as PerformanceSeats;
+pub use super::cleaning_schedule::Entity as CleaningSchedule;
+pub use super::linen_inventory::Entity as LinenInventory;
+pub use super::maintenance_report::Entity as MaintenanceReport;
+pub use super::room_status::Entity as RoomStatus;
+pub use super::staff_schedule_assignment::Entity as StaffScheduleAssignment;

@@ -151,3 +151,63 @@ pub struct EditPerformanceDTO {
     pub time_from: NaiveTime,
     pub time_to: NaiveTime,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateCleaningScheduleDTO {
+    pub cabin_number: String,
+    pub service_type: String,
+    pub scheduled_date: NaiveDate,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateCleaningScheduleDTO {
+    pub schedule_id: i32,
+    pub cabin_number: String,
+    pub service_type: String,
+    pub scheduled_date: NaiveDate,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AssignStaffDTO {
+    pub schedule_id: i32,
+    pub crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateRoomStatusDTO {
+    pub cabin_number: String,
+    pub status: String,
+    pub assigned_crew_id: Option<i32>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateLinenInventoryDTO {
+    pub item_name: String,
+    pub quantity: i32,
+    pub low_stock_threshold: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateLinenInventoryDTO {
+    pub linen_id: i32,
+    pub item_name: String,
+    pub quantity: i32,
+    pub low_stock_threshold: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReportMaintenanceIssueDTO {
+    pub cabin_number: String,
+    pub description: String,
+    pub severity: String,
+    pub reported_by_crew_id: i32,
+}

@@ -269,3 +269,34 @@ pub struct OnboardSpendingDTO {
     pub amount: i32,
     pub charged_at: String,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OperationalExpenseDTO {
+    pub expense_id: i32,
+    pub voyage_id: i32,
+    pub category: String,
+    pub description: String,
+    pub amount: i32,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VoyageRevenueSummaryDTO {
+    pub voyage_id: i32,
+    pub total_onboard_spending: f64,
+    pub total_refunds_approved: f64,
+    pub net_revenue: f64,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RefundRequestDTO {
+    pub refund_id: i32,
+    pub passenger_id: i32,
+    pub voyage_id: i32,
+    pub amount: i32,
+    pub reason: String,
+    pub status: String,
+    pub requested_at: String,
+}

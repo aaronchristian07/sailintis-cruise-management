@@ -11,7 +11,7 @@ pub struct Model {
     pub passenger_id: i32,
     pub voyage_id: i32,
     #[sea_orm(column_type = "Decimal(Some((12, 2)))")]
-    pub amount: Decimal,
+    pub amount: i32,
     #[sea_orm(column_type = "Text")]
     pub reason: String,
     pub status: String,

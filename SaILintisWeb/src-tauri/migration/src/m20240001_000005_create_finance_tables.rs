@@ -16,7 +16,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(Payroll::VoyageId).integer().not_null())
                     .col(ColumnDef::new(Payroll::ContractType).string_len(100).not_null())
                     .col(ColumnDef::new(Payroll::Rank).string_len(100).not_null())
-                    .col(ColumnDef::new(Payroll::NetPay).decimal_len(12, 2).not_null())
+                    .col(ColumnDef::new(Payroll::NetPay).integer().not_null())
                     .col(ColumnDef::new(Payroll::PayPeriodStart).date().not_null())
                     .col(ColumnDef::new(Payroll::PayPeriodEnd).date().not_null())
                     .to_owned(),
@@ -30,7 +30,7 @@ impl MigrationTrait for Migration {
                     .if_not_exists()
                     .col(ColumnDef::new(SupplierInvoice::InvoiceId).integer().not_null().auto_increment().primary_key())
                     .col(ColumnDef::new(SupplierInvoice::SupplierId).string_len(255).not_null())
-                    .col(ColumnDef::new(SupplierInvoice::Amount).decimal_len(12, 2).not_null())
+                    .col(ColumnDef::new(SupplierInvoice::Amount).integer().not_null())
                     .col(ColumnDef::new(SupplierInvoice::Status).string_len(50).not_null().default("pending"))
                     .col(ColumnDef::new(SupplierInvoice::VoyageId).integer().not_null())
                     .col(ColumnDef::new(SupplierInvoice::SubmittedAt).timestamp_with_time_zone().not_null().default(Expr::current_timestamp()))
@@ -46,7 +46,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(RefundRequest::RefundId).integer().not_null().auto_increment().primary_key())
                     .col(ColumnDef::new(RefundRequest::PassengerId).integer().not_null())
                     .col(ColumnDef::new(RefundRequest::VoyageId).integer().not_null())
-                    .col(ColumnDef::new(RefundRequest::Amount).decimal_len(12, 2).not_null())
+                    .col(ColumnDef::new(RefundRequest::Amount).integer().not_null())
                     .col(ColumnDef::new(RefundRequest::Reason).text().not_null())
                     .col(ColumnDef::new(RefundRequest::Status).string_len(50).not_null().default("pending"))
                     .col(ColumnDef::new(RefundRequest::RequestedAt).timestamp_with_time_zone().not_null().default(Expr::current_timestamp()))
@@ -77,8 +77,8 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(TaxReport::ReportId).integer().not_null().auto_increment().primary_key())
                     .col(ColumnDef::new(TaxReport::VoyageId).integer().not_null())
                     .col(ColumnDef::new(TaxReport::QuarterLabel).string_len(20).not_null())
-                    .col(ColumnDef::new(TaxReport::TaxAmount).decimal_len(14, 2).not_null())
-                    .col(ColumnDef::new(TaxReport::SubmittedAt).timestamp().null())
+                    .col(ColumnDef::new(TaxReport::TaxAmount).integer().not_null())
+                    .col(ColumnDef::new(TaxReport::SubmittedAt).timestamp_with_time_zone().null())
                     .to_owned(),
             )
             .await?;

@@ -306,3 +306,20 @@ pub struct UpdateSupplierInvoiceDTO {
     pub payment_id: i32,
     pub status: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTaxReportDTO {
+    pub voyage_id: i32,
+    pub quarter_label: String,
+    pub tax_amount: i32,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateTaxReportDTO {
+    pub report_id: i32,
+    pub quarter_label: String,
+    pub tax_amount: i32,
+}

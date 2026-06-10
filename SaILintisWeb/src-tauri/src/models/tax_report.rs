@@ -10,9 +10,8 @@ pub struct Model {
     pub report_id: i32,
     pub voyage_id: i32,
     pub quarter_label: String,
-    #[sea_orm(column_type = "Decimal(Some((14, 2)))")]
-    pub tax_amount: Decimal,
-    pub submitted_at: Option<DateTime>,
+    pub tax_amount: i32,
+    pub submitted_at: Option<DateTimeWithTimeZone>,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

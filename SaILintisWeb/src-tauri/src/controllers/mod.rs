@@ -26,3 +26,4 @@ pub mod onboard_spending_controller;
 pub mod operational_expense_controller;
 pub mod refund_request_controller;
 pub mod supplier_invoice_controller;
+pub mod tax_report_controller;

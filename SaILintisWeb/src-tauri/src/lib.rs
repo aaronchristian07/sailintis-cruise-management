@@ -126,6 +126,18 @@ pub fn run() {
             payroll_controller::insert_payroll,
             payroll_controller::update_payroll,
             onboard_spending_controller::get_all_onboard_spending,
+            operational_expense_controller::get_voyage_revenue_summary,
+            operational_expense_controller::get_all_operational_expenses,
+            refund_request_controller::get_all_refund_requests,
+            refund_request_controller::get_all_refund_requests,
+            refund_request_controller::approve_refund_request,
+            refund_request_controller::reject_refund_request,
+            supplier_invoice_controller::get_all_supplier_invoices,
+            supplier_invoice_controller::approve_supplier_invoice,
+            supplier_invoice_controller::reject_supplier_invoice,
+            tax_report_controller::create_tax_report,
+            tax_report_controller::update_tax_report,
+            tax_report_controller::submit_tax_report,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

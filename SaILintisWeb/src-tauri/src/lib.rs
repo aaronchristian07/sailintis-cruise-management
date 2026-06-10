@@ -122,6 +122,9 @@ pub fn run() {
             medicine_stock_controller::get_medicine_stock_by_id,
             medicine_stock_controller::update_medicine_stock,
             medicine_stock_controller::delete_medicine_stock,
+            payroll_controller::get_all_payroll,
+            payroll_controller::insert_payroll,
+            payroll_controller::update_payroll,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

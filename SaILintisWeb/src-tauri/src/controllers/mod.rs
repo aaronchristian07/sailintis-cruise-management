@@ -22,3 +22,4 @@ pub mod medical_incident_controller;
 pub mod medical_clearance_controller;
 pub mod medicine_stock_controller;
 pub mod payroll_controller;
+pub mod onboard_spending_controller;

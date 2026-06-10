@@ -245,3 +245,27 @@ pub struct MedicalClearanceResponseDTO {
     pub assessment: String,
     pub issued_at: String,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PayrollDTO {
+    pub payroll_id: i32,
+    pub crew_id: i32,
+    pub voyage_id: i32,
+    pub contract_type: String,
+    pub rank: String,
+    pub net_pay: i32,
+    pub pay_period_start: String,
+    pub pay_period_end: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OnboardSpendingDTO {
+    pub spending_id: i32,
+    pub passenger_id: i32,
+    pub voyage_id: i32,
+    pub category: String,
+    pub amount: i32,
+    pub charged_at: String,
+}

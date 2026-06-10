@@ -13,7 +13,7 @@ pub struct Model {
     pub contract_type: String,
     pub rank: String,
     #[sea_orm(column_type = "Decimal(Some((12, 2)))")]
-    pub net_pay: Decimal,
+    pub net_pay: i32,
     pub pay_period_start: Date,
     pub pay_period_end: Date,
 }

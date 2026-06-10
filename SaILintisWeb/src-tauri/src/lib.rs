@@ -125,6 +125,7 @@ pub fn run() {
             payroll_controller::get_all_payroll,
             payroll_controller::insert_payroll,
             payroll_controller::update_payroll,
+            onboard_spending_controller::get_all_onboard_spending,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

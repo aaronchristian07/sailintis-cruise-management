@@ -268,3 +268,27 @@ pub struct IssueMedicalClearanceDTO {
     pub clearance_type: String,
     pub assessment: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePayrollDTO {
+    pub crew_id: i32,
+    pub voyage_id: i32,
+    pub contract_type: String,
+    pub rank: String,
+    pub net_pay: i32,
+    pub pay_period_start: NaiveDate,
+    pub pay_period_end: NaiveDate,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdatePayrollDTO {
+    pub payroll_id: i32,
+    pub contract_type: String,
+    pub rank: String,
+    pub net_pay: i32,
+    pub pay_period_start: NaiveDate,
+    pub pay_period_end: NaiveDate,
+    pub status: String,
+}

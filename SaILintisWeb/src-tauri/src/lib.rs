@@ -13,8 +13,6 @@ pub mod services;
 pub mod dto;
 use sqlx::types::Uuid;
 
-use crate::models::room_status;
-
 pub struct AppState {
     db_conn: DatabaseConnection,
     pub session_user: Mutex<Option<SessionUser>>,
@@ -111,6 +109,19 @@ pub fn run() {
             linen_inventory_controller::delete_linen_item,
             maintenance_report_controller::report_maintenance_issue,
             maintenance_report_controller::get_all_maintenance_reports,
+            medical_request_controller::get_all_medical_requests,
+            medical_request_controller::update_medical_request_status,
+            medical_record_controller::get_passenger_medical_record,
+            medical_incident_controller::log_medical_incident,
+            medical_incident_controller::get_all_medical_incident_logs,
+            medical_incident_controller::get_incident_logs_by_passenger,
+            medical_clearance_controller::issue_medical_clearance,
+            medical_clearance_controller::get_clearances_by_passenger,
+            medicine_stock_controller::create_medicine_stock,
+            medicine_stock_controller::get_all_medicine_stocks,
+            medicine_stock_controller::get_medicine_stock_by_id,
+            medicine_stock_controller::update_medicine_stock,
+            medicine_stock_controller::delete_medicine_stock,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -17,3 +17,8 @@ pub mod linen_inventory;
 pub mod maintenance_report;
 pub mod room_status;
 pub mod staff_schedule_assignment;
+pub mod medical_clearance;
+pub mod medical_incident_log;
+pub mod medical_request;
+pub mod medicine_stock;
+pub mod passenger_medical_record;

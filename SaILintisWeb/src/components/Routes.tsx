@@ -14,6 +14,8 @@ import EventSchedulePage from "../views/EventSchedulePage";
 import PerformanceSeatingPage from "../views/PerformanceSeatingPage";
 import HousekeepingSupervisorPage from "../views/HousekeepingSupervisorPage";
 import HousekeepingStaffPage from "../views/HousekeepingStaffPage";
+import MedicineStockPage from "../views/MedicineStockPage";
+import MedicalPassengerManagementPage from "../views/MedicalPassengerManagementPage";
 
 export interface AppRoute {
     path: string;
@@ -142,6 +144,22 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'My Schedule',
         requiredPermission: 'view_my_cleaning_schedule',
         component: <HousekeepingStaffPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    medicineStock: {
+        path: '/medical/medicine-stock',
+        name: 'Medicine Stock',
+        requiredPermission: 'manage_medicine_stock',
+        component: <MedicineStockPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    medicalPassengerManagement: {
+        path: '/medical/passengers',
+        name: 'Passenger Medical',
+        requiredPermission: 'view_medical_requests',
+        component: <MedicalPassengerManagementPage />,
         isPublic: false,
         inSidebar: true
     },

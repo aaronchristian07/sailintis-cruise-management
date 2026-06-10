@@ -3,7 +3,6 @@ use serde::{Serialize};
 use uuid::Uuid;
 
 use crate::models::{parts::PartCondition, parts_requests::Status};
-use crate::{models::performance_seats::{Model as PerformanceSeatModel}};
 
 #[derive(Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -173,4 +172,76 @@ pub struct MaintenanceReportResponseDTO {
     pub severity: String,
     pub reported_by_crew_id: i32,
     pub reported_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MedicineStockResponseDTO {
+    pub medicine_id: i32,
+    pub name: String,
+    pub description: Option<String>,
+    pub category: String,
+    pub quantity: i32,
+    pub unit: String,
+    pub expiry_date: String,
+    pub low_stock_threshold: i32,
+    pub is_low_stock: bool,
+    pub is_expired: bool,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MedicalRequestResponseDTO {
+    pub request_id: i32,
+    pub passenger_id: i32,
+    pub description: String,
+    pub urgency: String,
+    pub status: String,
+    pub notes: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PassengerMedicalRecordResponseDTO {
+    pub record_id: i32,
+    pub passenger_id: i32,
+    pub known_conditions: Option<String>,
+    pub current_medications: Option<String>,
+    pub allergies: Option<String>,
+    pub emergency_contact: Option<String>,
+    pub notes: Option<String>,
+    pub updated_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MedicalIncidentLogResponseDTO {
+    pub log_id: i32,
+    pub passenger_id: i32,
+    pub logged_by_crew_id: i32,
+    pub incident_title: String,
+    pub assessment: String,
+    pub treatment: String,
+    pub response: String,
+    pub outcome: String,
+    pub follow_up_recommended: Option<String>,
+    pub urgency: String,
+    pub occurred_at: String,
+    pub created_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MedicalClearanceResponseDTO {
+    pub clearance_id: i32,
+    pub passenger_id: i32,
+    pub issued_by_crew_id: i32,
+    pub incident_log_id: Option<i32>,
+    pub clearance_type: String,
+    pub assessment: String,
+    pub issued_at: String,
 }

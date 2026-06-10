@@ -16,3 +16,8 @@ pub mod housekeeping_room_service;
 pub mod housekeeping_staff_assignment_service;
 pub mod linen_inventory_service;
 pub mod maintenance_report_service;
+pub mod medical_incident_service;
+pub mod medical_record_service;
+pub mod medical_request_service;
+pub mod medical_clearance_service;
+pub mod medicine_stock_service;

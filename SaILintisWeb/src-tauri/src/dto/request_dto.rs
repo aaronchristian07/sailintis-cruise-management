@@ -1,6 +1,6 @@
 use serde::{Deserialize};
 use uuid::Uuid;
-use chrono::{NaiveDate, NaiveTime};
+use chrono::{DateTime, FixedOffset, NaiveDate, NaiveTime};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -14,8 +14,6 @@ pub struct PassengerRegisterDTO {
 #[serde(rename_all = "camelCase")]
 pub struct CrewCreateDTO {
     pub crew_username: String,
-    // pub role: String,
-    // pub department: String,
     pub password: String,
     pub display_name: String,
     pub role_id: i32,
@@ -210,4 +208,63 @@ pub struct ReportMaintenanceIssueDTO {
     pub description: String,
     pub severity: String,
     pub reported_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMedicineStockDTO {
+    pub name: String,
+    pub description: Option<String>,
+    pub category: String,
+    pub quantity: i32,
+    pub unit: String,
+    pub expiry_date: NaiveDate,
+    pub low_stock_threshold: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateMedicineStockDTO {
+    pub medicine_id: i32,
+    pub name: String,
+    pub description: Option<String>,
+    pub category: String,
+    pub quantity: i32,
+    pub unit: String,
+    pub expiry_date: NaiveDate,
+    pub low_stock_threshold: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateMedicalRequestDTO {
+    pub request_id: i32,
+    pub urgency: String,
+    pub status: String,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMedicalIncidentLogDTO {
+    pub passenger_id: i32,
+    pub logged_by_crew_id: i32,
+    pub incident_title: String,
+    pub assessment: String,
+    pub treatment: String,
+    pub response: String,
+    pub outcome: String,
+    pub follow_up_recommended: Option<String>,
+    pub urgency: String,
+    pub occurred_at: DateTime<FixedOffset>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IssueMedicalClearanceDTO {
+    pub passenger_id: i32,
+    pub issued_by_crew_id: i32,
+    pub incident_log_id: Option<i32>,
+    pub clearance_type: String,
+    pub assessment: String,
 }

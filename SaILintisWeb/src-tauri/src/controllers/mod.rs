@@ -16,3 +16,8 @@ pub mod housekeeping_staff_assignment_controller;
 pub mod linen_inventory_controller;
 pub mod maintenance_report_controller;
 pub mod housekeeping_room_controller;
+pub mod medical_request_controller;
+pub mod medical_record_controller;
+pub mod medical_incident_controller;
+pub mod medical_clearance_controller;
+pub mod medicine_stock_controller;

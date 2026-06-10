@@ -17,3 +17,8 @@ pub use super::linen_inventory::Entity as LinenInventory;
 pub use super::maintenance_report::Entity as MaintenanceReport;
 pub use super::room_status::Entity as RoomStatus;
 pub use super::staff_schedule_assignment::Entity as StaffScheduleAssignment;
+pub use super::medical_clearance::Entity as MedicalClearance;
+pub use super::medical_incident_log::Entity as MedicalIncidentLog;
+pub use super::medical_request::Entity as MedicalRequest;
+pub use super::medicine_stock::Entity as MedicineStock;
+pub use super::passenger_medical_record::Entity as PassengerMedicalRecord;

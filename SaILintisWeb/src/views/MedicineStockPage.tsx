@@ -132,7 +132,6 @@ const MedicineStockPage = () => {
     };
 
     const openEditForm = (m: MedicineStockDTO) => {
-        console.log("ediitng stock: ",m.medicineId);
         setEditingId(m.medicineId);
         setForm({
             name: m.name,

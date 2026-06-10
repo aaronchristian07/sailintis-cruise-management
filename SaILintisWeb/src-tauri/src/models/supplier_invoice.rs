@@ -8,9 +8,9 @@ use serde::{Deserialize, Serialize};
 pub struct Model {
     #[sea_orm(primary_key)]
     pub invoice_id: i32,
-    pub supplier_id: String,
-    #[sea_orm(column_type = "Decimal(Some((12, 2)))")]
-    pub amount: Decimal,
+    pub supplier_id: i32,
+    pub amount: i32,
+    pub status: String,
     pub voyage_id: i32,
     pub submitted_at: DateTimeWithTimeZone,
 }

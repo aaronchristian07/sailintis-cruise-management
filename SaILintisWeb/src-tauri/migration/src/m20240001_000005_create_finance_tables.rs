@@ -31,6 +31,7 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(SupplierInvoice::InvoiceId).integer().not_null().auto_increment().primary_key())
                     .col(ColumnDef::new(SupplierInvoice::SupplierId).string_len(255).not_null())
                     .col(ColumnDef::new(SupplierInvoice::Amount).decimal_len(12, 2).not_null())
+                    .col(ColumnDef::new(SupplierInvoice::Status).string_len(50).not_null().default("pending"))
                     .col(ColumnDef::new(SupplierInvoice::VoyageId).integer().not_null())
                     .col(ColumnDef::new(SupplierInvoice::SubmittedAt).timestamp_with_time_zone().not_null().default(Expr::current_timestamp()))
                     .to_owned(),
@@ -129,6 +130,7 @@ enum SupplierInvoice {
     InvoiceId,
     SupplierId,
     Amount,
+    Status,
     VoyageId,
     SubmittedAt,
 }

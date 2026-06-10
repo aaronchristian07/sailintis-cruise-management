@@ -21,15 +21,14 @@ pub async fn get_all_operational_expenses(db: &DatabaseConnection, voyage_id: i3
 }
 
 pub async fn get_voyage_revenue_summary(db: &DatabaseConnection, voyage_id: i32) -> Result<VoyageRevenueSummaryDTO, String> {
-
     let spending = SpendingEntity::find()
         .filter(SpendingColumn::VoyageId.eq(voyage_id))
         .all(db)
         .await
         .map_err(|e| format!("DB error: {}", e))?;
 
-    let total_spending: f64 = spending.iter()
-        .map(|s| s.amount.to_string().parse::<f64>().unwrap_or(0.0))
+    let total_spending: i32 = spending.iter()
+        .map(|s| s.amount)
         .sum();
 
     let refunds = RefundEntity::find()
@@ -39,8 +38,8 @@ pub async fn get_voyage_revenue_summary(db: &DatabaseConnection, voyage_id: i32)
         .await
         .map_err(|e| format!("DB error: {}", e))?;
 
-    let total_refunds: f64 = refunds.iter()
-        .map(|r| r.amount.to_string().parse::<f64>().unwrap_or(0.0))
+    let total_refunds: i32 = refunds.iter()
+        .map(|r| r.amount)
         .sum();
 
     Ok(VoyageRevenueSummaryDTO {

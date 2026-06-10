@@ -284,9 +284,9 @@ pub struct OperationalExpenseDTO {
 #[serde(rename_all = "camelCase")]
 pub struct VoyageRevenueSummaryDTO {
     pub voyage_id: i32,
-    pub total_onboard_spending: f64,
-    pub total_refunds_approved: f64,
-    pub net_revenue: f64,
+    pub total_onboard_spending: i32,
+    pub total_refunds_approved: i32,
+    pub net_revenue: i32,
 }
 
 #[derive(Serialize)]
@@ -299,4 +299,14 @@ pub struct RefundRequestDTO {
     pub reason: String,
     pub status: String,
     pub requested_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SupplierInvoiceDTO {
+    pub invoice_id: i32,
+    pub supplier_id: i32,
+    pub amount: i32,
+    pub voyage_id: i32,
+    pub submitted_at: String,
 }

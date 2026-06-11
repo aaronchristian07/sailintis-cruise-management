@@ -36,3 +36,4 @@ pub use super::department_performance_reports::Entity as DepartmentPerformanceRe
 pub use super::emergency_reports::Entity as EmergencyReports;
 pub use super::ships::Entity as Ships;
 pub use super::voyages::Entity as Voyages;
+pub use super::voyage_passengers::Entity as VoyagePassengers;

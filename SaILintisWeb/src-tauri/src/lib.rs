@@ -150,6 +150,12 @@ pub fn run() {
             operational_controller::get_announcements,
             operational_controller::escalate_issue,
             operational_controller::get_all_issues,
+            voyage_controller::create_ship,
+            voyage_controller::get_all_ships,
+            voyage_controller::create_voyage,
+            voyage_controller::get_all_voyages,
+            voyage_controller::update_voyage,
+            voyage_controller::delete_voyage,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

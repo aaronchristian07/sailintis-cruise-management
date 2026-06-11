@@ -36,3 +36,4 @@ pub mod department_performance_reports;
 pub mod emergency_reports;
 pub mod ships;
 pub mod voyages;
+pub mod voyage_passengers;

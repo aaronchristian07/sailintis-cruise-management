@@ -84,6 +84,22 @@ impl MigrationTrait for Migration {
             )
             .await?;
 
+        manager
+            .create_table(
+                Table::create()
+                    .table(VoyagePassengers::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(VoyagePassengers::PassengerId).integer().not_null())
+                    .col(ColumnDef::new(VoyagePassengers::VoyageId).integer().not_null())
+                    .primary_key(
+                        Index::create()
+                            .name("pk-voyage-passengers")
+                            .col(VoyagePassengers::PassengerId)
+                            .col(VoyagePassengers::VoyageId)
+                    )
+                    .to_owned()
+            ).await?;
+
         Ok(())
     }
 
@@ -141,4 +157,11 @@ enum DepartmentPerformanceReports {
 enum CrewMembers {
     Table,
     Id,
+}
+
+#[derive(DeriveIden)]
+enum VoyagePassengers {
+    Table,
+    PassengerId,
+    VoyageId,
 }

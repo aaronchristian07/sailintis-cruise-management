@@ -19,6 +19,7 @@ import MedicalPassengerManagementPage from "../views/MedicalPassengerManagementP
 import PayrollPage from "../views/finance/PayrollPage";
 import TaxReportPage from "../views/finance/TaxReportPage";
 import VoyageFinancePage from "../views/finance/VoyageFinancePage";
+import MakeAnnouncementPage from "../views/operations/MakeAnnouncementPage";
 
 export interface AppRoute {
     path: string;
@@ -97,7 +98,7 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     viewDailyTasks: {
         path: '/tasks',
         name: 'Daily Tasks',
-        requiredPermission: 'get_tasks_for_crew',
+        requiredPermission: 'get_tasks_for_engineer',
         component: <ViewDailyTaskPage />,
         isPublic: false,
         inSidebar: true
@@ -187,6 +188,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Voyage Finance',
         requiredPermission: 'view_total_voyage_revenue',
         component: <VoyageFinancePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    makeAnnouncement: {
+        path: '/announcement',
+        name: 'Make Announcement',
+        requiredPermission: 'make_announcement',
+        component: <MakeAnnouncementPage />,
         isPublic: false,
         inSidebar: true
     },

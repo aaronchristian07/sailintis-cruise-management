@@ -1,8 +1,32 @@
-import React from "react";
+import { useEffect } from "react";
 import { Outlet } from "react-router";
 import Sidebar from "../components/Sidebar";
+import { invoke } from "@tauri-apps/api/core";
+import { ShipAnnouncement } from "../dto/ResponseDto";
 
-const Layout: React.FC = () => {
+const Layout = () => {
+  let hasFetched: boolean = false;
+  
+  useEffect(() => {
+    if (hasFetched) return;
+    hasFetched = true;
+    getAnnouncements();
+  }, [])
+
+  const getAnnouncements = async () => {
+    try {
+      const response = await invoke<ShipAnnouncement[]>("get_announcements");
+  
+      if (Array.isArray(response)) {
+        response.forEach((announcement) => {
+          alert(`Announcement #${announcement.announcementId}: ${announcement.message}`);
+        });
+      }
+    } catch (err) {
+      console.error("Failed to get announcements: ", err);
+    }
+  }
+
   return (
     <div className="flex w-full h-screen overflow-hidden">
       <Sidebar />

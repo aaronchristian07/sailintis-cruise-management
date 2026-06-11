@@ -24,7 +24,7 @@ pub async fn get_boarding_timeline(
 pub async fn make_announcement(
     state: State<'_, AppState>,
     data: MakeAnnouncementDTO,
-) -> Result<(), String> {
+) -> Result<AnnouncementModel, String> {
     operational_service::make_announcement(&state.db_conn, data).await
 }
 

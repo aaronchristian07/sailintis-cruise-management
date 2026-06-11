@@ -82,7 +82,7 @@ pub async fn get_boarding_timeline(
 pub async fn make_announcement(
     db: &DatabaseConnection,
     data: MakeAnnouncementDTO,
-) -> Result<(), String> {
+) -> Result<AnnouncementModel, String> {
     let now = Utc::now().naive_utc();
 
     let record = AnnouncementActiveModel {
@@ -95,9 +95,7 @@ pub async fn make_announcement(
     record
         .insert(db)
         .await
-        .map_err(|e| format!("Failed to persist announcement: {}", e))?;
-
-    Ok(())
+        .map_err(|e| format!("Failed to persist announcement: {}", e))
 }
 
 pub async fn get_announcements(

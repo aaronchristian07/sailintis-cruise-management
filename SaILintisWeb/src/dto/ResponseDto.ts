@@ -96,3 +96,10 @@ export interface PerformanceDetailDTO {
   scheduleDate: string;
   isManager: boolean;
 }
+
+export interface ShipAnnouncement {
+  announcementId: number;
+  message: string;
+  sentAt: string;
+  sentByCrewId: number;
+}

@@ -22,6 +22,7 @@ import VoyageFinancePage from "../views/finance/VoyageFinancePage";
 import MakeAnnouncementPage from "../views/operations/MakeAnnouncementPage";
 import BoardingStatusPage from "../views/operations/BoardingStatusPage";
 import BoardingTimelinePage from "../views/operations/BoardingTimelinePage";
+import ViewScheduleRequestPage from "../views/operations/ViewScheduleRequestPage";
 
 export interface AppRoute {
     path: string;
@@ -214,6 +215,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Boarding Timeline',
         requiredPermission: 'get_boarding_timeline',
         component: <BoardingTimelinePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    viewScheduleRequests: {
+        path: '/schedule-requests',
+        name: 'Schedule Requests',
+        requiredPermission: 'get_schedule_requests_for_crew',
+        component: <ViewScheduleRequestPage />,
         isPublic: false,
         inSidebar: true
     },

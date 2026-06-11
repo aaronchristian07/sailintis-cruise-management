@@ -3,9 +3,9 @@ import { invoke } from "@tauri-apps/api/core";
 import {
     FileText, Plus, Edit2, CheckCircle, X, Book
 } from "react-feather";
-import { currencyFormat } from "../util/StringManager";
-import SectionHeader from "../components/SectionHeader";
-import CollapseToggle from "../components/CollapseToggle";
+import { currencyFormat } from "../../util/StringManager";
+import SectionHeader from "../../components/SectionHeader";
+import CollapseToggle from "../../components/CollapseToggle";
 
 const VOYAGE_ID = 1;
 

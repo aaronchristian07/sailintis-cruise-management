@@ -27,7 +27,6 @@ pub async fn approve_refund_request(
 pub async fn reject_refund_request(
     state: State<'_, AppState>,
     refund_id: i32,
-    review_notes: Option<String>,
 ) -> Result<(), String> {
     refund_request_service::update_refund_request(
         &state.db_conn,

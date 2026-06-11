@@ -16,9 +16,10 @@ import HousekeepingSupervisorPage from "../views/HousekeepingSupervisorPage";
 import HousekeepingStaffPage from "../views/HousekeepingStaffPage";
 import MedicineStockPage from "../views/MedicineStockPage";
 import MedicalPassengerManagementPage from "../views/MedicalPassengerManagementPage";
-import VoyageFinancePage from "../views/VoyageFinancePage";
-import PayrollPage from "../views/PayrollPage";
-import TaxReportPage from "../views/TaxReportPage";
+import VoyageFinancePage from "../views/finance/VoyageFinancePage";
+import PayrollPage from "../views/finance/PayrollPage";
+import TaxReportPage from "../views/finance/TaxReportPage";
+import RefundRequestPage from "../views/finance/RefundRequestPage";
 
 export interface AppRoute {
     path: string;
@@ -179,6 +180,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Tax Reports',
         requiredPermission: 'get_all_tax_reports',
         component: <TaxReportPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    refundRequest: {
+        path: '/finance/refund-request',
+        name: 'Refund Requests',
+        requiredPermission: 'get_all_refund_requests',
+        component: <RefundRequestPage />,
         isPublic: false,
         inSidebar: true
     },

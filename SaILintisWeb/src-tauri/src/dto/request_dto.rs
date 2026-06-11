@@ -290,7 +290,6 @@ pub struct UpdatePayrollDTO {
     pub net_pay: i32,
     pub pay_period_start: NaiveDate,
     pub pay_period_end: NaiveDate,
-    pub status: String,
 }
 
 #[derive(Deserialize)]

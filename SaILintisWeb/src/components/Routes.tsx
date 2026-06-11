@@ -16,6 +16,8 @@ import HousekeepingSupervisorPage from "../views/HousekeepingSupervisorPage";
 import HousekeepingStaffPage from "../views/HousekeepingStaffPage";
 import MedicineStockPage from "../views/MedicineStockPage";
 import MedicalPassengerManagementPage from "../views/MedicalPassengerManagementPage";
+import VoyageFinancePage from "../views/VoyageFinancePage";
+import PayrollPage from "../views/PayrollPage";
 
 export interface AppRoute {
     path: string;
@@ -160,6 +162,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Passenger Medical',
         requiredPermission: 'view_medical_requests',
         component: <MedicalPassengerManagementPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    payroll: {
+        path: '/finance/payroll',
+        name: 'Payroll',
+        requiredPermission: 'view_all_payroll',
+        component: <PayrollPage />,
         isPublic: false,
         inSidebar: true
     },

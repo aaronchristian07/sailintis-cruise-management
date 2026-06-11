@@ -20,8 +20,8 @@ import PayrollPage from "../views/finance/PayrollPage";
 import TaxReportPage from "../views/finance/TaxReportPage";
 import VoyageFinancePage from "../views/finance/VoyageFinancePage";
 import MakeAnnouncementPage from "../views/operations/MakeAnnouncementPage";
-
 import BoardingStatusPage from "../views/operations/BoardingStatusPage";
+import BoardingTimelinePage from "../views/operations/BoardingTimelinePage";
 
 export interface AppRoute {
     path: string;
@@ -206,6 +206,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Boarding Status',
         requiredPermission: 'get_boarding_status',
         component: <BoardingStatusPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    boardingTimeline: {
+        path: '/boarding/timeline',
+        name: 'Boarding Timeline',
+        requiredPermission: 'get_boarding_timeline',
+        component: <BoardingTimelinePage />,
         isPublic: false,
         inSidebar: true
     },

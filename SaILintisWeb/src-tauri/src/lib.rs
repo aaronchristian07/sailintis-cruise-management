@@ -135,6 +135,7 @@ pub fn run() {
             supplier_invoice_controller::get_all_supplier_invoices,
             supplier_invoice_controller::approve_supplier_invoice,
             supplier_invoice_controller::reject_supplier_invoice,
+            tax_report_controller::get_all_tax_reports,
             tax_report_controller::create_tax_report,
             tax_report_controller::update_tax_report,
             tax_report_controller::submit_tax_report,

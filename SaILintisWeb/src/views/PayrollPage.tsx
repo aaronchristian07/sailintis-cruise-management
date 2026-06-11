@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Users, Plus, Edit2 } from "react-feather";
+import { currencyFormat } from "../util/StringManager";
 
 interface PayrollDTO {
     payrollId: number;
@@ -12,9 +13,6 @@ interface PayrollDTO {
     payPeriodStart: string;
     payPeriodEnd: string;
 }
-
-const currencyFormat = (n: number) =>
-    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
 interface PayrollFormState {
     crewId: number;

@@ -39,3 +39,6 @@ export function toUpperCase(word: string): string {
     
     return word;
 }
+
+export const currencyFormat = (n: number) =>
+    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);

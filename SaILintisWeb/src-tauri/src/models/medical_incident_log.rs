@@ -29,6 +29,14 @@ pub struct Model {
 pub enum Relation {
     #[sea_orm(has_many = "super::medical_clearance::Entity")]
     MedicalClearance,
+    #[sea_orm(
+        belongs_to = "super::crew_members::Entity",
+        from = "Column::LoggedByCrewId",
+        to = "super::crew_members::Column::Id",
+        on_update = "NoAction",
+        on_delete = "Restrict"
+    )]
+    CrewMembers,
 }
 
 impl Related<super::medical_clearance::Entity> for Entity {

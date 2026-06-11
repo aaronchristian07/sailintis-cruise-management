@@ -32,3 +32,7 @@ pub use super::operational_issue::Entity as OperationalIssue;
 pub use super::passenger_checkin::Entity as PassengerCheckin;
 pub use super::ship_announcement::Entity as ShipAnnouncement;
 pub use super::staff_schedule_request::Entity as StaffScheduleRequest;
+pub use super::department_performance_reports::Entity as DepartmentPerformanceReports;
+pub use super::emergency_reports::Entity as EmergencyReports;
+pub use super::ships::Entity as Ships;
+pub use super::voyages::Entity as Voyages;

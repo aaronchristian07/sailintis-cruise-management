@@ -15,6 +15,15 @@ pub struct Model {
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
-pub enum Relation {}
+pub enum Relation {
+    #[sea_orm(
+        belongs_to = "super::crew_members::Entity",
+        from = "Column::CrewId",
+        to = "super::crew_members::Column::Id",
+        on_update = "NoAction",
+        on_delete = "Restrict"
+    )]
+    CrewMembers,
+}
 
 impl ActiveModelBehavior for ActiveModel {}

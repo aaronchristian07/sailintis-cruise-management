@@ -27,6 +27,14 @@ pub enum Relation {
         on_delete = "Cascade"
     )]
     Performance,
+    #[sea_orm(
+        belongs_to = "super::passengers::Entity",
+        from = "Column::OccupiedByPassengerId",
+        to = "super::passengers::Column::Id",
+        on_update = "NoAction",
+        on_delete = "Restrict"
+    )]
+    Passengers,
 }
 
 impl Related<super::performance::Entity> for Entity {

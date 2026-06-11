@@ -32,3 +32,7 @@ pub mod operational_issue;
 pub mod passenger_checkin;
 pub mod ship_announcement;
 pub mod staff_schedule_request;
+pub mod department_performance_reports;
+pub mod emergency_reports;
+pub mod ships;
+pub mod voyages;

@@ -26,6 +26,14 @@ pub enum Relation {
         on_delete = "SetNull"
     )]
     MedicalIncidentLog,
+    #[sea_orm(
+        belongs_to = "super::crew_members::Entity",
+        from = "Column::IssuedByCrewId",
+        to = "super::crew_members::Column::Id",
+        on_update = "NoAction",
+        on_delete = "Restrict"
+    )]
+    CrewMembers,
 }
 
 impl Related<super::medical_incident_log::Entity> for Entity {

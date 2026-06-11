@@ -4,14 +4,14 @@ use crate::{AppState, dto::{request_dto::{CreateTaskRequestDTO, GetTasksRequestD
 use crate::models::tasks::{Model as TaskModel};
 
 #[tauri::command]
-pub async fn get_tasks_for_crew(
+pub async fn get_tasks_for_engineer(
     state: State<'_, AppState>,
     data: GetTasksRequestDTO,
 ) -> Result<Vec<GetTaskResponseDTO>, String> {
     println!("Fetching tasks for Crew: {}", data.crew_id);
     println!("Target Date: {}", data.date);
 
-    task_service::get_tasks_for_crew(&state.db_conn, data).await
+    task_service::get_tasks_for_engineer(&state.db_conn, data).await
 }
 
 #[tauri::command]

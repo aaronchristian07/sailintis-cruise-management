@@ -322,3 +322,15 @@ pub struct TaxReportDTO {
     pub tax_amount: i32,
     pub submitted_at: Option<String>,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StaffScheduleRequestDTO {
+    pub request_id: i32,
+    pub crew_member_id: i32,
+    pub work_date: String,
+    pub position: String,
+    pub shift_from: String,
+    pub shift_to: String,
+    pub status: String,
+}

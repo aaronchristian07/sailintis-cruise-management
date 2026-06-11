@@ -322,3 +322,13 @@ pub struct UpdateTaxReportDTO {
     pub quarter_label: String,
     pub tax_amount: i32,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStaffScheduleRequestDTO {
+    pub crew_member_id: i32,
+    pub work_date: NaiveDate,
+    pub position: String,
+    pub shift_from: NaiveTime,
+    pub shift_to: NaiveTime,
+}

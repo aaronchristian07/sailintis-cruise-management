@@ -76,7 +76,7 @@ pub fn run() {
             permission_controller::get_permissions_for_role,
             role_permission_controller::update_role_permissions,
             role_permission_controller::check_permission,
-            task_controller::get_tasks_for_crew,
+            task_controller::get_tasks_for_engineer,
             task_controller::create_task,
             part_controller::get_all_parts,
             part_controller::get_part_options,
@@ -139,6 +139,11 @@ pub fn run() {
             tax_report_controller::create_tax_report,
             tax_report_controller::update_tax_report,
             tax_report_controller::submit_tax_report,
+            staff_schedule_request_controller::submit_schedule_request,
+            staff_schedule_request_controller::get_all_schedule_requests,
+            staff_schedule_request_controller::get_schedule_requests_for_crew,
+            staff_schedule_request_controller::approve_staff_schedule,
+            staff_schedule_request_controller::reject_staff_schedule,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

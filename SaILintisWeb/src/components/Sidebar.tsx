@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router";
+// import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import "../App.css"
 import { sentenceCase } from "../util/StringManager";
 import { usePermission } from "../misc/PermissionGuard";
@@ -6,7 +7,7 @@ import { APP_ROUTES } from "./Routes";
 
 const Sidebar = () => {
   const { allowedRoutes } = usePermission();
-  const location = useLocation();
+  // const location = useLocation();
   
   const sidebarRoutes = Object.entries(APP_ROUTES).filter(([key, route]) => {
     return allowedRoutes.includes(key) &&
@@ -22,7 +23,7 @@ const Sidebar = () => {
 
       <nav className="flex flex-col gap-2">
         {sidebarRoutes.map(([key, route]) => {
-          const isActive = location.pathname === route.path;
+          // const isActive = location.pathname === route.path;
           return (
           <Link 
             key={key}

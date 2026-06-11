@@ -35,7 +35,7 @@ const ViewDailyTaskPage = () => {
                 date: taskDate
             };
 
-            const response = await invoke<GetTaskResponseDTO[]>("get_tasks_for_crew", { data });
+            const response = await invoke<GetTaskResponseDTO[]>("get_tasks_for_engineer", { data });
             setTasks(response);
         } catch (err) {
             console.error("Failed to fetch tasks:", err);

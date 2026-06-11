@@ -21,6 +21,8 @@ import TaxReportPage from "../views/finance/TaxReportPage";
 import VoyageFinancePage from "../views/finance/VoyageFinancePage";
 import MakeAnnouncementPage from "../views/operations/MakeAnnouncementPage";
 
+import BoardingStatusPage from "../views/operations/BoardingStatusPage";
+
 export interface AppRoute {
     path: string;
     name: string;
@@ -196,6 +198,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Make Announcement',
         requiredPermission: 'make_announcement',
         component: <MakeAnnouncementPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    boardingStatus: {
+        path: '/boarding/status',
+        name: 'Boarding Status',
+        requiredPermission: 'get_boarding_status',
+        component: <BoardingStatusPage />,
         isPublic: false,
         inSidebar: true
     },

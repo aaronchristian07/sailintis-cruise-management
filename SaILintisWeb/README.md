@@ -96,7 +96,7 @@ values
 ('create_crew_account'),
 ('get_all_users'),
 ('update_crew_account'),
-('get_tasks_for_crew');
+('get_tasks_for_engineer');
 
 insert into parts (name, inventory_count, condition) values
 ('Piston Rings', 10, 'New'),

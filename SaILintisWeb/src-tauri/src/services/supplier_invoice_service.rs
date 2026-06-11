@@ -1,12 +1,12 @@
 use sea_orm::*;
 use crate::{
     dto::{request_dto::UpdateSupplierInvoiceDTO, response_dto::SupplierInvoiceDTO},
-    models::supplier_invoice::{ActiveModel as SupplierInvoiceActiveModel, Column as SupplierInvoiceColumn, Entity as SupplierInvoiceEntity}
+    models::supplier_invoice::{ActiveModel as SupplierInvoiceActiveModel, Column as InvoiceColumn, Entity as InvoiceEntity}
 };
 
 pub async fn get_all_supplier_invoices(db: &DatabaseConnection) -> Result<Vec<SupplierInvoiceDTO>, String> {
-    let records = SupplierInvoiceEntity::find()
-        .order_by_desc(SupplierInvoiceColumn::SubmittedAt)
+    let records = InvoiceEntity::find()
+        .order_by_desc(InvoiceColumn::SubmittedAt)
         .all(db)
         .await
         .map_err(|e| format!("DB error: {}", e))?;
@@ -21,7 +21,7 @@ pub async fn get_all_supplier_invoices(db: &DatabaseConnection) -> Result<Vec<Su
 }
 
 pub async fn review_supplier_invoice(db: &DatabaseConnection, data: UpdateSupplierInvoiceDTO) -> Result<(), String> {
-    let record = SupplierInvoiceEntity::find_by_id(data.payment_id)
+    let record = InvoiceEntity::find_by_id(data.payment_id)
         .one(db)
         .await
         .map_err(|e| format!("DB error: {}", e))?
@@ -32,4 +32,19 @@ pub async fn review_supplier_invoice(db: &DatabaseConnection, data: UpdateSuppli
 
     active.update(db).await.map_err(|e| format!("Failed to update supplier payment: {}", e))?;
     Ok(())
+}
+
+pub async fn get_total_invoice_amounts(db: &DatabaseConnection, voyage_id: i32) -> Result<i32, String> {
+    let invoices = InvoiceEntity::find()
+        .filter(InvoiceColumn::VoyageId.eq(voyage_id))
+        .filter(InvoiceColumn::Status.eq("approved"))
+        .all(db)
+        .await
+        .map_err(|e| format!("DB error: {}", e))?;
+    
+    let total_invoices = invoices.iter()
+        .map(|i| i.amount)
+        .sum();
+
+    Ok(total_invoices)
 }

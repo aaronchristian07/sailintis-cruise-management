@@ -18,3 +18,17 @@ pub async fn get_all_onboard_spending(db: &DatabaseConnection, voyage_id: i32) -
         charged_at: m.charged_at.to_string(),
     }).collect())
 }
+
+pub async fn get_total_spending(db: &DatabaseConnection, voyage_id: i32) -> Result<i32, String> {
+    let spending = SpendingEntity::find()
+        .filter(SpendingColumn::VoyageId.eq(voyage_id))
+        .all(db)
+        .await
+        .map_err(|e| format!("DB error: {}", e))?;
+
+    let spending = spending.iter()
+        .map(|s| s.amount)
+        .sum();
+
+    Ok(spending)
+}

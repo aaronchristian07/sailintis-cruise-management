@@ -286,6 +286,8 @@ pub struct VoyageRevenueSummaryDTO {
     pub voyage_id: i32,
     pub total_onboard_spending: i32,
     pub total_refunds_approved: i32,
+    pub total_expenses: i32,
+    pub total_invoices_approved: i32,
     pub net_revenue: i32,
 }
 

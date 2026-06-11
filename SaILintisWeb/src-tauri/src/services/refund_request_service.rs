@@ -35,3 +35,18 @@ pub async fn update_refund_request(db: &DatabaseConnection, data: ReviewRefundRe
     active.update(db).await.map_err(|e| format!("Failed to update refund request: {}", e))?;
     Ok(())
 }
+
+pub async fn get_total_refunds(db: &DatabaseConnection, voyage_id: i32) -> Result<i32, String> {
+    let refunds = RefundEntity::find()
+            .filter(RefundColumn::VoyageId.eq(voyage_id))
+            .filter(RefundColumn::Status.eq("approved"))
+            .all(db)
+            .await
+            .map_err(|e| format!("DB error: {}", e))?;
+    
+    let total_refunds = refunds.iter()
+        .map(|r| r.amount)
+        .sum();
+
+    Ok(total_refunds)
+}

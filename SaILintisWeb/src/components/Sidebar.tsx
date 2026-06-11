@@ -23,7 +23,6 @@ const Sidebar = () => {
       <nav className="flex flex-col gap-2">
         {sidebarRoutes.map(([key, route]) => {
           const isActive = location.pathname === route.path;
-          // console.log(route)
           return (
           <Link 
             key={key}

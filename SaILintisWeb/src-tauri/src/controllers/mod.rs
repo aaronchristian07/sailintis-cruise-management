@@ -28,3 +28,4 @@ pub mod refund_request_controller;
 pub mod supplier_invoice_controller;
 pub mod tax_report_controller;
 pub mod staff_schedule_request_controller;
+pub mod operational_controller;

@@ -332,3 +332,18 @@ pub struct CreateStaffScheduleRequestDTO {
     pub shift_from: NaiveTime,
     pub shift_to: NaiveTime,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MakeAnnouncementDTO {
+    pub message: String,
+    pub sent_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EscalateIssueDTO {
+    pub title: String,
+    pub description: String,
+    pub reported_by_crew_id: i32,
+}

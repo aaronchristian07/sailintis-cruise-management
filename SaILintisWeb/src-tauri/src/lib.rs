@@ -144,6 +144,12 @@ pub fn run() {
             staff_schedule_request_controller::get_schedule_requests_for_crew,
             staff_schedule_request_controller::approve_staff_schedule,
             staff_schedule_request_controller::reject_staff_schedule,
+            operational_controller::get_boarding_status,
+            operational_controller::get_boarding_timeline,
+            operational_controller::make_announcement,
+            operational_controller::get_announcements,
+            operational_controller::escalate_issue,
+            operational_controller::get_all_issues,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

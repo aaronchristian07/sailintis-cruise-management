@@ -334,3 +334,22 @@ pub struct StaffScheduleRequestDTO {
     pub shift_to: String,
     pub status: String,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BoardingTimelineEntryDTO {
+    pub checkin_id: i32,
+    pub passenger_id: i32,
+    pub cabin_number: String,
+    pub status: String,
+    pub checked_in_at: Option<String>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BoardingStatusDTO {
+    pub total: i32,
+    pub checked_in: i32,
+    pub expected: i32,
+    pub passengers: Vec<BoardingTimelineEntryDTO>,
+}

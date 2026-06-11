@@ -4,7 +4,7 @@ use crate::dto::request_dto::CreateTaskRequestDTO;
 use crate::dto::{request_dto::GetTasksRequestDTO, response_dto::GetTaskResponseDTO};
 use crate::models::tasks::{ Model as TaskModel, ActiveModel as TaskActiveModel, Column as TaskColumn, Entity as Task };
 
-pub async fn get_tasks_for_crew(
+pub async fn get_tasks_for_engineer(
     db: &DatabaseConnection,
     data: GetTasksRequestDTO
 ) -> Result<Vec<GetTaskResponseDTO>, String> {

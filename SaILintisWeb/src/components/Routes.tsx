@@ -23,6 +23,7 @@ import MakeAnnouncementPage from "../views/operations/MakeAnnouncementPage";
 import BoardingStatusPage from "../views/operations/BoardingStatusPage";
 import BoardingTimelinePage from "../views/operations/BoardingTimelinePage";
 import ViewScheduleRequestPage from "../views/operations/ViewScheduleRequestPage";
+import EscalateIssuePage from "../views/operations/EscalateIssuePage";
 
 export interface AppRoute {
     path: string;
@@ -226,4 +227,13 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         isPublic: false,
         inSidebar: true
     },
+    escalateIssue: {
+        path: '/issues',
+        name: 'Operational Issues',
+        requiredPermission: 'escalate_issue',
+        component: <EscalateIssuePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    
 };

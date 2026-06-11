@@ -8,8 +8,6 @@ pub struct Model {
     pub id: i32,
     #[sea_orm(unique)]
     pub crew_username: String,
-    // pub role: String,
-    // pub department: String,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

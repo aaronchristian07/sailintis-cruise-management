@@ -28,3 +28,7 @@ pub mod operational_expense;
 pub mod payroll;
 pub mod refund_request;
 pub mod tax_report;
+pub mod operational_issue;
+pub mod passenger_checkin;
+pub mod ship_announcement;
+pub mod staff_schedule_request;

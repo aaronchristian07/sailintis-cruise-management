@@ -28,3 +28,7 @@ pub use super::operational_expense::Entity as OperationalExpense;
 pub use super::payroll::Entity as Payroll;
 pub use super::refund_request::Entity as RefundRequest;
 pub use super::tax_report::Entity as TaxReport;
+pub use super::operational_issue::Entity as OperationalIssue;
+pub use super::passenger_checkin::Entity as PassengerCheckin;
+pub use super::ship_announcement::Entity as ShipAnnouncement;
+pub use super::staff_schedule_request::Entity as StaffScheduleRequest;

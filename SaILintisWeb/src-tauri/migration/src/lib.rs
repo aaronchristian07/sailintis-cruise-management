@@ -6,6 +6,7 @@ mod m20220101_000003_create_table;
 mod housekeeping;
 mod m20240001_000004_medical;
 mod m20240001_000005_create_finance_tables;
+mod m20240001_000006_create_operational_employee;
 
 pub struct Migrator;
 
@@ -19,6 +20,7 @@ impl MigratorTrait for Migrator {
             Box::new(housekeeping::Migration),
             Box::new(m20240001_000004_medical::Migration),
             Box::new(m20240001_000005_create_finance_tables::Migration),
+            Box::new(m20240001_000006_create_operational_employee::Migration),
         ]
     }
 }

@@ -353,3 +353,17 @@ pub struct BoardingStatusDTO {
     pub expected: i32,
     pub passengers: Vec<BoardingTimelineEntryDTO>,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VoyageWithOccupancyDTO {
+    pub voyage_id: i32,
+    pub ship_id: i32,
+    pub ship_name: String,
+    pub passenger_ceiling: i32,
+    pub route_description: String,
+    pub departure_date: String,
+    pub arrival_date: String,
+    pub status: String,
+    pub booked_passenger_count: i64,
+}

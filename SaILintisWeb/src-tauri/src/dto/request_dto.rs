@@ -347,3 +347,31 @@ pub struct EscalateIssueDTO {
     pub description: String,
     pub reported_by_crew_id: i32,
 }
+
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateShipDTO {
+    pub name: String,
+    pub passenger_ceiling: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateVoyageDTO {
+    pub ship_id: i32,
+    pub route_description: String,
+    pub departure_date: NaiveDate,
+    pub arrival_date: NaiveDate,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateVoyageDTO {
+    pub voyage_id: i32,
+    pub ship_id: i32,
+    pub route_description: String,
+    pub departure_date: NaiveDate,
+    pub arrival_date: NaiveDate,
+    pub status: String,
+}

@@ -439,3 +439,25 @@ pub struct DecideLeaveRequestDTO {
     pub leave_id: i32,
     pub status: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateStaffContractDTO {
+    pub crew_member_id: i32,
+    pub contract_type: String,
+    pub rank: String,
+    pub start_date: NaiveDate,
+    pub end_date: NaiveDate,
+    pub assigned_voyage_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateStaffContractDTO {
+    pub contract_id: i32,
+    pub contract_type: String,
+    pub rank: String,
+    pub start_date: NaiveDate,
+    pub end_date: NaiveDate,
+    pub assigned_voyage_id: i32,
+}

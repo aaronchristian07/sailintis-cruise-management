@@ -35,3 +35,4 @@ pub mod voyage_controller;
 pub mod job_vacancy_controller;
 pub mod job_application_controller;
 pub mod leave_request_controller;
+pub mod staff_contract_controller;

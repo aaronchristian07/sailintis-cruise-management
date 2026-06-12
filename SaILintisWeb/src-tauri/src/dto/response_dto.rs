@@ -419,3 +419,15 @@ pub struct LeaveRequestResponseDTO {
     pub reason: String,
     pub status: String,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StaffContractResponseDTO {
+    pub contract_id: i32,
+    pub crew_member_id: i32,
+    pub contract_type: String,
+    pub rank: String,
+    pub start_date: String,
+    pub end_date: String,
+    pub assigned_voyage_id: i32,
+}

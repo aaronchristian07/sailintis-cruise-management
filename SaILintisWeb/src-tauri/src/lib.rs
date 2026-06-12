@@ -172,6 +172,11 @@ pub fn run() {
             job_application_controller::decide_job_application,
             leave_request_controller::get_all_leave_requests,
             leave_request_controller::decide_leave_request,
+            staff_contract_controller::create_staff_contract,
+            staff_contract_controller::get_all_staff_contracts,
+            staff_contract_controller::get_contracts_by_crew,
+            staff_contract_controller::update_staff_contract,
+            staff_contract_controller::delete_staff_contract,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

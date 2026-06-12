@@ -1,16 +1,8 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { TrendingUp, Plus, X, Check } from "react-feather";
+import { PerformanceEvaluationResponseDTO } from "../../dto/ResponseDto";
 
-interface PerformanceEvaluationResponseDTO {
-    evaluationId: number;
-    crewMemberId: number;
-    month: number;
-    year: number;
-    jobPerformance: string;
-    discipline: string;
-    notes: string | null;
-}
 interface CrewPromotionResponseDTO {
     promotionId: number;
     crewMemberId: number

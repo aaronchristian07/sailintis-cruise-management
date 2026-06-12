@@ -103,3 +103,13 @@ export interface ShipAnnouncement {
   sentAt: string;
   sentByCrewId: number;
 }
+
+export interface PerformanceEvaluationResponseDTO {
+  evaluationId: number;
+  crewMemberId: number;
+  month: number;
+  year: number;
+  jobPerformance: string;
+  discipline: string;
+  overallPerformance: string | null;
+}

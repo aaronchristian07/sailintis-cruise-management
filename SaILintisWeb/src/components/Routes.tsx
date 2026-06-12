@@ -40,6 +40,7 @@ import ApproveBroadcastPage from "../views/shipCaptain/ApproveBroadcastPage";
 import AuthorizeEvacuationPage from "../views/shipCaptain/AuthorizeEvacuationPage";
 import FoodInventoryPage from "../views/restaurant/FoodInventoryPage";
 import RestockRequestPage from "../views/restaurant/RestockRequestPage";
+import RestaurantMenuPage from "../views/restaurant/RestaurantMenuPage";
 
 export interface AppRoute {
     path: string;
@@ -376,6 +377,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Restock Request',
         requiredPermission: 'create_restock_request',
         component: <RestockRequestPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    restaurantMenu: {
+        path: '/restaurant-menu',
+        name: 'Restaurant Menu',
+        requiredPermission: 'get_restaurant_menu',
+        component: <RestaurantMenuPage />,
         isPublic: false,
         inSidebar: true
     },

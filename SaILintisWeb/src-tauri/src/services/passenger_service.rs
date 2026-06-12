@@ -1,7 +1,7 @@
-use sea_orm::{ActiveModelTrait, DatabaseConnection, Set};
+use sea_orm::{ActiveModelTrait, DatabaseConnection, EntityTrait, Set};
 use sqlx::types::Uuid;
 use crate::models::users::{ActiveModel as UserActiveModel, Model as UserModel};
-use crate::models::passengers::{ActiveModel as PassengerActiveModel};
+use crate::models::passengers::{ActiveModel as PassengerActiveModel, Entity as Passenger};
 use crate::dto::request_dto::{PassengerRegisterDTO};
 use crate::util::hash::{hash_password};
 
@@ -34,4 +34,16 @@ pub async fn register_passenger(db: &DatabaseConnection, data: PassengerRegister
         .map_err(|e| format!("user (passenger) register error: {}", e))?;
 
     Ok(user)
+}
+
+pub async fn get_passenger_vip(db: &DatabaseConnection, passenger_id: i32) -> Result<bool, String> {
+    let passenger = Passenger::find_by_id(passenger_id)
+        .one(db)
+        .await
+        .map_err(|e| format!("failed to get passenger's vip: {}", e))?;
+
+    match passenger {
+        Some(p) => Ok(p.is_vip),
+        None => Err(format!("Passenger with ID {} not found", passenger_id)),
+    }
 }

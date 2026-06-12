@@ -44,3 +44,4 @@ pub mod emergency_broadcast_controller;
 pub mod evacuation_order_controller;
 pub mod food_inventory_controller;
 pub mod restock_request_controller;
+pub mod restaurant_menu_controller;

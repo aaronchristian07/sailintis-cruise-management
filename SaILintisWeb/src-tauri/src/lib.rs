@@ -205,6 +205,10 @@ pub fn run() {
             food_inventory_controller::delete_food_inventory,
             restock_request_controller::get_restock_requests,
             restock_request_controller::create_restock_request,
+            restaurant_menu_controller::get_restaurant_menu,
+            restaurant_menu_controller::create_menu_item,
+            restaurant_menu_controller::update_menu_item,
+            restaurant_menu_controller::delete_menu_item,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

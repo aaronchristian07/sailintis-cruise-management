@@ -401,3 +401,19 @@ pub struct ReviewEmergencyReportDTO {
     pub status: String,
     pub reviewed_by_crew_id: i32,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateJobVacancyDTO {
+    pub role_id: i32,
+    pub description: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateJobVacancyDTO {
+    pub vacancy_id: i32,
+    pub role_id: i32,
+    pub description: String,
+    pub is_open: bool,
+}

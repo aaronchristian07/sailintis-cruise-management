@@ -389,3 +389,12 @@ pub struct EmergencyReportResponseDTO {
     pub submitted_by_crew_id: i32,
     pub reviewed_by_crew_id: Option<i32>,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct JobVacancyResponseDTO {
+    pub vacancy_id: i32,
+    pub role_id: i32,
+    pub description: String,
+    pub is_open: bool,
+}

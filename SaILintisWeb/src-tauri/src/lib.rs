@@ -161,6 +161,11 @@ pub fn run() {
             voyage_controller::get_all_voyages,
             voyage_controller::update_voyage,
             voyage_controller::delete_voyage,
+            job_vacancy_controller::create_job_vacancy,
+            job_vacancy_controller::get_all_job_vacancies,
+            job_vacancy_controller::update_job_vacancy,
+            job_vacancy_controller::delete_job_vacancy,
+            job_vacancy_controller::delete_job_vacancy,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -45,3 +45,4 @@ pub mod evacuation_order_service;
 pub mod food_inventory_service;
 pub mod restock_request_service;
 pub mod restaurant_menu_service;
+pub mod restaurant_reservation_service;

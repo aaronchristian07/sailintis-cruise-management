@@ -41,6 +41,8 @@ import AuthorizeEvacuationPage from "../views/shipCaptain/AuthorizeEvacuationPag
 import FoodInventoryPage from "../views/restaurant/FoodInventoryPage";
 import RestockRequestPage from "../views/restaurant/RestockRequestPage";
 import RestaurantMenuPage from "../views/restaurant/RestaurantMenuPage";
+import RestaurantBookingPage from "../views/restaurant/RestaurantBookingPage";
+import RestaurantSeatingPage from "../views/restaurant/RestaurantSeatingPage";
 
 export interface AppRoute {
     path: string;
@@ -387,5 +389,21 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <RestaurantMenuPage />,
         isPublic: false,
         inSidebar: true
+    },
+    restaurantBooking: {
+        path: '/restaurant-booking',
+        name: 'Restaurant Booking',
+        requiredPermission: 'get_all_reservations',
+        component: <RestaurantBookingPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    restaurantSeating: {
+        path: '/restaurant-seating',
+        name: 'Restaurant Seating',
+        requiredPermission: 'create_restaurant_reservation',
+        component: <RestaurantSeatingPage />,
+        isPublic: false,
+        inSidebar: false
     },
 };

@@ -209,6 +209,10 @@ pub fn run() {
             restaurant_menu_controller::create_menu_item,
             restaurant_menu_controller::update_menu_item,
             restaurant_menu_controller::delete_menu_item,
+            restaurant_reservation_controller::get_tables_for_slot,
+            restaurant_reservation_controller::create_restaurant_reservation,
+            restaurant_reservation_controller::get_all_reservations,
+            restaurant_reservation_controller::update_reservation_status,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

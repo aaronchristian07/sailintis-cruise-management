@@ -193,6 +193,9 @@ pub fn run() {
             route_waypoint_controller::add_route_waypoint,
             route_waypoint_controller::update_route_waypoint,
             route_waypoint_controller::get_voyage_waypoints,
+            emergency_broadcast_controller::get_emergency_broadcasts,
+            emergency_broadcast_controller::create_emergency_broadcast,
+            emergency_broadcast_controller::authorize_emergency_broadcast,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

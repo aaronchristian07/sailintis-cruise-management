@@ -40,3 +40,4 @@ pub mod crew_promotion_service;
 pub mod performance_evaluation_service;
 pub mod ship_dashboard_service;
 pub mod route_waypoint_service;
+pub mod emergency_broadcast_service;

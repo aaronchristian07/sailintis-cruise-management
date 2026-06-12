@@ -375,3 +375,13 @@ pub struct UpdateVoyageDTO {
     pub arrival_date: NaiveDate,
     pub status: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDeptPerfReportDTO {
+    pub department_name: String,
+    pub problem: String,
+    pub solution: String,
+    pub expected_outcome: String,
+    pub submitted_by_crew_id: i32,
+}

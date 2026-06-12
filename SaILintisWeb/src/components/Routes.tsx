@@ -24,6 +24,7 @@ import BoardingStatusPage from "../views/operations/BoardingStatusPage";
 import BoardingTimelinePage from "../views/operations/BoardingTimelinePage";
 import ViewScheduleRequestPage from "../views/operations/ViewScheduleRequestPage";
 import EscalateIssuePage from "../views/operations/EscalateIssuePage";
+import DeptPerformanceReportsPage from "../views/cruiseOperations/DeptPerformanceReportsPage";
 import VoyageSchedulePage from "../views/cruiseOperations/VoyageSchedulePage";
 
 export interface AppRoute {
@@ -241,6 +242,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Voyage Schedule',
         requiredPermission: 'get_all_voyages',
         component: <VoyageSchedulePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    deptPerformanceReports: {
+        path: '/dept-performance-reports',
+        name: 'Department Performance',
+        requiredPermission: 'get_all_dept_perf_reports',
+        component: <DeptPerformanceReportsPage />,
         isPublic: false,
         inSidebar: true
     },

@@ -367,3 +367,14 @@ pub struct VoyageWithOccupancyDTO {
     pub status: String,
     pub booked_passenger_count: i64,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeptPerfReportResponseDTO {
+    pub report_id: i32,
+    pub department_name: String,
+    pub problem: String,
+    pub solution: String,
+    pub expected_outcome: String,
+    pub submitted_by_crew_id: i32,
+}

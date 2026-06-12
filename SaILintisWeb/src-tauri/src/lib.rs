@@ -150,6 +150,8 @@ pub fn run() {
             operational_controller::get_announcements,
             operational_controller::escalate_issue,
             operational_controller::get_all_issues,
+            dept_perf_report_controller::create_dept_perf_report,
+            dept_perf_report_controller::get_all_dept_perf_reports,
             voyage_controller::create_ship,
             voyage_controller::get_all_ships,
             voyage_controller::create_voyage,

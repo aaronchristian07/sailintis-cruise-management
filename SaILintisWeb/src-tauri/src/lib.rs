@@ -199,6 +199,10 @@ pub fn run() {
             evacuation_order_controller::get_evacuation_orders,
             evacuation_order_controller::authorize_evacuation_order,
             evacuation_order_controller::update_evacuation_order_status,
+            food_inventory_controller::get_food_inventory,
+            food_inventory_controller::create_food_inventory,
+            food_inventory_controller::update_food_inventory,
+            food_inventory_controller::delete_food_inventory,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

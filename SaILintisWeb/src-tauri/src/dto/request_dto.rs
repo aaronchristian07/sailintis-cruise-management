@@ -562,3 +562,71 @@ pub struct UpdateEvacuationDTO {
     pub mark_completed: bool,
     pub notes: Option<String>,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateFoodInventoryDTO {
+    pub name: String,
+    pub category: String,
+    pub quantity: i32,
+    pub unit: String,
+    pub min_threshold: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateFoodInventoryDTO {
+    pub inventory_id: i32,
+    pub name: String,
+    pub category: String,
+    pub quantity: i32,
+    pub unit: String,
+    pub min_threshold: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRestockRequestDTO {
+    pub inventory_id: i32,
+    pub requested_quantity: i32,
+    pub requested_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMenuItemDTO {
+    pub name: String,
+    pub description: String,
+    pub price: f64,
+    pub category: String,
+    pub is_vip: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateMenuItemDTO {
+    pub menu_id: i32,
+    pub name: String,
+    pub description: String,
+    pub price: f64,
+    pub category: String,
+    pub is_vip: bool,
+    pub is_available: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateReservationDTO {
+    pub passenger_id: i32,
+    pub reservation_date: NaiveDate,
+    pub time_slot: NaiveTime,
+    pub location: String,
+    pub table_ids: Vec<i32>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateReservationStatusDTO {
+    pub reservation_id: i32,
+    pub status: String,
+}

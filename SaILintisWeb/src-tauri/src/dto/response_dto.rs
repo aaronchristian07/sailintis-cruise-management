@@ -499,3 +499,36 @@ pub struct EvacuationOrderResponseDTO {
     pub completed_at: Option<String>,
     pub notes: Option<String>,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReservationWithTablesDTO {
+    pub reservation_id: i32,
+    pub passenger_id: i32,
+    pub reservation_date: String,
+    pub time_slot: String,
+    pub location: String,
+    pub status: String,
+    pub created_at: String,
+    pub tables: Vec<TableSummaryDTO>,
+    pub total_capacity: i32,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TableSummaryDTO {
+    pub table_id: i32,
+    pub location: String,
+    pub capacity: i32,
+    pub is_vip: bool,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TableWithStatusDTO {
+    pub table_id: i32,
+    pub location: String,
+    pub capacity: i32,
+    pub is_vip: bool,
+    pub is_booked: bool,
+}

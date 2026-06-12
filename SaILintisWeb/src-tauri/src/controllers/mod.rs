@@ -39,3 +39,4 @@ pub mod staff_contract_controller;
 pub mod crew_promotion_controller;
 pub mod performance_evaluation_controller;
 pub mod ship_dashboard_controller;
+pub mod route_waypoint_controller;

@@ -511,7 +511,7 @@ pub struct CreateRouteDTO {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateWaypointDTO {
-    pub route_id: i32,
+    pub voyage_id: i32,
     pub port_name: String,
     pub sequence_order: i32,
     pub scheduled_arrival: DateTime<FixedOffset>,
@@ -521,11 +521,13 @@ pub struct CreateWaypointDTO {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UpdateRouteAdjustmentDTO {
-    pub route_id: i32,
-    pub reason: String,
-    pub new_heading_description: String,
-    pub authorized_by_crew_id: i32,
+pub struct UpdateWaypointDTO {
+    pub waypoint_id: i32,
+    pub port_name: String,
+    pub sequence_order: i32,
+    pub notes: Option<String>,
+    pub scheduled_arrival: DateTime<FixedOffset>,
+    pub scheduled_departure: DateTime<FixedOffset>,
 }
 
 #[derive(Deserialize)]
@@ -542,21 +544,4 @@ pub struct CreateBroadcastDTO {
 pub struct AuthorizeBroadcastDTO {
     pub broadcast_id: i32,
     pub authorized_by_crew_id: i32,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct CreateEvacuationDTO {
-    pub reason: String,
-    pub authorized_by_crew_id: i32,
-    pub notes: Option<String>,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct UpdateEvacuationDTO {
-    pub order_id: i32,
-    pub status: String,
-    pub mark_completed: bool,
-    pub notes: Option<String>,
 }

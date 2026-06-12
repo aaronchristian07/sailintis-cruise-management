@@ -35,6 +35,12 @@ import LeaveRequestsPage from "../views/hr/LeaveRequestPage";
 import CrewPromotionsPage from "../views/hr/CrewPromotionsPage";
 import PerformanceEvaluationsPage from "../views/hr/PerformanceEvaluationsPage";
 import ShipDashboardPage from "../views/shipCaptain/ShipDashboardPage";
+import ViewFutureRoutePage from "../views/shipCaptain/ViewFutureRoutePage";
+import ApproveBroadcastPage from "../views/shipCaptain/ApproveBroadcastPage";
+import UpdateRouteAdjustmentPage from "../views/shipCaptain/UpdateRouteAdjustmentPage";
+import AuthorizeEvacuationPage from "../views/shipCaptain/AuthorizeEvacuationPage";
+import ViewPassengersPage from "../views/shipCaptain/ViewPassengersPage";
+import ViewAllIncidentReportsPage from "../views/shipCaptain/ViewAllIncidentReportsPage";
 
 export interface AppRoute {
     path: string;
@@ -331,6 +337,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Ship Dashboard',
         requiredPermission: 'get_ship_dashboard',
         component: <ShipDashboardPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    viewFutureRoute: {
+        path: '/ship/route',
+        name: 'Voyage Route',
+        requiredPermission: 'get_active_voyage_route',
+        component: <ViewFutureRoutePage />,
         isPublic: false,
         inSidebar: true
     },

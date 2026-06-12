@@ -109,6 +109,13 @@ insert into parts (name, inventory_count, condition) values
 ('Mechanical Seals', 21, 'Used'),
 ('Mechanical Seals', 9, 'Damaged');
 
+INSERT INTO route_waypoint (
+    waypoint_id, voyage_id, port_name, sequence_order, scheduled_arrival, scheduled_departure, notes
+) VALUES 
+(1, 1, 'Port of Rotterdam', 1, '2026-06-12 10:00:00+00', '2026-06-12 10:00:00+00', 'Initial departure point with heavy cargo loading.'),
+(2, 1, 'Port of New York', 2, '2026-06-22 10:00:00+00', '2026-06-12 10:00:00+00', NULL);
+(3, 1, 'Port of New York', 2, '2026-06-24 12:00:00+00', '2026-06-12 15:00:00+00', NULL);
+
 ### optional (for after truncate): reset auto_increment start value 
 SELECT setval(
     pg_get_serial_sequence('permissions', 'id'),

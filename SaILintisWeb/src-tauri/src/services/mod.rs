@@ -39,3 +39,4 @@ pub mod staff_contract_service;
 pub mod crew_promotion_service;
 pub mod performance_evaluation_service;
 pub mod ship_dashboard_service;
+pub mod route_waypoint_service;

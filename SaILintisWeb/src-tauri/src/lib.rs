@@ -190,6 +190,9 @@ pub fn run() {
             performance_evaluation_controller::get_all_performance_evaluations,
             performance_evaluation_controller::get_evaluations_by_crew,
             ship_dashboard_controller::get_ship_dashboard,
+            route_waypoint_controller::add_route_waypoint,
+            route_waypoint_controller::update_route_waypoint,
+            route_waypoint_controller::get_voyage_waypoints,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

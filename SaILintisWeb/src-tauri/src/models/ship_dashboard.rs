@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 pub struct Model {
     #[sea_orm(primary_key)]
     pub dashboard_id: i32,
+    pub voyage_id: i32,
     #[sea_orm(column_type = "Decimal(Some((6, 2)))")]
     pub speed_knots: Decimal,
     #[sea_orm(column_type = "Decimal(Some((6, 2)))")]
@@ -18,6 +19,21 @@ pub struct Model {
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
-pub enum Relation {}
+pub enum Relation {
+    #[sea_orm(
+        belongs_to = "super::voyages::Entity",
+        from = "Column::VoyageId",
+        to = "super::voyages::Column::VoyageId",
+        on_update = "NoAction",
+        on_delete = "Cascade"
+    )]
+    Voyages,
+}
+
+impl Related<super::voyages::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::Voyages.def()
+    }
+}
 
 impl ActiveModelBehavior for ActiveModel {}

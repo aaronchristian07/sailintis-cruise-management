@@ -440,3 +440,15 @@ pub struct CrewPromotionResponseDTO {
     pub target_role_id: i32,
     pub status: String,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PerformanceEvaluationResponseDTO {
+    pub evaluation_id: i32,
+    pub crew_member_id: i32,
+    pub month: i32,
+    pub year: i32,
+    pub job_performance: String,
+    pub discipline: String,
+    pub overall_performance: Option<String>,
+}

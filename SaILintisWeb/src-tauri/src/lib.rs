@@ -181,6 +181,9 @@ pub fn run() {
             crew_promotion_controller::get_all_crew_promotions,
             crew_promotion_controller::decide_crew_promotion,
             crew_promotion_controller::decide_crew_promotion,
+            performance_evaluation_controller::create_performance_evaluation,
+            performance_evaluation_controller::get_all_performance_evaluations,
+            performance_evaluation_controller::get_evaluations_by_crew,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

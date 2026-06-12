@@ -37,3 +37,4 @@ pub mod job_application_service;
 pub mod leave_request_service;
 pub mod staff_contract_service;
 pub mod crew_promotion_service;
+pub mod performance_evaluation_service;

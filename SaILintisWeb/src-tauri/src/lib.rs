@@ -177,6 +177,10 @@ pub fn run() {
             staff_contract_controller::get_contracts_by_crew,
             staff_contract_controller::update_staff_contract,
             staff_contract_controller::delete_staff_contract,
+            crew_promotion_controller::propose_crew_promotion,
+            crew_promotion_controller::get_all_crew_promotions,
+            crew_promotion_controller::decide_crew_promotion,
+            crew_promotion_controller::decide_crew_promotion,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

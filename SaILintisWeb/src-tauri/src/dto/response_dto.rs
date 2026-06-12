@@ -431,3 +431,12 @@ pub struct StaffContractResponseDTO {
     pub end_date: String,
     pub assigned_voyage_id: i32,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CrewPromotionResponseDTO {
+    pub promotion_id: i32,
+    pub crew_member_id: i32,
+    pub target_role_id: i32,
+    pub status: String,
+}

@@ -43,3 +43,6 @@ pub use super::job_vacancies::Entity as JobVacancies;
 pub use super::leave_requests::Entity as LeaveRequests;
 pub use super::performance_evaluations::Entity as PerformanceEvaluations;
 pub use super::staff_contracts::Entity as StaffContracts;
+pub use super::emergency_broadcast::Entity as EmergencyBroadcast;
+pub use super::route_waypoint::Entity as RouteWaypoint;
+pub use super::ship_dashboard::Entity as ShipDashboard;

@@ -43,3 +43,6 @@ pub mod job_vacancies;
 pub mod leave_requests;
 pub mod performance_evaluations;
 pub mod staff_contracts;
+pub mod emergency_broadcast;
+pub mod route_waypoint;
+pub mod ship_dashboard;

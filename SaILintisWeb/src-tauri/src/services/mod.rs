@@ -30,4 +30,5 @@ pub mod tax_report_service;
 pub mod staff_schedule_request_service;
 pub mod operational_service;
 pub mod dept_perf_report_service;
+pub mod emergency_report_service;
 pub mod voyage_service;

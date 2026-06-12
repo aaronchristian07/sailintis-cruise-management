@@ -385,3 +385,19 @@ pub struct CreateDeptPerfReportDTO {
     pub expected_outcome: String,
     pub submitted_by_crew_id: i32,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEmergencyReportDTO {
+    pub title: String,
+    pub description: String,
+    pub submitted_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReviewEmergencyReportDTO {
+    pub report_id: i32,
+    pub status: String,
+    pub reviewed_by_crew_id: i32,
+}

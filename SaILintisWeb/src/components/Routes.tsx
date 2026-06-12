@@ -25,6 +25,8 @@ import BoardingTimelinePage from "../views/operations/BoardingTimelinePage";
 import ViewScheduleRequestPage from "../views/operations/ViewScheduleRequestPage";
 import EscalateIssuePage from "../views/operations/EscalateIssuePage";
 import DeptPerformanceReportsPage from "../views/cruiseOperations/DeptPerformanceReportsPage";
+import EmergencyReportDetailPage from "../views/cruiseOperations/EmergencyReportDetailPage";
+import EmergencyReportsPage from "../views/cruiseOperations/EmergencyReportsPage";
 import VoyageSchedulePage from "../views/cruiseOperations/VoyageSchedulePage";
 
 export interface AppRoute {
@@ -252,5 +254,21 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <DeptPerformanceReportsPage />,
         isPublic: false,
         inSidebar: true
+    },
+    emergencyReports: {
+        path: '/emergency-reports',
+        name: 'Emergency Reports',
+        requiredPermission: 'get_all_emergency_reports',
+        component: <EmergencyReportsPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    emergencyReportDetail: {
+        path: '/emergency-reports/detail',
+        name: 'Emergency Report Detail',
+        requiredPermission: 'review_emergency_report',
+        component: <EmergencyReportDetailPage />,
+        isPublic: false,
+        inSidebar: false
     },
 };

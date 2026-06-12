@@ -452,3 +452,63 @@ pub struct PerformanceEvaluationResponseDTO {
     pub discipline: String,
     pub overall_performance: Option<String>,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShipDashboardResponseDTO {
+    pub dashboard_id: i32,
+    pub speed_knots: String,
+    pub engine_temperature_celsius: String,
+    pub fuel_level_percent: String,
+    pub recorded_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RouteWaypointResponseDTO {
+    pub waypoint_id: i32,
+    pub port_name: String,
+    pub sequence_order: i32,
+    pub scheduled_arrival: String,
+    pub scheduled_departure: String,
+    pub notes: Option<String>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VoyageRouteResponseDTO {
+    pub route_id: i32,
+    pub voyage_name: String,
+    pub departure_port: String,
+    pub arrival_port: String,
+    pub departure_date: String,
+    pub arrival_date: String,
+    pub status: String,
+    pub waypoints: Vec<RouteWaypointResponseDTO>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EmergencyBroadcastResponseDTO {
+    pub broadcast_id: i32,
+    pub title: String,
+    pub message: String,
+    pub broadcast_type: String,
+    pub status: String,
+    pub authorized_by_crew_id: Option<i32>,
+    pub authorized_at: Option<String>,
+    pub created_by_crew_id: i32,
+    pub created_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EvacuationOrderResponseDTO {
+    pub order_id: i32,
+    pub reason: String,
+    pub status: String,
+    pub authorized_by_crew_id: i32,
+    pub issued_at: String,
+    pub completed_at: Option<String>,
+    pub notes: Option<String>,
+}

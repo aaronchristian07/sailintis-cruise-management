@@ -12,10 +12,18 @@ impl MigrationTrait for Migration {
                     .table(ShipDashboard::Table)
                     .if_not_exists()
                     .col(ColumnDef::new(ShipDashboard::DashboardId).integer().not_null().auto_increment().primary_key())
+                    .col(ColumnDef::new(ShipDashboard::VoyageId).integer().not_null())
                     .col(ColumnDef::new(ShipDashboard::SpeedKnots).decimal_len(6, 2).not_null())
                     .col(ColumnDef::new(ShipDashboard::EngineTemperatureCelsius).decimal_len(6, 2).not_null())
                     .col(ColumnDef::new(ShipDashboard::FuelLevelPercent).decimal_len(5, 2).not_null())
                     .col(ColumnDef::new(ShipDashboard::RecordedAt).timestamp_with_time_zone().not_null())
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk-dashboard-voyage_id")
+                            .from(ShipDashboard::Table, ShipDashboard::VoyageId)
+                            .to(Voyages::Table, Voyages::VoyageId)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
                     .to_owned(),
             )
             .await?;
@@ -76,6 +84,7 @@ impl MigrationTrait for Migration {
 enum ShipDashboard {
     Table,
     DashboardId,
+    VoyageId,
     SpeedKnots,
     EngineTemperatureCelsius,
     FuelLevelPercent,

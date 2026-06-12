@@ -1,6 +1,8 @@
 use serde::{Deserialize};
 use uuid::Uuid;
 use chrono::{DateTime, FixedOffset, NaiveDate, NaiveTime};
+use rust_decimal::Decimal;
+
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -485,4 +487,76 @@ pub struct CreatePerformanceEvaluationDTO {
     pub job_performance: String,
     pub discipline: String,
     pub overall_performance: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateDashboardEntryDTO {
+    pub speed_knots: Decimal,
+    pub engine_temperature_celsius: Decimal,
+    pub fuel_level_percent: Decimal,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRouteDTO {
+    pub voyage_name: String,
+    pub departure_port: String,
+    pub arrival_port: String,
+    pub departure_date: DateTime<FixedOffset>,
+    pub arrival_date: DateTime<FixedOffset>,
+    pub created_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateWaypointDTO {
+    pub route_id: i32,
+    pub port_name: String,
+    pub sequence_order: i32,
+    pub scheduled_arrival: DateTime<FixedOffset>,
+    pub scheduled_departure: DateTime<FixedOffset>,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateRouteAdjustmentDTO {
+    pub route_id: i32,
+    pub reason: String,
+    pub new_heading_description: String,
+    pub authorized_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateBroadcastDTO {
+    pub title: String,
+    pub message: String,
+    pub broadcast_type: String,
+    pub created_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AuthorizeBroadcastDTO {
+    pub broadcast_id: i32,
+    pub authorized_by_crew_id: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEvacuationDTO {
+    pub reason: String,
+    pub authorized_by_crew_id: i32,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateEvacuationDTO {
+    pub order_id: i32,
+    pub status: String,
+    pub mark_completed: bool,
+    pub notes: Option<String>,
 }

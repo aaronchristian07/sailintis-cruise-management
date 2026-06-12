@@ -34,6 +34,7 @@ import StaffContractsPage from "../views/hr/StaffContractsPage";
 import LeaveRequestsPage from "../views/hr/LeaveRequestPage";
 import CrewPromotionsPage from "../views/hr/CrewPromotionsPage";
 import PerformanceEvaluationsPage from "../views/hr/PerformanceEvaluationsPage";
+import ShipDashboardPage from "../views/shipCaptain/ShipDashboardPage";
 
 export interface AppRoute {
     path: string;
@@ -324,5 +325,13 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <PerformanceEvaluationsPage />,
         isPublic: false,
         inSidebar: true,
+    },
+    shipDashboard: {
+        path: '/ship/dashboard',
+        name: 'Ship Dashboard',
+        requiredPermission: 'get_ship_dashboard',
+        component: <ShipDashboardPage />,
+        isPublic: false,
+        inSidebar: true
     },
 };

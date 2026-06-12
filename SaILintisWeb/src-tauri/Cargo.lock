@@ -4123,6 +4123,7 @@ dependencies = [
  "dotenvy",
  "log",
  "migration",
+ "rand",
  "rust_decimal",
  "sea-orm 2.0.0-rc.38",
  "serde",

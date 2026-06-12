@@ -52,12 +52,17 @@ pub struct CrewProfile {
 pub fn run() {
     dotenvy::dotenv().ok(); 
     let conn = database::connection::create_connection();
+    let setup_conn = conn.clone();
     
     tauri::Builder::default()
     .plugin(tauri_plugin_opener::init())
         .manage(AppState {
             db_conn: conn,
             session_user: Mutex::new(None),
+        }).setup(move |_app| {
+            services::ship_dashboard_service::start_dashboard_entry_generator(&setup_conn);
+            
+            Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             passenger_controller::enter_passenger,
@@ -184,6 +189,7 @@ pub fn run() {
             performance_evaluation_controller::create_performance_evaluation,
             performance_evaluation_controller::get_all_performance_evaluations,
             performance_evaluation_controller::get_evaluations_by_crew,
+            ship_dashboard_controller::get_ship_dashboard,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

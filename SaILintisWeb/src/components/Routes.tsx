@@ -28,6 +28,7 @@ import DeptPerformanceReportsPage from "../views/cruiseOperations/DeptPerformanc
 import EmergencyReportDetailPage from "../views/cruiseOperations/EmergencyReportDetailPage";
 import EmergencyReportsPage from "../views/cruiseOperations/EmergencyReportsPage";
 import VoyageSchedulePage from "../views/cruiseOperations/VoyageSchedulePage";
+import JobVacanciesPage from "../views/hr/JobVacanciesPage";
 
 export interface AppRoute {
     path: string;
@@ -270,5 +271,13 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <EmergencyReportDetailPage />,
         isPublic: false,
         inSidebar: false
+    },
+    hrJobVacancies: {
+        path: '/hr/vacancies',
+        name: 'Job Vacancies',
+        requiredPermission: 'get_all_job_vacancies',
+        component: <JobVacanciesPage />,
+        isPublic: false,
+        inSidebar: true,
     },
 };

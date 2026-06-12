@@ -30,6 +30,7 @@ import EmergencyReportsPage from "../views/cruiseOperations/EmergencyReportsPage
 import VoyageSchedulePage from "../views/cruiseOperations/VoyageSchedulePage";
 import JobVacanciesPage from "../views/hr/JobVacanciesPage";
 import JobApplicationsPage from "../views/hr/JobApplicationsPage";
+import LeaveRequestsPage from "../views/hr/LeaveRequestPage";
 
 export interface AppRoute {
     path: string;
@@ -286,6 +287,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Job Applications',
         requiredPermission: 'get_applications_by_vacancy',
         component: <JobApplicationsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    hrLeaveRequests: {
+        path: '/hr/leave',
+        name: 'Leave Requests',
+        requiredPermission: 'get_all_leave_requests',
+        component: <LeaveRequestsPage />,
         isPublic: false,
         inSidebar: true,
     },

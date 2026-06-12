@@ -408,3 +408,14 @@ pub struct JobApplicationResponseDTO {
     pub cv_url: String,
     pub status: String,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LeaveRequestResponseDTO {
+    pub leave_id: i32,
+    pub crew_member_id: i32,
+    pub start_date: String,
+    pub end_date: String,
+    pub reason: String,
+    pub status: String,
+}

@@ -432,3 +432,10 @@ pub struct DecideApplicationDTO {
     pub application_id: i32,
     pub status: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DecideLeaveRequestDTO {
+    pub leave_id: i32,
+    pub status: String,
+}

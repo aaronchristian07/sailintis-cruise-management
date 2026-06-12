@@ -170,6 +170,8 @@ pub fn run() {
             job_application_controller::get_applications_by_vacancy,
             job_application_controller::decide_job_application,
             job_application_controller::decide_job_application,
+            leave_request_controller::get_all_leave_requests,
+            leave_request_controller::decide_leave_request,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

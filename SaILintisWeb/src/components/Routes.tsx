@@ -39,6 +39,7 @@ import ViewFutureRoutePage from "../views/shipCaptain/ViewFutureRoutePage";
 import ApproveBroadcastPage from "../views/shipCaptain/ApproveBroadcastPage";
 import AuthorizeEvacuationPage from "../views/shipCaptain/AuthorizeEvacuationPage";
 import FoodInventoryPage from "../views/restaurant/FoodInventoryPage";
+import RestockRequestPage from "../views/restaurant/RestockRequestPage";
 
 export interface AppRoute {
     path: string;
@@ -367,6 +368,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Food Inventory',
         requiredPermission: 'get_food_inventory',
         component: <FoodInventoryPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    restockRequest: {
+        path: '/restock-request',
+        name: 'Restock Request',
+        requiredPermission: 'create_restock_request',
+        component: <RestockRequestPage />,
         isPublic: false,
         inSidebar: true
     },

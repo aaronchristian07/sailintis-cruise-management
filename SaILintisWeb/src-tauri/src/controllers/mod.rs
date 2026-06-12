@@ -43,3 +43,4 @@ pub mod route_waypoint_controller;
 pub mod emergency_broadcast_controller;
 pub mod evacuation_order_controller;
 pub mod food_inventory_controller;
+pub mod restock_request_controller;

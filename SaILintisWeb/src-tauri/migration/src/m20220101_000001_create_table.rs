@@ -153,8 +153,6 @@ enum CrewMembers {
     Table,
     Id,
     CrewUsername,
-    // Role,
-    // Department
 }
 
 #[derive(Iden)]

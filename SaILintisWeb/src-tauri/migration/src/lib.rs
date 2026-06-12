@@ -10,6 +10,7 @@ mod m20240001_000006_create_operational_employee;
 mod m20240001_000007_create_cruise_ops_tables;
 mod m20240001_000008_create_hr;
 mod m20240001_000009_create_ship_captain;
+mod m20240001_000010_create_retaurant;
 
 pub struct Migrator;
 
@@ -27,6 +28,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20240001_000007_create_cruise_ops_tables::Migration),
             Box::new(m20240001_000008_create_hr::Migration),
             Box::new(m20240001_000009_create_ship_captain::Migration),
+            Box::new(m20240001_000010_create_retaurant::Migration),
         ]
     }
 }

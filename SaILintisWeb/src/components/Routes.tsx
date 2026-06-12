@@ -32,6 +32,7 @@ import JobVacanciesPage from "../views/hr/JobVacanciesPage";
 import JobApplicationsPage from "../views/hr/JobApplicationsPage";
 import StaffContractsPage from "../views/hr/StaffContractsPage";
 import LeaveRequestsPage from "../views/hr/LeaveRequestPage";
+import CrewPromotionsPage from "../views/hr/CrewPromotionsPage";
 
 export interface AppRoute {
     path: string;
@@ -304,6 +305,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Staff Contracts',
         requiredPermission: 'get_all_staff_contracts',
         component: <StaffContractsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    hrCrewPromotions: {
+        path: '/hr/promotions',
+        name: 'Crew Promotions',
+        requiredPermission: 'get_all_crew_promotions',
+        component: <CrewPromotionsPage />,
         isPublic: false,
         inSidebar: true,
     },

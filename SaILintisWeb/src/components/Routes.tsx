@@ -37,6 +37,7 @@ import PerformanceEvaluationsPage from "../views/hr/PerformanceEvaluationsPage";
 import ShipDashboardPage from "../views/shipCaptain/ShipDashboardPage";
 import ViewFutureRoutePage from "../views/shipCaptain/ViewFutureRoutePage";
 import ApproveBroadcastPage from "../views/shipCaptain/ApproveBroadcastPage";
+import AuthorizeEvacuationPage from "../views/shipCaptain/AuthorizeEvacuationPage";
 
 export interface AppRoute {
     path: string;
@@ -349,6 +350,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Emergency Broadcasts',
         requiredPermission: 'authorize_emergency_broadcast',
         component: <ApproveBroadcastPage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    authorizeEvacuation: {
+        path: '/ship/evacuation',
+        name: 'Evacuation Orders',
+        requiredPermission: 'authorize_evacuation_order',
+        component: <AuthorizeEvacuationPage />,
         isPublic: false,
         inSidebar: true
     },

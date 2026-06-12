@@ -196,6 +196,9 @@ pub fn run() {
             emergency_broadcast_controller::get_emergency_broadcasts,
             emergency_broadcast_controller::create_emergency_broadcast,
             emergency_broadcast_controller::authorize_emergency_broadcast,
+            evacuation_order_controller::get_evacuation_orders,
+            evacuation_order_controller::authorize_evacuation_order,
+            evacuation_order_controller::update_evacuation_order_status,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

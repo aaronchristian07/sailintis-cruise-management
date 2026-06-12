@@ -46,3 +46,4 @@ pub mod staff_contracts;
 pub mod emergency_broadcast;
 pub mod route_waypoint;
 pub mod ship_dashboard;
+pub mod evacuation_order;

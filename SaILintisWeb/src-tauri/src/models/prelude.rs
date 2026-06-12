@@ -46,3 +46,4 @@ pub use super::staff_contracts::Entity as StaffContracts;
 pub use super::emergency_broadcast::Entity as EmergencyBroadcast;
 pub use super::route_waypoint::Entity as RouteWaypoint;
 pub use super::ship_dashboard::Entity as ShipDashboard;
+pub use super::evacuation_order::Entity as EvacuationOrder;

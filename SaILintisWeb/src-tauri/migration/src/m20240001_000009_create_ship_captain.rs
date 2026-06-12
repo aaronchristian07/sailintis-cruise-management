@@ -69,6 +69,22 @@ impl MigrationTrait for Migration {
             )
             .await?;
 
+        manager
+            .create_table(
+                Table::create()
+                    .table(EvacuationOrder::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(EvacuationOrder::OrderId).integer().not_null().auto_increment().primary_key())
+                    .col(ColumnDef::new(EvacuationOrder::Reason).text().not_null())
+                    .col(ColumnDef::new(EvacuationOrder::Status).string_len(50).not_null().default("initiated"))
+                    .col(ColumnDef::new(EvacuationOrder::AuthorizedByCrewId).integer().not_null())
+                    .col(ColumnDef::new(EvacuationOrder::IssuedAt).timestamp_with_time_zone().not_null())
+                    .col(ColumnDef::new(EvacuationOrder::CompletedAt).timestamp_with_time_zone().null())
+                    .col(ColumnDef::new(EvacuationOrder::Notes).text().null())
+                    .to_owned(),
+            )
+            .await?;
+
         Ok(())
     }
 
@@ -76,6 +92,7 @@ impl MigrationTrait for Migration {
         manager.drop_table(Table::drop().table(EmergencyBroadcast::Table).to_owned()).await?;
         manager.drop_table(Table::drop().table(RouteWaypoint::Table).to_owned()).await?;
         manager.drop_table(Table::drop().table(ShipDashboard::Table).to_owned()).await?;
+        manager.drop_table(Table::drop().table(EvacuationOrder::Table).to_owned()).await?;
         Ok(())
     }
 }
@@ -115,6 +132,19 @@ enum EmergencyBroadcast {
     AuthorizedAt,
     CreatedByCrewId,
     CreatedAt,
+}
+
+
+#[derive(DeriveIden)]
+enum EvacuationOrder {
+    Table,
+    OrderId,
+    Reason,
+    Status,
+    AuthorizedByCrewId,
+    IssuedAt,
+    CompletedAt,
+    Notes,
 }
 
 #[derive(DeriveIden)]

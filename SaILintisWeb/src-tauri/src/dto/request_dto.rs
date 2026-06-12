@@ -545,3 +545,20 @@ pub struct AuthorizeBroadcastDTO {
     pub broadcast_id: i32,
     pub authorized_by_crew_id: i32,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateEvacuationDTO {
+    pub reason: String,
+    pub authorized_by_crew_id: i32,
+    pub notes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateEvacuationDTO {
+    pub order_id: i32,
+    pub status: String,
+    pub mark_completed: bool,
+    pub notes: Option<String>,
+}

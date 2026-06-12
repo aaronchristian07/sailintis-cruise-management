@@ -474,19 +474,6 @@ pub struct RouteWaypointResponseDTO {
     pub notes: Option<String>,
 }
 
-// #[derive(Serialize)]
-// #[serde(rename_all = "camelCase")]
-// pub struct VoyageRouteResponseDTO {
-//     pub route_id: i32,
-//     pub voyage_name: String,
-//     pub departure_port: String,
-//     pub arrival_port: String,
-//     pub departure_date: String,
-//     pub arrival_date: String,
-//     pub status: String,
-//     pub waypoints: Vec<RouteWaypointResponseDTO>,
-// }
-
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EmergencyBroadcastResponseDTO {
@@ -499,4 +486,16 @@ pub struct EmergencyBroadcastResponseDTO {
     pub authorized_at: Option<String>,
     pub created_by_crew_id: i32,
     pub created_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EvacuationOrderResponseDTO {
+    pub order_id: i32,
+    pub reason: String,
+    pub status: String,
+    pub authorized_by_crew_id: i32,
+    pub issued_at: String,
+    pub completed_at: Option<String>,
+    pub notes: Option<String>,
 }

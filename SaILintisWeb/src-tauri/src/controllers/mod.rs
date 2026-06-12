@@ -33,3 +33,4 @@ pub mod dept_perf_report_controller;
 pub mod emergency_report_controller;
 pub mod voyage_controller;
 pub mod job_vacancy_controller;
+pub mod job_application_controller;

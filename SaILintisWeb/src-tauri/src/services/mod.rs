@@ -33,3 +33,4 @@ pub mod dept_perf_report_service;
 pub mod emergency_report_service;
 pub mod voyage_service;
 pub mod job_vacancy_service;
+pub mod job_application_service;

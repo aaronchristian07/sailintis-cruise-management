@@ -417,3 +417,18 @@ pub struct UpdateJobVacancyDTO {
     pub description: String,
     pub is_open: bool,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateJobApplicationDTO {
+    pub vacancy_id: i32,
+    pub applicant_name: String,
+    pub cv_url: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DecideApplicationDTO {
+    pub application_id: i32,
+    pub status: String,
+}

@@ -114,6 +114,12 @@ impl MigrationTrait for Migration {
                             .not_null(),
                     )
                     .col(ColumnDef::new(SystemLogs::Action).text().not_null())
+                    .col(
+                        ColumnDef::new(SystemLogs::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("safe"),
+                    )
                     .to_owned(),
             )
             .await?;
@@ -164,6 +170,7 @@ enum SystemLogs {
     ActorRole,
     Timestamp,
     Action,
+    Status,
 }
 
 // Referenced table (already created in prior migration — referenced only for FK)

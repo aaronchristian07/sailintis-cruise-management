@@ -40,8 +40,31 @@ pub async fn get_all_logs(db: &DatabaseConnection) -> Result<Vec<SystemLogRespon
             actor_role: l.actor_role,
             timestamp: l.timestamp.to_string(),
             action: l.action,
+            status: l.status, // Added mapping
         })
         .collect();
 
     Ok(result)
+}
+
+pub async fn update_log_status(
+    db: &DatabaseConnection,
+    log_id: i32,
+    new_status: &str,
+) -> Result<(), String> {
+    let log_item = SystemLog::find_by_id(log_id)
+        .one(db)
+        .await
+        .map_err(|e| format!("Database error while locating log: {}", e))?
+        .ok_or_else(|| format!("Log entry with ID {} not found", log_id))?;
+
+    let mut active_item: LogActiveModel = log_item.into();
+    active_item.status = Set(new_status.to_string());
+
+    active_item
+        .update(db)
+        .await
+        .map_err(|e| format!("Failed to update log status: {}", e))?;
+
+    Ok(())
 }

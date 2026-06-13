@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Activity, Search } from "react-feather";
+import { Activity, Search, Loader } from "react-feather";
 
 interface SystemLogDTO {
     logId: number;
@@ -8,11 +8,13 @@ interface SystemLogDTO {
     actorRole: string;
     timestamp: string;
     action: string;
+    status: string;
 }
 
 const SystemLogsPage = () => {
     const [logs, setLogs] = useState<SystemLogDTO[]>([]);
     const [loading, setLoading] = useState(true);
+    const [updatingId, setUpdatingId] = useState<number | null>(null);
     const [search, setSearch] = useState("");
     const [roleFilter, setRoleFilter] = useState("all");
 
@@ -29,6 +31,24 @@ const SystemLogsPage = () => {
             console.error(err);
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleStatusChange = async (logId: number, newStatus: string) => {
+        setUpdatingId(logId);
+        try {
+            await invoke("update_system_log_status", { logId, status: newStatus });
+            
+            setLogs((prevLogs) =>
+                prevLogs.map((log) =>
+                    log.logId === logId ? { ...log, status: newStatus } : log
+                )
+            );
+        } catch (err) {
+            console.error("Failed to update status:", err);
+            alert("Error updating log status.");
+        } finally {
+            setUpdatingId(null);
         }
     };
 
@@ -60,6 +80,17 @@ const SystemLogsPage = () => {
             });
         } catch {
             return ts;
+        }
+    };
+
+    const getStatusStyle = (status: string) => {
+        switch (status) {
+            case "flagged":
+                return "bg-red-50 text-red-700 border-red-200 focus:ring-red-500";
+            case "resolved":
+                return "bg-green-50 text-green-700 border-green-200 focus:ring-green-500";
+            default:
+                return "bg-gray-50 text-gray-700 border-gray-200 focus:ring-gray-500";
         }
     };
 
@@ -123,29 +154,21 @@ const SystemLogsPage = () => {
                     <table className="w-full text-sm">
                         <thead>
                             <tr className="bg-gray-50 border-b border-gray-200 text-left">
-                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-12">
-                                    ID
-                                </th>
-                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-44">
-                                    Timestamp
-                                </th>
-                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-36">
-                                    Actor
-                                </th>
-                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-48">
-                                    Role
-                                </th>
-                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                    Action
-                                </th>
+                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-12">ID</th>
+                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-44">Timestamp</th>
+                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-36">Actor</th>
+                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-40">Role</th>
+                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider">Action</th>
+                                <th className="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider w-36">Status</th>
                             </tr>
                         </thead>
                         <tbody>
                             {filtered.map((log, idx) => (
                                 <tr
                                     key={log.logId}
-                                    className={`border-b border-gray-100 hover:bg-blue-50/30 transition-colors ${idx % 2 === 0 ? "bg-white" : "bg-gray-50/30"
-                                        }`}
+                                    className={`border-b border-gray-100 hover:bg-blue-50/30 transition-colors ${
+                                        idx % 2 === 0 ? "bg-white" : "bg-gray-50/30"
+                                    }`}
                                 >
                                     <td className="px-4 py-3 text-gray-400 font-mono text-xs">
                                         {log.logId}
@@ -163,6 +186,26 @@ const SystemLogsPage = () => {
                                     </td>
                                     <td className="px-4 py-3 text-gray-700">
                                         {log.action}
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        <div className="flex items-center gap-2">
+                                            {updatingId === log.logId ? (
+                                                <Loader className="animate-spin text-blue-500" size={14} />
+                                            ) : (
+                                                <select
+                                                    value={log.status || "unflagged"}
+                                                    onChange={(e) => handleStatusChange(log.logId, e.target.value)}
+                                                    disabled={updatingId !== null}
+                                                    className={`px-2 py-1 border text-xs font-semibold rounded-md focus:outline-none focus:ring-2 cursor-pointer transition-shadow ${getStatusStyle(
+                                                        log.status
+                                                    )}`}
+                                                >
+                                                    <option value="unflagged">Unflagged</option>
+                                                    <option value="flagged">Flagged</option>
+                                                    <option value="resolved">Resolved</option>
+                                                </select>
+                                            )}
+                                        </div>
                                     </td>
                                 </tr>
                             ))}

@@ -630,4 +630,16 @@ pub struct SystemLogResponseDTO {
     pub actor_role: String,
     pub timestamp: String,
     pub action: String,
+    pub status: String,
+}
+
+#[derive(Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct DataBackupResponseDTO {
+    pub backup_id: i32,
+    pub backup_timestamp: String,
+    pub status: String,
+    pub notes: Option<String>,
+    pub triggered_by_crew_id: Option<i32>,
+    pub triggered_by_name: Option<String>,
 }

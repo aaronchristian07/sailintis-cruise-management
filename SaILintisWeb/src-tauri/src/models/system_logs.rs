@@ -12,6 +12,7 @@ pub struct Model {
     pub timestamp: DateTimeWithTimeZone,
     #[sea_orm(column_type = "Text")]
     pub action: String,
+    pub status: String,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

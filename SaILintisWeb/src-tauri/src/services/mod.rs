@@ -52,3 +52,4 @@ pub mod tax_report_service;
 pub mod transaction_service;
 pub mod user_service;
 pub mod voyage_service;
+pub mod backup_service;

@@ -235,6 +235,9 @@ pub fn run() {
             it_request_controller::update_it_request_status,
             it_request_controller::delete_it_request,
             system_log_controller::get_system_logs,
+            system_log_controller::update_system_log_status,
+            backup_controller::get_all_data_backups,
+            backup_controller::trigger_data_backup,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

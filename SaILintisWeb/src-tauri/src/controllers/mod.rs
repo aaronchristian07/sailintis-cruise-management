@@ -52,3 +52,4 @@ pub mod tax_report_controller;
 pub mod transaction_controller;
 pub mod user_controller;
 pub mod voyage_controller;
+pub mod backup_controller;

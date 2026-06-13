@@ -719,6 +719,18 @@ pub struct UpdateItRequestStatusDTO {
     pub resolution: Option<String>,
 }
 
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct TriggerBackupDTO {
+    pub triggered_by_crew_id: i32,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct ResetPasswordDTO {
+    pub identifier: String,
+}
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreatePermissionDTO {

@@ -5,7 +5,7 @@ import HomePage from "../views/HomePage";
 import CreateCrewAccountPage from "../views/CreateCrewAccountPage";
 import ProfilePage from "../views/ProfilePage";
 import ViewAccountsPage from "../views/ViewAccountsPage";
-import UpdateRolePermissionPage from "../views/UpdateRolePermissionPage";
+import RolePermissionPage from "../views/it/RolePermissionPage";
 import ViewDailyTaskPage from "../views/ViewDailyTaskPage";
 import UpdateCrewAccount from "../views/UpdateAccountPage";
 import PartsRequestPage from "../views/PartsRequestPage";
@@ -52,6 +52,8 @@ import EventCaseLogsPage from "../views/safety/EventCaseLogsPage";
 import ViewFinancialsAndRefundsPage from "../views/ViewFinancialsAndRefundsPage";
 import PassengerDashboardPage from "../views/passenger/PassengerDashboardPage";
 import ItRequestsPage from "../views/it/ItRequestsPage";
+import ResetPasswordPage from "../views/it/ResetPasswordPage";
+import DataBackupPage from "../views/it/DataBackupPage";
 import SystemLogsPage from "../views/it/SystemLogsPage";
 
 export interface AppRoute {
@@ -130,9 +132,9 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     },
     editRoles: {
         path: '/roles/update',
-        name: 'Update Role Permissions',
+        name: 'Roles & Permissions',
         requiredPermission: 'update_role_permsission',
-        component: <UpdateRolePermissionPage />,
+        component: <RolePermissionPage />,
         isPublic: false,
         inSidebar: true
     },
@@ -483,7 +485,7 @@ export const APP_ROUTES: Record<string, AppRoute> = {
     itRequests: {
         path: '/it-requests',
         name: 'IT Requests',
-        requiredPermission: 'get_all_it_requests',
+        requiredPermission: 'create_it_requests',
         component: <ItRequestsPage />,
         isPublic: false,
         inSidebar: true,
@@ -493,6 +495,22 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'System Logs',
         requiredPermission: 'get_system_logs',
         component: <SystemLogsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    resetPassword: {
+        path: '/reset-password',
+        name: 'Reset Password',
+        requiredPermission: 'reset_user_password',
+        component: <ResetPasswordPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    dataBackups: {
+        path: '/data-backups',
+        name: 'Data Backups',
+        requiredPermission: 'get_all_data_backups',
+        component: <DataBackupPage />,
         isPublic: false,
         inSidebar: true,
     },

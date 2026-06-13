@@ -736,3 +736,56 @@ pub struct ResetPasswordDTO {
 pub struct CreatePermissionDTO {
     pub permission_name: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRestrictedAreaDTO {
+    pub name: String,
+    pub deck_number: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateAreaOccupancyDTO {
+    pub area_id: i32,
+    pub current_count: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateIncidentReportDTO {
+    pub description: String,
+    pub passenger_id: i32,
+    pub reported_by: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AddBlacklistDTO {
+    pub passenger_id: i32,
+    pub reason: String,
+    pub added_by: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateMisconductCaseDTO {
+    pub incident_report_id: i32,
+    pub description: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VerifyMisconductCaseDTO {
+    pub case_id: i32,
+    pub verified_by: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TriggerSecurityAlertDTO {
+    pub area_id: i32,
+    pub message: String,
+    pub sent_by: i32,
+}
+

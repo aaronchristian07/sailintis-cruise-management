@@ -643,3 +643,45 @@ pub struct DataBackupResponseDTO {
     pub triggered_by_crew_id: Option<i32>,
     pub triggered_by_name: Option<String>,
 }
+
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AreaOccupancyResponseDTO {
+    pub area_id: i32,
+    pub name: String,
+    pub deck_number: i32,
+    pub current_count: i32,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IncidentReportResponseDTO {
+    pub incident_id: i32,
+    pub description: String,
+    pub passenger_id: i32,
+    pub passenger_name: String,
+    pub reported_by: i32,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BlacklistResponseDTO {
+    pub blacklist_id: i32,
+    pub passenger_id: i32,
+    pub passenger_name: String,
+    pub reason: String,
+    pub added_by: i32,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MisconductCaseResponseDTO {
+    pub case_id: i32,
+    pub incident_report_id: i32,
+    pub description: String,
+    pub is_verified: bool,
+    pub verified_by: Option<i32>,
+    pub passenger_id: i32,
+    pub passenger_name: String,
+}

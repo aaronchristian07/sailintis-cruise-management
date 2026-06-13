@@ -578,3 +578,16 @@ pub struct EventCaseLogDTO {
     pub date: String,
     pub status: Option<String>,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InspectionReportResponseDTO {
+    pub report_id: i32,
+    pub item_inspected: String,
+    pub location: String,
+    pub result: String,
+    pub corrective_action: Option<String>,
+    pub signed_off: bool,
+    pub inspected_by: i32,
+    pub inspection_date: String,
+}

@@ -46,7 +46,9 @@ import RestaurantSeatingPage from "../views/restaurant/RestaurantSeatingPage";
 import ViewSafetyDrillsPage from "../views/safety/ViewSafetyDrillsPage";
 import ScheduleSafetyDrillPage from "../views/safety/ScheduleSafetyDrillPage";
 import RecordDrillResultPage from "../views/safety/RecordDrillResultPage";
+import SafetyInspectionReportsPage from "../views/safety/SafetyInspectionReportsPage";
 import TriggerSafetyAlertPage from "../views/safety/TriggerSafetyAlertPage";
+import EventCaseLogsPage from "../views/safety/EventCaseLogsPage";
 
 export interface AppRoute {
     path: string;
@@ -434,11 +436,27 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         isPublic: false,
         inSidebar: false,
     },
+    safetyInspectionReports: {
+        path: '/safety/inspections',
+        name: 'Inspection Reports',
+        requiredPermission: 'crud_safety_inspection_reports',
+        component: <SafetyInspectionReportsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
     triggerSafetyAlert: {
         path: '/safety/alerts/trigger',
         name: 'Trigger Safety Alert',
         requiredPermission: 'trigger_safety_alert',
         component: <TriggerSafetyAlertPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    eventCaseLogs: {
+        path: '/safety/logs',
+        name: 'Event Case Logs',
+        requiredPermission: 'get_event_case_logs',
+        component: <EventCaseLogsPage />,
         isPublic: false,
         inSidebar: true,
     },

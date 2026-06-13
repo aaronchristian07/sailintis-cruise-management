@@ -217,6 +217,12 @@ pub fn run() {
             safety_drill_controller::record_drill_participant_result,
             safety_alert_controller::trigger_safety_alert,
             safety_alert_controller::get_all_safety_alerts,
+            safety_alert_controller::get_event_case_logs,
+            safety_inspection_controller::create_inspection_report,
+            safety_inspection_controller::get_all_inspection_reports,
+            safety_inspection_controller::update_inspection_report,
+            safety_inspection_controller::sign_off_inspection_report,
+            safety_inspection_controller::delete_inspection_report,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

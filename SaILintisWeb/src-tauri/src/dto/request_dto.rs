@@ -666,3 +666,31 @@ pub struct TriggerSafetyAlertDTO {
     pub description: String,
     pub triggered_by: i32,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateInspectionReportDTO {
+    pub item_inspected: String,
+    pub location: String,
+    pub result: String,
+    pub corrective_action: Option<String>,
+    pub inspected_by: i32,
+    pub inspection_date: NaiveDate,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateInspectionReportDTO {
+    pub report_id: i32,
+    pub item_inspected: String,
+    pub location: String,
+    pub result: String,
+    pub corrective_action: Option<String>,
+    pub inspection_date: NaiveDate,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SignOffInspectionReportDTO {
+    pub report_id: i32,
+}

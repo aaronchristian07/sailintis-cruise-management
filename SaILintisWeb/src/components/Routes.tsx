@@ -49,9 +49,8 @@ import RecordDrillResultPage from "../views/safety/RecordDrillResultPage";
 import SafetyInspectionReportsPage from "../views/safety/SafetyInspectionReportsPage";
 import TriggerSafetyAlertPage from "../views/safety/TriggerSafetyAlertPage";
 import EventCaseLogsPage from "../views/safety/EventCaseLogsPage";
-import RefundRequestPage from "../views/RefundRequestPage";
 import ViewFinancialsAndRefundsPage from "../views/ViewFinancialsAndRefundsPage";
-// import PassengerDashboardPage from "../views/PassengerDashboardPage";
+import PassengerDashboardPage from "../views/passenger/PassengerDashboardPage";
 
 export interface AppRoute {
     path: string;
@@ -84,6 +83,14 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Home',
         requiredPermission: 'home',
         component: <HomePage />,
+        isPublic: false,
+        inSidebar: true
+    },
+    passengerDashboard: {
+        path: '/passenger/dashboard',
+        name: 'Dashboard',
+        requiredPermission: 'view_spending_dashboard',
+        component: <PassengerDashboardPage />,
         isPublic: false,
         inSidebar: true
     },
@@ -215,14 +222,6 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         isPublic: false,
         inSidebar: true
     },
-    // passengerDashboard: {
-    //     path: '/passenger/dashboard',
-    //     name: 'Spending Dashboard',
-    //     requiredPermission: 'view_spending_dashboard',
-    //     component: <PassengerDashboardPage />,
-    //     isPublic: false,
-    //     inSidebar: true
-    // },
     taxReport: {
         path: '/finance/tax-report',
         name: 'Tax Reports',

@@ -47,3 +47,4 @@ pub mod restock_request_service;
 pub mod restaurant_menu_service;
 pub mod restaurant_reservation_service;
 pub mod safety_drill_service;
+pub mod safety_alert_service;

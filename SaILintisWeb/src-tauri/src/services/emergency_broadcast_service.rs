@@ -5,7 +5,10 @@ use crate::{
         request_dto::{AuthorizeBroadcastDTO, CreateBroadcastDTO, MakeAnnouncementDTO},
         response_dto::EmergencyBroadcastResponseDTO,
     },
-    models::emergency_broadcast::{ActiveModel as BroadcastActiveModel, Column as BroadcastColumn, Entity as EmergencyBroadcast, Model as BroadcastModel},
+    models:: {
+        emergency_broadcast::{ActiveModel as BroadcastActiveModel, Column as BroadcastColumn, Entity as EmergencyBroadcast, Model as BroadcastModel},
+        safety_alerts
+    },
     services::operational_service::make_announcement,
 };
 
@@ -52,6 +55,22 @@ pub async fn create_broadcast(
         .insert(db)
         .await
         .map_err(|e| format!("Failed to create broadcast: {}", e))
+}
+
+impl From<&safety_alerts::Model> for CreateBroadcastDTO {
+    fn from(alert: &safety_alerts::Model) -> Self {
+        let location = match &alert.zone {
+            Some(z) => format!("Zone: {}", z),
+            None => format!("Scope: {}", alert.scope),
+        };
+
+        Self {
+            title: format!("EMERGENCY ALERT: {}", alert.alert_type.to_uppercase()),
+            message: format!("{}. Location: {}", alert.description, location),
+            broadcast_type: "emergency".to_string(),
+            created_by_crew_id: alert.triggered_by,
+        }
+    }
 }
 
 pub async fn authorize_broadcast(

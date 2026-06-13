@@ -656,3 +656,13 @@ pub struct RecordParticipantResultDTO {
     pub reached_at: Option<NaiveTime>,
     pub passed: bool,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TriggerSafetyAlertDTO {
+    pub alert_type: String,
+    pub scope: String,
+    pub zone: Option<String>,
+    pub description: String,
+    pub triggered_by: i32,
+}

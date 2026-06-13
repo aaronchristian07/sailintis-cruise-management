@@ -46,6 +46,7 @@ import RestaurantSeatingPage from "../views/restaurant/RestaurantSeatingPage";
 import ViewSafetyDrillsPage from "../views/safety/ViewSafetyDrillsPage";
 import ScheduleSafetyDrillPage from "../views/safety/ScheduleSafetyDrillPage";
 import RecordDrillResultPage from "../views/safety/RecordDrillResultPage";
+import TriggerSafetyAlertPage from "../views/safety/TriggerSafetyAlertPage";
 
 export interface AppRoute {
     path: string;
@@ -432,5 +433,13 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <RecordDrillResultPage />,
         isPublic: false,
         inSidebar: false,
+    },
+    triggerSafetyAlert: {
+        path: '/safety/alerts/trigger',
+        name: 'Trigger Safety Alert',
+        requiredPermission: 'trigger_safety_alert',
+        component: <TriggerSafetyAlertPage />,
+        isPublic: false,
+        inSidebar: true,
     },
 };

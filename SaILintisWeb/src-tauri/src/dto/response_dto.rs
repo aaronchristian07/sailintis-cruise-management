@@ -555,3 +555,26 @@ pub struct DrillParticipantResponseDTO {
     pub reached_at: Option<String>,
     pub passed: bool,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SafetyAlertResponseDTO {
+    pub alert_id: i32,
+    pub alert_type: String,
+    pub scope: String,
+    pub zone: Option<String>,
+    pub description: String,
+    pub triggered_by: i32,
+    pub triggered_at: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EventCaseLogDTO {
+    pub source: String,
+    pub reference_id: i32,
+    pub event_type: String,
+    pub description: String,
+    pub date: String,
+    pub status: Option<String>,
+}

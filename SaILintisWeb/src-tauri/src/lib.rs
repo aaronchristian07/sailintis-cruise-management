@@ -78,6 +78,7 @@ pub fn run() {
             role_controller::get_all_roles,
             permission_controller::get_all_permissions,
             permission_controller::get_permissions_for_role,
+            permission_controller::create_permission,
             role_permission_controller::update_role_permissions,
             role_permission_controller::check_permission,
             task_controller::get_tasks_for_engineer,

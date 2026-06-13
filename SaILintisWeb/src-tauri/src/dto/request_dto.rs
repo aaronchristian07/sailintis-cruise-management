@@ -718,3 +718,9 @@ pub struct UpdateItRequestStatusDTO {
     pub status: String,
     pub resolution: Option<String>,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatePermissionDTO {
+    pub permission_name: String,
+}

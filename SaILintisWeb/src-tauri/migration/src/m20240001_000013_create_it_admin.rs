@@ -110,7 +110,7 @@ impl MigrationTrait for Migration {
                     )
                     .col(
                         ColumnDef::new(SystemLogs::Timestamp)
-                            .string_len(30)
+                            .timestamp_with_time_zone()
                             .not_null(),
                     )
                     .col(ColumnDef::new(SystemLogs::Action).text().not_null())

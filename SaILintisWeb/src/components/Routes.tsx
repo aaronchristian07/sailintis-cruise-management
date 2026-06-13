@@ -51,6 +51,8 @@ import TriggerSafetyAlertPage from "../views/safety/TriggerSafetyAlertPage";
 import EventCaseLogsPage from "../views/safety/EventCaseLogsPage";
 import ViewFinancialsAndRefundsPage from "../views/ViewFinancialsAndRefundsPage";
 import PassengerDashboardPage from "../views/passenger/PassengerDashboardPage";
+import ItRequestsPage from "../views/it/ItRequestsPage";
+import SystemLogsPage from "../views/it/SystemLogsPage";
 
 export interface AppRoute {
     path: string;
@@ -475,6 +477,22 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         name: 'Event Case Logs',
         requiredPermission: 'get_event_case_logs',
         component: <EventCaseLogsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    itRequests: {
+        path: '/it-requests',
+        name: 'IT Requests',
+        requiredPermission: 'get_all_it_requests',
+        component: <ItRequestsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    systemLogs: {
+        path: '/system-logs',
+        name: 'System Logs',
+        requiredPermission: 'get_system_logs',
+        component: <SystemLogsPage />,
         isPublic: false,
         inSidebar: true,
     },

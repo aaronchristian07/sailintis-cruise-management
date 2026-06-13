@@ -10,7 +10,7 @@ pub async fn append_log(
     actor_role: &str,
     action: &str,
 ) -> Result<(), String> {
-    let now = Utc::now().to_rfc3339();
+    let now = Utc::now().fixed_offset();
     let active = LogActiveModel {
         actor_name: Set(actor_name.to_string()),
         actor_role: Set(actor_role.to_string()),
@@ -38,7 +38,7 @@ pub async fn get_all_logs(db: &DatabaseConnection) -> Result<Vec<SystemLogRespon
             log_id: l.log_id,
             actor_name: l.actor_name,
             actor_role: l.actor_role,
-            timestamp: l.timestamp,
+            timestamp: l.timestamp.to_string(),
             action: l.action,
         })
         .collect();

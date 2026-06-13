@@ -9,7 +9,7 @@ pub struct Model {
     pub log_id: i32,
     pub actor_name: String,
     pub actor_role: String,
-    pub timestamp: String,
+    pub timestamp: DateTimeWithTimeZone,
     #[sea_orm(column_type = "Text")]
     pub action: String,
 }

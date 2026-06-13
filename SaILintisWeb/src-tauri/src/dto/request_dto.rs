@@ -303,6 +303,16 @@ pub struct ReviewRefundRequestDTO {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct CreateRefundRequestDto {
+    pub passenger_id: i32,
+    pub voyage_id: i32,
+    pub amount: i32,
+    pub reason: String,
+    pub status: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct UpdateSupplierInvoiceDTO {
     pub payment_id: i32,
     pub status: String,

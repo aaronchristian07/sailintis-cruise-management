@@ -1,16 +1,12 @@
-use chrono::Utc;
-use sea_orm::*;
-use crate::dto::request_dto:: {
-    CreateBroadcastDTO, TriggerSafetyAlertDTO
-};
-use crate::dto::response_dto::{
-    SafetyAlertResponseDTO, EventCaseLogDTO,
-};
+use crate::dto::request_dto::{CreateBroadcastDTO, TriggerSafetyAlertDTO};
+use crate::dto::response_dto::{EventCaseLogDTO, SafetyAlertResponseDTO};
 use crate::models::{
-    safety_alerts::{Model as AlertModel, ActiveModel as AlertActiveModel, Entity as SafetyAlert},
-    safety_inspection_reports::{Entity as InspectionReport, Column as ReportColumn},
+    safety_alerts::{ActiveModel as AlertActiveModel, Entity as SafetyAlert, Model as AlertModel},
+    safety_inspection_reports::{Column as ReportColumn, Entity as InspectionReport},
 };
 use crate::services::emergency_broadcast_service::create_broadcast;
+use chrono::Utc;
+use sea_orm::*;
 
 fn map_alert(a: crate::models::safety_alerts::Model) -> SafetyAlertResponseDTO {
     SafetyAlertResponseDTO {
@@ -27,7 +23,7 @@ fn map_alert(a: crate::models::safety_alerts::Model) -> SafetyAlertResponseDTO {
 pub async fn trigger_alert(
     db: &DatabaseConnection,
     data: TriggerSafetyAlertDTO,
-// ) -> Result<SafetyAlertResponseDTO, String> {
+    // ) -> Result<SafetyAlertResponseDTO, String> {
 ) -> Result<AlertModel, String> {
     let active = AlertActiveModel {
         alert_type: Set(data.alert_type),
@@ -51,12 +47,12 @@ pub async fn trigger_alert(
 pub async fn trigger_safety_alert_and_broadcast(
     db: &DatabaseConnection,
     data: TriggerSafetyAlertDTO,
-// ) -> Result<SafetyAlertResponseDTO, String> {
+    // ) -> Result<SafetyAlertResponseDTO, String> {
 ) -> Result<AlertModel, String> {
     let alert = trigger_alert(db, data).await?;
-    
+
     let broadcast_dto = CreateBroadcastDTO::from(&alert);
-    let broadcast = create_broadcast(db, broadcast_dto).await?;
+    create_broadcast(db, broadcast_dto).await?;
 
     Ok(alert)
 }
@@ -73,9 +69,7 @@ pub async fn get_all_alerts(
     Ok(alerts.into_iter().map(map_alert).collect())
 }
 
-pub async fn get_event_case_logs(
-    db: &DatabaseConnection,
-) -> Result<Vec<EventCaseLogDTO>, String> {
+pub async fn get_event_case_logs(db: &DatabaseConnection) -> Result<Vec<EventCaseLogDTO>, String> {
     let reports = InspectionReport::find()
         .order_by_desc(ReportColumn::InspectionDate)
         .all(db)

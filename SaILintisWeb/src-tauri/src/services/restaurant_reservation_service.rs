@@ -1,23 +1,20 @@
-use chrono::Utc;
-use sea_orm::*;
 use crate::dto::request_dto::{CreateReservationDTO, UpdateReservationStatusDTO};
 use crate::dto::response_dto::{ReservationWithTablesDTO, TableSummaryDTO, TableWithStatusDTO};
+use crate::models::voyage_passengers::{
+    Column as VoyagePassengersColumn, Entity as VoyagePassengers,
+};
 use crate::models::{
+    reservation_table::{
+        ActiveModel as ResTableActiveModel, Column as ResTableColumn, Entity as ReservationTable,
+    },
     restaurant_reservation::{
-        ActiveModel as ReservationActiveModel,
-        Column as ReservationColumn,
+        ActiveModel as ReservationActiveModel, Column as ReservationColumn,
         Entity as RestaurantReservation,
     },
-    reservation_table::{
-        ActiveModel as ResTableActiveModel,
-        Column as ResTableColumn,
-        Entity as ReservationTable,
-    },
-    restaurant_table::{
-        Column as TableColumn,
-        Entity as RestaurantTable,
-    },
+    restaurant_table::{Column as TableColumn, Entity as RestaurantTable},
 };
+use chrono::Utc;
+use sea_orm::*;
 
 pub async fn get_tables_with_status(
     db: &DatabaseConnection,
@@ -30,7 +27,7 @@ pub async fn get_tables_with_status(
         .all(db)
         .await
         .map_err(|e| format!("Failed to fetch tables: {}", e))?;
-    
+
     let conflicting_reservations = RestaurantReservation::find()
         .filter(ReservationColumn::ReservationDate.eq(date))
         .filter(ReservationColumn::TimeSlot.eq(time_slot))
@@ -43,7 +40,10 @@ pub async fn get_tables_with_status(
     let booked_table_ids: Vec<i32> = if conflicting_reservations.is_empty() {
         vec![]
     } else {
-        let res_ids: Vec<i32> = conflicting_reservations.iter().map(|r| r.reservation_id).collect();
+        let res_ids: Vec<i32> = conflicting_reservations
+            .iter()
+            .map(|r| r.reservation_id)
+            .collect();
         ReservationTable::find()
             .filter(ResTableColumn::ReservationId.is_in(res_ids))
             .all(db)
@@ -72,7 +72,10 @@ pub async fn create_reservation(
     db: &DatabaseConnection,
     data: CreateReservationDTO,
 ) -> Result<i32, String> {
-    let txn = db.begin().await.map_err(|e| format!("Transaction error: {}", e))?;
+    let txn = db
+        .begin()
+        .await
+        .map_err(|e| format!("Transaction error: {}", e))?;
 
     let conflicting = RestaurantReservation::find()
         .filter(ReservationColumn::ReservationDate.eq(data.reservation_date))
@@ -96,7 +99,10 @@ pub async fn create_reservation(
             .collect();
 
         if !already_booked.is_empty() {
-            return Err(format!("Tables {:?} are already reserved for this time slot", already_booked));
+            return Err(format!(
+                "Tables {:?} are already reserved for this time slot",
+                already_booked
+            ));
         }
     }
 
@@ -115,6 +121,8 @@ pub async fn create_reservation(
         .await
         .map_err(|e| format!("Failed to create reservation: {}", e))?;
 
+    let table_count = data.table_ids.len() as i32;
+
     let junction_rows: Vec<ResTableActiveModel> = data
         .table_ids
         .into_iter()
@@ -129,7 +137,30 @@ pub async fn create_reservation(
         .await
         .map_err(|e| format!("Failed to link tables: {}", e))?;
 
-    txn.commit().await.map_err(|e| format!("Commit failed: {}", e))?;
+    let vp = VoyagePassengers::find()
+        .filter(VoyagePassengersColumn::PassengerId.eq(data.passenger_id))
+        .one(&txn)
+        .await
+        .map_err(|e| format!("Failed to look up passenger voyage: {}", e))?;
+    let voyage_id = match vp {
+        Some(model) => model.voyage_id,
+        None => 1,
+    };
+
+    let total_amount = table_count * 30;
+
+    crate::services::transaction_service::create_transaction(
+        &txn,
+        data.passenger_id,
+        voyage_id,
+        "Restaurant Reservation".to_string(),
+        total_amount,
+    )
+    .await?;
+
+    txn.commit()
+        .await
+        .map_err(|e| format!("Commit failed: {}", e))?;
     Ok(saved.reservation_id)
 }
 
@@ -199,6 +230,9 @@ pub async fn update_reservation_status(
 
     let mut active: ReservationActiveModel = record.into();
     active.status = Set(data.status);
-    active.update(db).await.map_err(|e| format!("Failed to update status: {}", e))?;
+    active
+        .update(db)
+        .await
+        .map_err(|e| format!("Failed to update status: {}", e))?;
     Ok(())
 }

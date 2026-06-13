@@ -49,3 +49,4 @@ pub mod restaurant_reservation_service;
 pub mod safety_drill_service;
 pub mod safety_alert_service;
 pub mod safety_inspection_service;
+pub mod transaction_service;

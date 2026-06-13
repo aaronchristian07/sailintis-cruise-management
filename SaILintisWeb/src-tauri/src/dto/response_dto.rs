@@ -591,3 +591,21 @@ pub struct InspectionReportResponseDTO {
     pub inspected_by: i32,
     pub inspection_date: String,
 }
+
+#[derive(Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct TransactionResponseDTO {
+    pub transaction_id: i32,
+    pub passenger_id: i32,
+    pub voyage_id: i32,
+    pub category: String,
+    pub amount: i32,
+    pub transaction_made: String,
+}
+
+#[derive(Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct CategorySpendingDTO {
+    pub category: String,
+    pub amount: i32,
+}

@@ -49,3 +49,4 @@ pub mod restaurant_reservation_controller;
 pub mod safety_drill_controller;
 pub mod safety_alert_controller;
 pub mod safety_inspection_controller;
+pub mod transaction_controller;

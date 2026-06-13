@@ -12,6 +12,7 @@ mod m20240001_000008_create_hr;
 mod m20240001_000009_create_ship_captain;
 mod m20240001_000010_create_retaurant;
 mod m20220101_000011_create_safety_management;
+mod m20240001_000012_create_transactions;
 
 pub struct Migrator;
 
@@ -31,6 +32,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20240001_000009_create_ship_captain::Migration),
             Box::new(m20240001_000010_create_retaurant::Migration),
             Box::new(m20220101_000011_create_safety_management::Migration),
+            Box::new(m20240001_000012_create_transactions::Migration),
         ]
     }
 }

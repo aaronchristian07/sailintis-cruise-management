@@ -113,3 +113,17 @@ export interface PerformanceEvaluationResponseDTO {
   discipline: string;
   overallPerformance: string | null;
 }
+
+export interface TransactionResponseDTO {
+  transactionId: number;
+  passengerId: number;
+  voyageId: number;
+  category: string;
+  amount: number;
+  transactionMade: string;
+}
+
+export interface CategorySpendingDTO {
+  category: string;
+  amount: number;
+}

@@ -57,3 +57,4 @@ pub mod safe_drill_participants;
 pub mod safety_alerts;
 pub mod safety_drills;
 pub mod safety_inspection_reports;
+pub mod transactions;

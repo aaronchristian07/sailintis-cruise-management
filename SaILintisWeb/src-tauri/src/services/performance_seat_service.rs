@@ -1,13 +1,14 @@
-// use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}, response_dto::PerformanceSeatsResponseDTO},
-use crate::{dto::{request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO}},
+use crate::{
+    dto::request_dto::{BookSeatsRequestDTO, EarlyAccessSeatDTO},
     models::performance_seats::{
-        Model as PerformanceSeatModel,
-        ActiveModel as PerformanceSeatActiveModel,
-        Column as PerformanceSeatsColumn,
-        Entity as PerformanceSeat,
-    }
+        ActiveModel as PerformanceSeatActiveModel, Column as PerformanceSeatsColumn,
+        Entity as PerformanceSeat, Model as PerformanceSeatModel,
+    },
 };
-use sea_orm::{ActiveModelTrait, ColumnTrait, DatabaseConnection, EntityTrait, QueryFilter, QueryOrder, Set, TransactionTrait};
+use sea_orm::{
+    ActiveModelTrait, ColumnTrait, DatabaseConnection, EntityTrait, QueryFilter, QueryOrder, Set,
+    TransactionTrait,
+};
 
 pub async fn generate_seats_for_performance(
     db: &DatabaseConnection,
@@ -51,7 +52,7 @@ pub async fn get_seats_by_performance_id(
         .all(db)
         .await
         .map_err(|e| format!("Failed to retrieve seats for performance: {}", e))?;
-    
+
     Ok(seats)
 }
 
@@ -75,17 +76,21 @@ pub async fn book_performance_seats_transaction(
         return Err("some of the seats to be booked do not exist".to_string());
     }
 
+    let mut total_amount = 0;
     for seat in &target_seats {
         if seat.is_occupied {
-            return Err(format!(
-                "seat slot(s) already occupied"
-            ));
+            return Err("seat slot(s) already occupied".to_string());
+        }
+        if seat.is_vip {
+            total_amount += 100;
+        } else {
+            total_amount += 50;
         }
     }
 
     for seat in target_seats {
         let mut active_seat: PerformanceSeatActiveModel = seat.into();
-        
+
         active_seat.is_occupied = Set(true);
         active_seat.occupied_by_passenger_id = Set(Some(data.passenger_id));
 
@@ -94,6 +99,28 @@ pub async fn book_performance_seats_transaction(
             .await
             .map_err(|e| format!("Failed to update state for seat: {}", e))?;
     }
+
+    use crate::models::voyage_passengers::{
+        Column as VoyagePassengersColumn, Entity as VoyagePassengers,
+    };
+    let vp = VoyagePassengers::find()
+        .filter(VoyagePassengersColumn::PassengerId.eq(data.passenger_id))
+        .one(&txn)
+        .await
+        .map_err(|e| format!("Failed to look up passenger voyage: {}", e))?;
+    let voyage_id = match vp {
+        Some(model) => model.voyage_id,
+        None => 1,
+    };
+
+    crate::services::transaction_service::create_transaction(
+        &txn,
+        data.passenger_id,
+        voyage_id,
+        "Performance Seat".to_string(),
+        total_amount,
+    )
+    .await?;
 
     txn.commit()
         .await
@@ -110,16 +137,21 @@ pub async fn open_early_access_seats(
         .begin()
         .await
         .map_err(|e| format!("Failed to initialize database transaction: {}", e))?;
-    
+
     for seat_dto in data {
         let existing_seat = PerformanceSeat::find_by_id(seat_dto.seat_id)
             .one(&txn)
             .await
-            .map_err(|e| format!("Database error looking up seat ID {}: {}", seat_dto.seat_id, e))?
+            .map_err(|e| {
+                format!(
+                    "Database error looking up seat ID {}: {}",
+                    seat_dto.seat_id, e
+                )
+            })?
             .ok_or_else(|| format!("Seat with ID {} not found", seat_dto.seat_id))?;
 
         let mut active_seat: PerformanceSeatActiveModel = existing_seat.into();
-        
+
         active_seat.is_vip = Set(seat_dto.is_vip);
 
         active_seat

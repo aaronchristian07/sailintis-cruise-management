@@ -4,13 +4,13 @@ use std::sync::Mutex;
 
 use sea_orm::DatabaseConnection;
 use serde::{Deserialize, Serialize};
-mod database;
-pub mod util;
-pub mod models;
 pub mod controllers;
+mod database;
+pub mod models;
+pub mod util;
 pub use controllers::*;
-pub mod services;
 pub mod dto;
+pub mod services;
 use sqlx::types::Uuid;
 
 pub struct AppState {
@@ -51,15 +51,16 @@ pub fn run() {
     dotenvy::dotenv().ok();
     let conn = database::connection::create_connection();
     let setup_conn = conn.clone();
-    
+
     tauri::Builder::default()
-    .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_opener::init())
         .manage(AppState {
             db_conn: conn,
             session_user: Mutex::new(None),
-        }).setup(move |_app| {
+        })
+        .setup(move |_app| {
             services::ship_dashboard_service::start_dashboard_entry_generator(&setup_conn);
-            
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -132,9 +133,10 @@ pub fn run() {
             operational_expense_controller::get_voyage_revenue_summary,
             operational_expense_controller::get_all_operational_expenses,
             refund_request_controller::get_all_refund_requests,
-            refund_request_controller::get_all_refund_requests,
+            refund_request_controller::get_refund_requests_for_passenger,
             refund_request_controller::approve_refund_request,
             refund_request_controller::reject_refund_request,
+            refund_request_controller::create_refund_request,
             supplier_invoice_controller::get_all_supplier_invoices,
             supplier_invoice_controller::approve_supplier_invoice,
             supplier_invoice_controller::reject_supplier_invoice,
@@ -223,6 +225,10 @@ pub fn run() {
             safety_inspection_controller::update_inspection_report,
             safety_inspection_controller::sign_off_inspection_report,
             safety_inspection_controller::delete_inspection_report,
+            transaction_controller::get_passenger_transactions,
+            transaction_controller::get_passenger_total_spending,
+            transaction_controller::get_passenger_category_spending,
+            transaction_controller::get_all_transactions_by_voyage,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

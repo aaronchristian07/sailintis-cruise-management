@@ -57,3 +57,4 @@ pub use super::safe_drill_participants::Entity as SafeDrillParticipants;
 pub use super::safety_alerts::Entity as SafetyAlerts;
 pub use super::safety_drills::Entity as SafetyDrills;
 pub use super::safety_inspection_reports::Entity as SafetyInspectionReports;
+pub use super::transactions::Entity as Transactions;

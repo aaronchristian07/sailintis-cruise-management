@@ -7,6 +7,7 @@ import {
 import { currencyFormat } from "../../util/StringManager";
 import ReviewModal from "../../components/ReviewModal";
 import SectionHeader from "../../components/SectionHeader";
+import { TransactionResponseDTO } from "../../dto/ResponseDto";
 
 interface VoyageRevenueSummaryDTO {
     voyageId: number;
@@ -43,16 +44,6 @@ interface SupplierPaymentDTO {
     reviewedAt: string | null;
 }
 
-interface OnboardSpendingDTO {
-    spendingId: number;
-    passengerId: number;
-    voyageId: number;
-    category: string;
-    description: string;
-    amount: number;
-    chargedAt: string;
-}
-
 interface OperationalExpenseDTO {
     expenseId: number;
     voyageId: number;
@@ -66,11 +57,11 @@ const VOYAGE_ID = 1;
 
 const statusBadge = (status: string) => {
     const map: Record<string, string> = {
-        pending:  "bg-amber-100 text-amber-700 border-amber-200",
+        pending: "bg-amber-100 text-amber-700 border-amber-200",
         approved: "bg-emerald-100 text-emerald-700 border-emerald-200",
         rejected: "bg-red-100 text-red-700 border-red-200",
-        draft:    "bg-gray-100 text-gray-600 border-gray-200",
-        submitted:"bg-blue-100 text-blue-700 border-blue-200",
+        draft: "bg-gray-100 text-gray-600 border-gray-200",
+        submitted: "bg-blue-100 text-blue-700 border-blue-200",
     };
     return (
         <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border capitalize ${map[status] ?? "bg-gray-100 text-gray-600 border-gray-200"}`}>
@@ -83,7 +74,7 @@ const VoyageFinancePage = () => {
     const [summary, setSummary] = useState<VoyageRevenueSummaryDTO | null>(null);
     const [refunds, setRefunds] = useState<RefundRequestDTO[]>([]);
     const [supplierPayments, setSupplierPayments] = useState<SupplierPaymentDTO[]>([]);
-    const [spending, setSpending] = useState<OnboardSpendingDTO[]>([]);
+    const [spending, setSpending] = useState<TransactionResponseDTO[]>([]);
     const [expenses, setExpenses] = useState<OperationalExpenseDTO[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -102,7 +93,7 @@ const VoyageFinancePage = () => {
                 invoke<VoyageRevenueSummaryDTO>("get_voyage_revenue_summary", { voyageId: VOYAGE_ID }),
                 invoke<RefundRequestDTO[]>("get_all_refund_requests"),
                 invoke<SupplierPaymentDTO[]>("get_all_supplier_invoices"),
-                invoke<OnboardSpendingDTO[]>("get_all_onboard_spending", { voyageId: VOYAGE_ID }),
+                invoke<TransactionResponseDTO[]>("get_all_transactions_by_voyage", { voyageId: VOYAGE_ID }),
                 invoke<OperationalExpenseDTO[]>("get_all_operational_expenses", { voyageId: VOYAGE_ID }),
             ]);
             setSummary(s);
@@ -117,7 +108,7 @@ const VoyageFinancePage = () => {
         }
     }, []);
 
-    useEffect(() => { fetchAll(); }, [fetchAll]);   
+    useEffect(() => { fetchAll(); }, [fetchAll]);
 
     const handleReviewConfirm = async (notes: string) => {
         if (!reviewModal) return;
@@ -268,7 +259,6 @@ const VoyageFinancePage = () => {
                                         <tr className="text-left text-xs font-bold text-gray-500 uppercase border-b border-gray-200">
                                             <th className="pb-2 pr-4">Passenger</th>
                                             <th className="pb-2 pr-4">Category</th>
-                                            <th className="pb-2 pr-4">Description</th>
                                             <th className="pb-2 pr-4 text-right">Amount</th>
                                             <th className="pb-2">Date</th>
                                         </tr>
@@ -278,12 +268,11 @@ const VoyageFinancePage = () => {
                                             <tr><td colSpan={5} className="pt-4 text-gray-400 italic text-sm">No spending records.</td></tr>
                                         )}
                                         {spending.map((s) => (
-                                            <tr key={s.spendingId} className="border-b border-gray-100 last:border-0">
+                                            <tr key={s.transactionId} className="border-b border-gray-100 last:border-0">
                                                 <td className="py-2.5 pr-4 text-gray-700">#{s.passengerId}</td>
                                                 <td className="py-2.5 pr-4"><span className="bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold px-2 py-0.5 rounded-full">{s.category}</span></td>
-                                                <td className="py-2.5 pr-4 text-gray-600 max-w-xs truncate">{s.description}</td>
                                                 <td className="py-2.5 pr-4 text-right font-semibold text-gray-900">{currencyFormat(s.amount)}</td>
-                                                <td className="py-2.5 text-gray-500">{s.chargedAt.slice(0, 10)}</td>
+                                                <td className="py-2.5 text-gray-500">{s.transactionMade.slice(0, 10)}</td>
                                             </tr>
                                         ))}
                                     </tbody>

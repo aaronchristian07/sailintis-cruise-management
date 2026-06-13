@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useNavigate } from "react-router";
 import { Shield, Plus, CheckCircle, XCircle, Clock, ChevronDown, ChevronUp } from "react-feather";
 import { useSession } from "../../misc/SessionContext";
-import { fetchAdminPrivilege, getCrewId, getRoleId } from "../../util/Roles";
+import { fetchAdminPrivilege, getRoleId } from "../../util/Roles";
 
 interface DrillParticipant {
     participantId: number;
@@ -39,7 +39,6 @@ const ViewSafetyDrillsPage = () => {
     const [expandedDrillId, setExpandedDrillId] = useState<number | null>(null);
     const [canSchedule, setCanSchedule] = useState(false);
 
-    const crewId = useMemo(() => getCrewId(user), [user]);
     const roleId = useMemo(() => getRoleId(user), [user]);
 
     useEffect(() => {

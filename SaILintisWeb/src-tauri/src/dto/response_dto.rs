@@ -532,3 +532,26 @@ pub struct TableWithStatusDTO {
     pub is_vip: bool,
     pub is_booked: bool,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SafetyDrillResponseDTO {
+    pub drill_id: i32,
+    pub drill_type: String,
+    pub scheduled_date: String,
+    pub scheduled_time: String,
+    pub status: String,
+    pub scheduled_by: i32,
+    pub participants: Vec<DrillParticipantResponseDTO>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DrillParticipantResponseDTO {
+    pub participant_id: i32,
+    pub drill_id: i32,
+    pub crew_member_id: i32,
+    pub station_reached: Option<String>,
+    pub reached_at: Option<String>,
+    pub passed: bool,
+}

@@ -23,7 +23,6 @@ export function PermissionGuard({ children }: { children: React.ReactNode }) {
         for (const [routeKey, routeConfig] of Object.entries(APP_ROUTES)) {
             if (routeConfig.requiredPermission === null) {
                 accessible.push(routeKey);
-                console.log("routekey public", routeKey);
                 continue;
             }
 
@@ -33,7 +32,6 @@ export function PermissionGuard({ children }: { children: React.ReactNode }) {
                 });
                 if (isAllowed) {
                     accessible.push(routeKey);
-                    console.log("routekey", routeKey);
                 }
             } catch (err) {
                 console.error(`Failed to verify permission for route: ${routeKey}`, err);

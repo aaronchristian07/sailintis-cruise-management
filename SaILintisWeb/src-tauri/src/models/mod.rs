@@ -53,3 +53,7 @@ pub mod restaurant_menu;
 pub mod restaurant_reservation;
 pub mod restaurant_table;
 pub mod restock_request;
+pub mod safe_drill_participants;
+pub mod safety_alerts;
+pub mod safety_drills;
+pub mod safety_inspection_reports;

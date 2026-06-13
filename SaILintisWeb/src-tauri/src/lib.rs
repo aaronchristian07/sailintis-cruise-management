@@ -44,13 +44,11 @@ pub struct PassengerProfile {
 pub struct CrewProfile {
     pub id: i32,
     pub crew_username: String,
-    // pub role: bool,
-    // pub department: String,
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    dotenvy::dotenv().ok(); 
+    dotenvy::dotenv().ok();
     let conn = database::connection::create_connection();
     let setup_conn = conn.clone();
     
@@ -213,6 +211,12 @@ pub fn run() {
             restaurant_reservation_controller::create_restaurant_reservation,
             restaurant_reservation_controller::get_all_reservations,
             restaurant_reservation_controller::update_reservation_status,
+            safety_drill_controller::create_safety_drill,
+            safety_drill_controller::get_all_safety_drills,
+            safety_drill_controller::update_safety_drill_status,
+            safety_drill_controller::record_drill_participant_result,
+            safety_alert_controller::trigger_safety_alert,
+            safety_alert_controller::get_all_safety_alerts,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -630,3 +630,29 @@ pub struct UpdateReservationStatusDTO {
     pub reservation_id: i32,
     pub status: String,
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateSafetyDrillDTO {
+    pub drill_type: String,
+    pub scheduled_date: NaiveDate,
+    pub scheduled_time: NaiveTime,
+    pub scheduled_by: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateDrillStatusDTO {
+    pub drill_id: i32,
+    pub status: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RecordParticipantResultDTO {
+    pub drill_id: i32,
+    pub crew_member_id: i32,
+    pub station_reached: Option<String>,
+    pub reached_at: Option<NaiveTime>,
+    pub passed: bool,
+}

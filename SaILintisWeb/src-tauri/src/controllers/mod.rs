@@ -46,3 +46,4 @@ pub mod food_inventory_controller;
 pub mod restock_request_controller;
 pub mod restaurant_menu_controller;
 pub mod restaurant_reservation_controller;
+pub mod safety_drill_controller;

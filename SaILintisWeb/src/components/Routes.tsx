@@ -43,6 +43,9 @@ import RestockRequestPage from "../views/restaurant/RestockRequestPage";
 import RestaurantMenuPage from "../views/restaurant/RestaurantMenuPage";
 import RestaurantBookingPage from "../views/restaurant/RestaurantBookingPage";
 import RestaurantSeatingPage from "../views/restaurant/RestaurantSeatingPage";
+import ViewSafetyDrillsPage from "../views/safety/ViewSafetyDrillsPage";
+import ScheduleSafetyDrillPage from "../views/safety/ScheduleSafetyDrillPage";
+import RecordDrillResultPage from "../views/safety/RecordDrillResultPage";
 
 export interface AppRoute {
     path: string;
@@ -405,5 +408,29 @@ export const APP_ROUTES: Record<string, AppRoute> = {
         component: <RestaurantSeatingPage />,
         isPublic: false,
         inSidebar: false
+    },
+    safetyDrills: {
+        path: '/safety/drills',
+        name: 'Safety Drills',
+        requiredPermission: 'get_all_safety_drills',
+        component: <ViewSafetyDrillsPage />,
+        isPublic: false,
+        inSidebar: true,
+    },
+    scheduleSafetyDrill: {
+        path: '/safety/drills/schedule',
+        name: 'Schedule Safety Drill',
+        requiredPermission: 'schedule_safety_drills',
+        component: <ScheduleSafetyDrillPage />,
+        isPublic: false,
+        inSidebar: false,
+    },
+    recordDrillResult: {
+        path: '/safety/drills/record-result',
+        name: 'Record Drill Result',
+        requiredPermission: 'schedule_safety_drills',
+        component: <RecordDrillResultPage />,
+        isPublic: false,
+        inSidebar: false,
     },
 };

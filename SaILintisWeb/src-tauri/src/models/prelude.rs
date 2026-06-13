@@ -53,3 +53,7 @@ pub use super::restaurant_menu::Entity as RestaurantMenu;
 pub use super::restaurant_reservation::Entity as RestaurantReservation;
 pub use super::restaurant_table::Entity as RestaurantTable;
 pub use super::restock_request::Entity as RestockRequest;
+pub use super::safe_drill_participants::Entity as SafeDrillParticipants;
+pub use super::safety_alerts::Entity as SafetyAlerts;
+pub use super::safety_drills::Entity as SafetyDrills;
+pub use super::safety_inspection_reports::Entity as SafetyInspectionReports;

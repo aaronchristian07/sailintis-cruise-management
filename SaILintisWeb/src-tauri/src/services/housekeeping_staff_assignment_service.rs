@@ -43,13 +43,16 @@ pub async fn assign_staff_to_schedule(
 
 pub async fn remove_staff_from_schedule(
     db: &DatabaseConnection,
-    assignment_id: i32,
+    data: AssignStaffDTO,
 ) -> Result<(), String> {
-    let record = StaffAssignment::find_by_id(assignment_id)
+    // let record = StaffAssignment::find_by_id(data.schedule_id)
+    let record = StaffAssignment::find()
+        .filter(AssignmentColumn::ScheduleId.eq(data.schedule_id))
+        .filter(AssignmentColumn::CrewId.eq(data.crew_id))
         .one(db)
         .await
         .map_err(|e| format!("DB error: {}", e))?
-        .ok_or_else(|| format!("Assignment {} not found", assignment_id))?;
+        .ok_or_else(|| format!("Assignment {} not found", data.schedule_id))?;
 
     record
         .delete(db)

@@ -19,9 +19,9 @@ pub async fn assign_staff_to_schedule(
 #[tauri::command(rename_all = "camelCase")]
 pub async fn remove_staff_from_schedule(
     state: State<'_, AppState>,
-    assignment_id: i32,
+    data: AssignStaffDTO,
 ) -> Result<(), String> {
-    housekeeping_staff_assignment_service::remove_staff_from_schedule(&state.db_conn, assignment_id).await
+    housekeeping_staff_assignment_service::remove_staff_from_schedule(&state.db_conn, data).await
 }
 
 #[tauri::command]

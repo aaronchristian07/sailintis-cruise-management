@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import {
     Plus, Edit2, Trash2, Clipboard, Home, Package,
     AlertTriangle, Users, CheckCircle, Clock, XCircle,
+    X,
 } from "react-feather";
 import { useSession } from "../misc/SessionContext";
 import { getCrewId } from "../util/Roles";
@@ -257,6 +258,27 @@ const HousekeepingSupervisorPage = () => {
         }
     };
 
+    const handleRemoveStaff = async (scheduleId: number, crewId: number) => {
+        const staffMember = staff.find(s => s.crewId === crewId);
+        const staffName = staffMember ? staffMember.name : `Staff member #${crewId}`;
+
+        if (!window.confirm(`Are you sure you want to remove ${staffName} from this schedule?`)) {
+            return;
+        }
+        
+        try {
+            await invoke("remove_staff_from_schedule", {
+                data: {
+                    scheduleId: scheduleId,
+                    crewId: crewId,
+                }
+            });
+            fetchSchedules();
+        } catch (e) {
+            alert(`Failed to remove staff member: ${e}`);
+        }
+    };
+
     const handleUpdateRoom = async () => {
         if (!roomForm.cabinNumber) return;
         try {
@@ -358,14 +380,12 @@ const HousekeepingSupervisorPage = () => {
 
     return (
         <div className="flex flex-col p-6 max-w-6xl mx-auto w-full animate-fadeIn">
-            {/* Header */}
             <div className="flex items-center gap-3 mb-2">
                 <Users className="text-blue-600" size={32} />
                 <h1 className="text-3xl font-bold text-black">Housekeeping</h1>
             </div>
             <div className="border-b border-gray-200 mb-6 w-full" />
 
-            {/* Tab bar */}
             <div className="flex gap-1 mb-6 bg-gray-100 p-1 rounded-xl w-fit">
                 {tabs.map((t) => (
                     <button
@@ -475,12 +495,34 @@ const HousekeepingSupervisorPage = () => {
                                             </div>
                                             <span className="text-sm text-gray-500">{new Date(s.scheduledDate).toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" })}</span>
                                             {s.notes && <span className="text-xs text-gray-400 italic">{s.notes}</span>}
+                                            
                                             {s.assignedCrewIds.length > 0 && (
-                                                <span className="text-xs text-gray-500 flex items-center gap-1">
-                                                    <Users size={11} /> Assigned: {s.assignedCrewIds.join(", ")}
-                                                </span>
+                                                <div className="mt-2 flex flex-wrap gap-1.5 items-center">
+                                                    <span className="text-xs text-gray-500 flex items-center gap-1 mr-1">
+                                                        <Users size={11} /> Assigned:
+                                                    </span>
+                                                    {s.assignedCrewIds.map((crewId) => {
+                                                        const staffMember = staff.find(st => st.crewId === crewId);
+                                                        return (
+                                                            <span 
+                                                                key={crewId} 
+                                                                className="inline-flex items-center gap-1 pl-2 pr-1 py-0.5 text-xs bg-gray-100 border border-gray-200 text-gray-800 rounded-md"
+                                                            >
+                                                                {staffMember ? staffMember.name : `Crew #${crewId}`}
+                                                                <button
+                                                                    onClick={() => handleRemoveStaff(s.scheduleId, crewId)}
+                                                                    className="text-gray-400 hover:text-red-500 p-0.5 transition-colors rounded hover:bg-gray-200"
+                                                                    title="Remove staff from schedule"
+                                                                >
+                                                                    <X size={12} />
+                                                                </button>
+                                                            </span>
+                                                        );
+                                                    })}
+                                                </div>
                                             )}
                                         </div>
+                                        
                                         <div className="flex items-center gap-2 shrink-0">
                                             <button onClick={() => setAssigningScheduleId(s.scheduleId)} className="flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-white border border-blue-200 px-3 py-1.5 rounded-lg shadow-sm hover:bg-blue-50 transition-colors">
                                                 <Users size={13} /> Assign

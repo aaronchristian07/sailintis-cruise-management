@@ -229,6 +229,11 @@ pub fn run() {
             transaction_controller::get_passenger_total_spending,
             transaction_controller::get_passenger_category_spending,
             transaction_controller::get_all_transactions_by_voyage,
+            it_request_controller::get_all_it_requests,
+            it_request_controller::submit_it_request,
+            it_request_controller::update_it_request_status,
+            it_request_controller::delete_it_request,
+            system_log_controller::get_system_logs,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

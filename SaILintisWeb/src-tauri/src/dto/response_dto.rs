@@ -1,5 +1,5 @@
 use chrono::NaiveDate;
-use serde::{Serialize};
+use serde::Serialize;
 use uuid::Uuid;
 
 use crate::models::{parts::PartCondition, parts_requests::Status};
@@ -608,4 +608,26 @@ pub struct TransactionResponseDTO {
 pub struct CategorySpendingDTO {
     pub category: String,
     pub amount: i32,
+}
+
+#[derive(Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct ItRequestResponseDTO {
+    pub request_id: i32,
+    pub submitted_by_crew_id: i32,
+    pub submitted_by_name: String,
+    pub category: String,
+    pub description: String,
+    pub status: String,
+    pub resolution: Option<String>,
+}
+
+#[derive(Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct SystemLogResponseDTO {
+    pub log_id: i32,
+    pub actor_name: String,
+    pub actor_role: String,
+    pub timestamp: String,
+    pub action: String,
 }

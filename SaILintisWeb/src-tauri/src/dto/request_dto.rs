@@ -1,8 +1,7 @@
-use serde::{Deserialize};
-use uuid::Uuid;
 use chrono::{DateTime, FixedOffset, NaiveDate, NaiveTime};
 use rust_decimal::Decimal;
-
+use serde::Deserialize;
+use uuid::Uuid;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -56,14 +55,14 @@ pub struct UpdateCrewRequestDTO {
 #[serde(rename_all = "camelCase")]
 pub struct UpdateRolePermissionRequestDTO {
     pub role_id: i32,
-    pub permission_states: Vec<PermissionState>
+    pub permission_states: Vec<PermissionState>,
 }
 
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct PermissionState {
     pub permission_id: i32,
-    pub is_enabled: bool
+    pub is_enabled: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -80,7 +79,7 @@ pub struct CreateTaskRequestDTO {
     pub name: String,
     pub description: Option<String>,
     pub date: NaiveDate,
-    pub time: NaiveTime
+    pub time: NaiveTime,
 }
 
 #[derive(Deserialize)]
@@ -359,7 +358,6 @@ pub struct EscalateIssueDTO {
     pub description: String,
     pub reported_by_crew_id: i32,
 }
-
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -703,4 +701,20 @@ pub struct UpdateInspectionReportDTO {
 #[serde(rename_all = "camelCase")]
 pub struct SignOffInspectionReportDTO {
     pub report_id: i32,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateItRequestDTO {
+    pub submitted_by_crew_id: i32,
+    pub category: String,
+    pub description: String,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateItRequestStatusDTO {
+    pub request_id: i32,
+    pub status: String,
+    pub resolution: Option<String>,
 }
